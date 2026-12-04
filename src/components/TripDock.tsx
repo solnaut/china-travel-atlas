@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import type { Ref } from 'react'
 import { ArrowDown, ArrowUp, CalendarDays, ChevronDown, ChevronUp, ClipboardCopy, Download, FileDown, Plus, Printer, Route, Trash2, X } from 'lucide-react'
 import type { Place, SavedTrip } from '../types/atlas'
 import { optimizeTrip } from '../utils/geo'
 import { downloadText, formatPrice, markdownTrip, pitfalls, placeCost, practicalSteps, stopCostDetails, tripDays, tripSummary, yuan } from '../utils/trip'
 
 interface Props {
+  ref?: Ref<HTMLElement>
   trip: SavedTrip
   trips: SavedTrip[]
   places: ReadonlyMap<string, Place>
@@ -62,7 +64,7 @@ export function TripDock(props: Props) {
       .map(stop => ({ ...stop, day: Math.min(stop.day, days) })) })
   }
 
-  return <section className={'trip-dock' + (open ? ' is-open' : '')} aria-label="逛吃行程画布">
+  return <section ref={props.ref} className={'trip-dock' + (open ? ' is-open' : '')} aria-label="逛吃行程画布">
     <div className="dock-bar">
       <button type="button" className="dock-title" aria-expanded={open} onClick={() => onToggle(!open)}>
         <span className="dock-icon"><Route size={21} /></span>

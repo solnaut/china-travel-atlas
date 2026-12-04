@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from 'node:fs'
 import { createServer, request as httpRequest } from 'node:http'
 import { dirname, join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
+import { sample, verifyMedia } from './lib/media-test.mjs'
 
 const project = realpathSync(fileURLToPath(new URL('..', import.meta.url)))
 const release = join(project, 'release')
@@ -15,7 +16,6 @@ const script = join(bundle, 'launcher.ps1')
 const windows = process.env.SystemRoot || 'C:\\Windows'
 const powershell = join(windows, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe')
 const pwsh = join(process.env.ProgramFiles || 'C:\\Program Files', 'PowerShell', '7', 'pwsh.exe')
-const sample = 'media/attractions/zj-westlake.jpg'
 const health = 'shanhe-xunwei-ok'
 const children = new Set()
 const address = port => `http://127.0.0.1:${port}/`
@@ -41,14 +41,10 @@ const pe = executable.readUInt32LE(0x3c)
 assert.equal(executable.toString('hex', pe, pe + 4), '50450000')
 assert.equal(executable.readUInt16LE(pe + 24 + 68), 2, 'EXE must use the Windows GUI subsystem')
 
-const sourceMedia = join(project, 'public', 'media')
-const packagedMedia = join(bundle, 'app', 'media')
-const imageNames = root => readdirSync(root, { recursive: true, withFileTypes: true })
-  .filter(entry => entry.isFile() && /\.(jpe?g|png|webp|gif|svg)$/i.test(entry.name))
-  .map(entry => join(entry.parentPath, entry.name).slice(root.length + 1)).sort()
-const images = imageNames(sourceMedia)
-assert.equal(images.length, 213)
-assert.deepEqual(imageNames(packagedMedia), images)
+const sourceMedia = join(project, 'public')
+const packagedMedia = join(bundle, 'app')
+const images = verifyMedia(sourceMedia)
+assert.deepEqual(verifyMedia(packagedMedia), images)
 for (const file of images) assert(readFileSync(join(sourceMedia, file)).equals(readFileSync(join(packagedMedia, file))), file)
 console.log(`✓ GUI 可执行文件 ${executable.length} 字节，${images.length} 张图片与源文件逐字节一致`)
 
@@ -174,7 +170,7 @@ async function verifyHttp(child, port) {
   assert.match(home.body.toString('utf8'), /山河寻味/)
   const image = await get(port, `/${sample}?offline=1`)
   assert.equal(image.status, 200)
-  assert.equal(image.headers['content-type'], 'image/jpeg')
+  assert.equal(image.headers['content-type'], 'image/webp')
   assert.match(image.headers['cache-control'], /max-age=\d+/)
   assert(image.body.equals(readFileSync(join(project, 'public', sample))))
   const head = await get(port, `/${sample}`, 'HEAD')
@@ -186,12 +182,12 @@ async function verifyHttp(child, port) {
   assert(fallback.body.equals(home.body), 'SPA route must return index.html')
   const instructions = encodeURIComponent('使用说明.txt')
   for (const path of [`/../${instructions}`, `/%2e%2e/${instructions}`, `/..%5c${instructions}`,
-    `/%2e%2e%5c${instructions}`, `/C:%5c${instructions}`, '//127.0.0.1/file.txt', '/media/a.jpg::$DATA']) {
+    `/%2e%2e%5c${instructions}`, `/C:%5c${instructions}`, '//127.0.0.1/file.txt', `/${sample}::$DATA`]) {
     const response = await get(port, path)
     assert.equal(response.status, 403, path)
     assert(!response.body.includes(Buffer.from('山河寻味')), path)
   }
-  for (const path of ['/media/does-not-exist.jpg', '/media/does-not-exist.jpg/']) {
+  for (const path of ['/media/does-not-exist.webp', '/media/does-not-exist.webp/']) {
     assert.equal((await get(port, path)).status, 404, path)
   }
   assert.equal((await get(port, '/', 'POST')).status, 405)
@@ -214,13 +210,17 @@ async function verifyBrowser(port) {
     page.on('console', message => { if (message.type() === 'error') failures.console.push(message.text()) })
     page.on('pageerror', error => failures.page.push(error.message))
     page.on('response', response => { if (response.status() >= 400) failures.http.push(`${response.status()} ${response.url()}`) })
-    await page.goto(address(port), { waitUntil: 'networkidle' })
+    await page.goto(new URL('浙江/行程', address(port)).href, { waitUntil: 'networkidle' })
     await page.locator('.map-province').first().waitFor()
     assert.equal(await page.locator('.map-province[d]').count(), 34)
     const detail = await openWestLake(page)
     const photo = detail.locator(`img[src="/${sample}"]`).first()
     await photo.waitFor()
     assert(await photo.evaluate(async image => { await image.decode(); return image.naturalWidth > 0 && image.naturalHeight > 0 }))
+    assert.equal(await page.getByRole('link', { name: '图片来源' }).getAttribute('href'), '/media/credits.json')
+    const credits = await page.request.get(new URL('media/credits.json', address(port)).href)
+    assert(credits.ok())
+    assert.equal((await credits.json())['zj-westlake'].path, '/' + sample)
     await page.waitForLoadState('networkidle')
     for (const [name, items] of Object.entries(failures)) assert.deepEqual(items, [], `${name} errors or requests`)
     console.log('  地图 34 省，西湖实景图解码成功，控制台错误、页面异常、本地 HTTP 错误和第三方请求均为 0')

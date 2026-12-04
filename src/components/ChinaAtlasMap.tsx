@@ -1,23 +1,82 @@
-import { useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import type { PointerEvent, Ref } from 'react'
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import type { MouseEvent, PointerEvent, Ref } from 'react'
 import { geoGraticule, geoMercator, geoPath } from 'd3-geo'
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson'
 import { Crosshair, Focus, Minus, Plus, X } from 'lucide-react'
-import { chinaGeo, provinces } from '../data'
+import { chinaGeo, mediaCredits, provinces } from '../data'
 import type { ChinaGeoProperties } from '../data'
 import type { AtlasProgress, Coordinates, Place, ProvinceMeta, Season } from '../types/atlas'
 import { favorite, visited, currentSeason } from '../utils/filter'
 import type { ViewportBounds } from '../utils/filter'
 import { formatPrice, placeCost } from '../utils/trip'
+import { haversine } from '../utils/geo'
 import { ArtworkCover } from './ArtworkCover'
 
 type MapFeature = Feature<Polygon | MultiPolygon, ChinaGeoProperties>
 type View = { x: number; y: number; k: number }
-type Point = { x: number; y: number; place: Place }
+type Position = { x: number; y: number }
+type Point = Position & { place: Place }
+type Bounds = [[number, number], [number, number]]
+type RouteStop = { place: Place; day: number }
 type Paint = 'density' | 'season' | 'footprint'
 const initialView: View = { x: 0, y: 0, k: 1 }
-const zoomLevel = (k: number) => Math.min(12, Math.max(1, k))
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
+const zoomLevel = (k: number) => clamp(k, 1, 12)
+const midpoint = (a: Position, b: Position) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
+const distance = (a: Position, b: Position) => Math.hypot(a.x - b.x, a.y - b.y)
 const paintLabels: Record<Paint, string> = { density: '景食热度', season: '当季推荐', footprint: '我的足迹' }
+
+function zoomAt(view: View, k: number, from: Position, to = from): View {
+  return { x: to.x - (from.x - view.x) * k / view.k, y: to.y - (from.y - view.y) * k / view.k, k }
+}
+
+function clampView(view: View, width: number, height: number, [[left, top], [right, bottom]]: Bounds, land: Position[]): View {
+  const k = zoomLevel(view.k)
+  const edgeX = Math.min(width * .34, (right - left) * k * .42)
+  const edgeY = Math.min(height * .32, (bottom - top) * k * .42)
+  let x = clamp(view.x, edgeX - right * k, width - edgeX - left * k)
+  let y = clamp(view.y, edgeY - bottom * k, height - edgeY - top * k)
+  const insetX = Math.min(78, width * .19)
+  const insetY = Math.min(82, height * .19)
+  let nearest = { x: 0, y: 0 }
+  let shortest = Infinity
+  // The mainland bounding box includes empty corners. Keep a point on land accessible there too.
+  for (const anchor of land) {
+    const screenX = anchor.x * k + x
+    const screenY = anchor.y * k + y
+    const dx = clamp(screenX, insetX, width - insetX) - screenX
+    const dy = clamp(screenY, insetY, height - insetY) - screenY
+    const shift = dx * dx + dy * dy
+    if (!shift) return { x, y, k }
+    if (shift < shortest) {
+      shortest = shift
+      nearest = { x: dx, y: dy }
+    }
+  }
+  x += nearest.x
+  y += nearest.y
+  return { x, y, k }
+}
+
+function layoutSearchPins(points: Point[], width: number, height: number) {
+  const placed: Point[] = []
+  const left = Math.min(67, width / 2)
+  const top = Math.min(104, height * .22)
+  const bottom = Math.max(top, height - 92)
+  const slots: Position[] = []
+  for (let y = top; y <= bottom; y += 34) {
+    for (let x = left; x <= width - left; x += 128) slots.push({ x, y })
+    slots.push({ x: width - left, y })
+  }
+  for (const point of points) {
+    const ideal = { x: clamp(point.x, left, width - left), y: clamp(point.y, top, bottom) }
+    const available = (candidate: Position) => placed.every(other =>
+      Math.abs(candidate.x - other.x) >= 128 || Math.abs(candidate.y - other.y) >= 34)
+    const nearest = available(ideal) ? ideal : slots.filter(available).sort((a, b) => distance(a, ideal) - distance(b, ideal))[0]
+    placed.push({ ...point, ...(nearest ?? ideal) })
+  }
+  return placed
+}
 
 // GeoJSON exterior rings use the opposite winding from D3's spherical renderer.
 const rewound: MapFeature[] = chinaGeo.features.map(feature => ({
@@ -43,7 +102,7 @@ const grid = geoGraticule().extent([[70, 15], [137, 55]]).step([5, 5])()
 export interface AtlasMapHandle {
   flyTo(coords: Coordinates, zoom?: number): void
   focusProvince(province: ProvinceMeta): void
-  fitPlaces(places: Place[]): void
+  fitPlaces(places: Place[], bottomInset?: number): void
   resetView(): void
 }
 
@@ -56,7 +115,9 @@ interface Props {
   season: Season | ''
   progress: AtlasProgress
   hovered: string
-  route: Place[]
+  route: RouteStop[]
+  directPins: boolean
+  tripIds: ReadonlySet<string>
   previewName: string
   onClearPreview(): void
   linked: boolean
@@ -66,10 +127,11 @@ interface Props {
   onReset(): void
   onHover(id: string): void
   onPlace(place: Place): void
+  onTrip(place: Place): void
 }
 
 export function ChinaAtlasMap(props: Props) {
-  const { allPlaces, visiblePlaces, selectedProvince, selectedPlace, season, progress, hovered, route, linked } = props
+  const { allPlaces, visiblePlaces, selectedProvince, selectedPlace, season, progress, hovered, route, linked, directPins } = props
   const [view, setView] = useState(initialView)
   const liveView = useRef(initialView)
   const [size, setSize] = useState({ width: 980, height: 730 })
@@ -78,8 +140,10 @@ export function ChinaAtlasMap(props: Props) {
   const [clusterMenu, setClusterMenu] = useState<Point[]>()
   const root = useRef<HTMLDivElement>(null)
   const frame = useRef(0)
-  const drag = useRef<{ id: number; x: number; y: number; start: View; moved: boolean } | undefined>(undefined)
+  const pointers = useRef(new Map<number, Position>())
+  const gestureMoved = useRef(false)
   const suppressClick = useRef(false)
+  const provinceClick = useRef<number | undefined>(undefined)
   const { width, height } = size
   const layout = useMemo(() => {
     const gutter = width < 600 ? 12 : 48
@@ -87,8 +151,20 @@ export function ChinaAtlasMap(props: Props) {
     const bottom = Math.max(top + 70, height - (width < 600 ? 135 : 112))
     const projection = geoMercator().fitExtent([[gutter, top], [width - gutter, bottom]], mainland)
     const draw = geoPath(projection)
+    const land = new Map<string, Position>()
+    for (const feature of mainland.features) {
+      const polygons = feature.geometry.type === 'Polygon' ? [feature.geometry.coordinates] : feature.geometry.coordinates
+      for (const [outer] of polygons) {
+        for (const [lon, lat] of outer) {
+          const [x, y] = projection([lon, lat])!
+          const key = Math.floor(x / 8) + ':' + Math.floor(y / 8)
+          if (!land.has(key)) land.set(key, { x, y })
+        }
+      }
+    }
     return {
       projection, graticule: draw(grid) ?? '',
+      bounds: draw.bounds(mainland), land: [...land.values()],
       shapes: mainland.features.map(feature => ({
         province: provinces.find(province => province.adcode === feature.properties.adcode)!,
         d: draw(feature) ?? '', bounds: draw.bounds(feature),
@@ -97,13 +173,17 @@ export function ChinaAtlasMap(props: Props) {
     }
   }, [width, height])
 
-  const updateView = (next: View) => {
-    liveView.current = next
-    setView(next)
-  }
+  const constrain = useCallback((next: View) => clampView(next, width, height, layout.bounds, layout.land), [width, height, layout])
+  const updateView = useCallback((next: View) => {
+    const bounded = constrain(next)
+    liveView.current = bounded
+    setView(bounded)
+  }, [constrain])
 
   function animateTo(target: View) {
     cancelAnimationFrame(frame.current)
+    window.clearTimeout(provinceClick.current)
+    target = constrain(target)
     setHoverProvince(undefined)
     setClusterMenu(undefined)
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -129,9 +209,21 @@ export function ChinaAtlasMap(props: Props) {
     animateTo({ x: width / 2 - x * k, y: height * 0.48 - y * k, k })
   }
 
-  function fitBounds([[x1, y1], [x2, y2]]: number[][], min: number, max: number) {
-    const k = Math.min(max, Math.max(min, Math.min(width * .64 / (x2 - x1), height * .52 / (y2 - y1))))
-    focusPoint([(x1 + x2) / 2, (y1 + y2) / 2], k)
+  function fitBounds([[x1, y1], [x2, y2]]: Bounds, min: number, max: number, bottomInset = 0) {
+    const availableHeight = Math.max(48, height - bottomInset)
+    const paddingX = Math.min(width * .18, 84)
+    const paddingY = Math.min(70, availableHeight * .18)
+    const k = clamp(Math.min((width - 2 * paddingX) / (x2 - x1),
+      (availableHeight - 2 * paddingY) / (y2 - y1)), min, max)
+    animateTo({ x: width / 2 - (x1 + x2) / 2 * k, y: availableHeight / 2 - (y1 + y2) / 2 * k, k })
+  }
+
+  function fitPlaces(places: Place[], bottomInset?: number, min = 1) {
+    if (!places.length) { animateTo(initialView); return }
+    const points = places.map(place => layout.projection(place.coords)!)
+    const x = points.map(point => point[0])
+    const y = points.map(point => point[1])
+    fitBounds([[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]], min, 9, bottomInset)
   }
 
   useImperativeHandle(props.ref, () => ({
@@ -140,13 +232,7 @@ export function ChinaAtlasMap(props: Props) {
       const shape = layout.shapes.find(item => item.province === province)!
       fitBounds(shape.bounds, 2.2, 6.5)
     },
-    fitPlaces: places => {
-      if (!places.length) { animateTo(initialView); return }
-      const points = places.map(place => layout.projection(place.coords)!)
-      const x = points.map(point => point[0])
-      const y = points.map(point => point[1])
-      fitBounds([[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]], 1, 9)
-    },
+    fitPlaces,
     resetView: () => animateTo(initialView),
   }))
 
@@ -157,8 +243,13 @@ export function ChinaAtlasMap(props: Props) {
       if (rect.width && rect.height) setSize({ width: rect.width, height: rect.height })
     })
     observer.observe(element)
-    return () => { observer.disconnect(); cancelAnimationFrame(frame.current) }
+    return () => { observer.disconnect(); cancelAnimationFrame(frame.current); window.clearTimeout(provinceClick.current) }
   }, [])
+
+  useEffect(() => {
+    cancelAnimationFrame(frame.current)
+    updateView(liveView.current)
+  }, [updateView])
 
   useEffect(() => {
     if (!linked) return
@@ -174,6 +265,7 @@ export function ChinaAtlasMap(props: Props) {
       if (!(event.target instanceof Element) || !event.target.closest('.map-surface')) return
       event.preventDefault()
       cancelAnimationFrame(frame.current)
+      window.clearTimeout(provinceClick.current)
       const old = liveView.current
       const rect = element.getBoundingClientRect()
       const rate = event.deltaMode === 1 ? .033 : .0018
@@ -183,43 +275,73 @@ export function ChinaAtlasMap(props: Props) {
       const y = event.clientY - rect.top
       setHoverProvince(undefined)
       setClusterMenu(undefined)
-      updateView({ x: x - (x - old.x) * k / old.k, y: y - (y - old.y) * k / old.k, k })
+      updateView(zoomAt(old, k, { x, y }))
     }
     element.addEventListener('wheel', wheel, { passive: false })
     return () => element.removeEventListener('wheel', wheel)
-  }, [])
+  }, [updateView])
 
-  function startDrag(event: PointerEvent<SVGSVGElement>) {
-    if (event.button !== 0 || !event.isPrimary) return
-    cancelAnimationFrame(frame.current)
-    suppressClick.current = false
-    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, start: liveView.current, moved: false }
+  function beginGesture(element: HTMLDivElement) {
+    gestureMoved.current = true
+    suppressClick.current = true
+    window.clearTimeout(provinceClick.current)
+    for (const id of pointers.current.keys()) element.setPointerCapture(id)
+    setHoverProvince(undefined)
+    setClusterMenu(undefined)
   }
 
-  function moveDrag(event: PointerEvent<SVGSVGElement>) {
-    const current = drag.current
-    if (!current || current.id !== event.pointerId) return
-    const dx = event.clientX - current.x
-    const dy = event.clientY - current.y
-    if (Math.hypot(dx, dy) <= 5 && !current.moved) return
-    if (!current.moved) {
-      current.moved = true
-      suppressClick.current = true
-      event.currentTarget.setPointerCapture(event.pointerId)
-      setHoverProvince(undefined)
-      setClusterMenu(undefined)
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0 || !(event.target instanceof Element)) return
+    const active = pointers.current
+    if (!active.size) {
+      gestureMoved.current = false
+      suppressClick.current = false
     }
-    updateView({ x: current.start.x + dx, y: current.start.y + dy, k: current.start.k })
+    if (!event.target.closest(event.pointerType === 'touch' ? '.map-surface, .map-float' : '.map-surface')) return
+    cancelAnimationFrame(frame.current)
+    active.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    if (active.size >= 2) beginGesture(event.currentTarget)
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const active = pointers.current
+    const previous = active.get(event.pointerId)
+    if (!previous) return
+    const next = { x: event.clientX, y: event.clientY }
+    if (!gestureMoved.current && distance(previous, next) <= 5) return
+    if (!gestureMoved.current) beginGesture(event.currentTarget)
+    const before = [...active.values()].slice(0, 2)
+    active.set(event.pointerId, next)
+    const old = liveView.current
+    if (before.length === 1) {
+      updateView({ x: old.x + next.x - previous.x, y: old.y + next.y - previous.y, k: old.k })
+      return
+    }
+    const after = [...active.values()].slice(0, 2)
+    const rect = event.currentTarget.getBoundingClientRect()
+    const local = ({ x, y }: Position) => ({ x: x - rect.left, y: y - rect.top })
+    const k = zoomLevel(old.k * Math.max(1, distance(after[0], after[1])) / Math.max(1, distance(before[0], before[1])))
+    updateView(zoomAt(old, k, local(midpoint(before[0], before[1])), local(midpoint(after[0], after[1]))))
+  }
+
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    pointers.current.delete(event.pointerId)
+  }
+
+  function doubleClick(event: MouseEvent<HTMLDivElement>) {
+    if (suppressClick.current || !(event.target instanceof Element) || !event.target.closest('.map-surface')) return
+    window.clearTimeout(provinceClick.current)
+    const rect = event.currentTarget.getBoundingClientRect()
+    const old = liveView.current
+    animateTo(zoomAt(old, zoomLevel(old.k * 1.85), { x: event.clientX - rect.left, y: event.clientY - rect.top }))
   }
 
   function zoomBy(multiplier: number) {
-    const k = zoomLevel(view.k * multiplier)
-    const x = width / 2
-    const y = height * .48
-    animateTo({ x: x - (x - view.x) * k / view.k, y: y - (y - view.y) * k / view.k, k })
+    const old = liveView.current
+    animateTo(zoomAt(old, zoomLevel(old.k * multiplier), { x: width / 2, y: height * .48 }))
   }
 
-  const regional = view.k >= 2.2 || Boolean(selectedProvince)
+  const regional = directPins || view.k >= 2.2 || Boolean(selectedProvince)
   const screenPoint = (place: Place): Point => {
     const [x, y] = layout.projection(place.coords)!
     return { place, x: x * view.k + view.x, y: y * view.k + view.y }
@@ -231,19 +353,30 @@ export function ChinaAtlasMap(props: Props) {
   const hoveredPoint = hoveredPlace && screenPoint(hoveredPlace)
   const priorityPoint = hoveredPoint ?? selectedPoint
   const emphasized = priorityPoint && inView(priorityPoint.x, priorityPoint.y) ? priorityPoint : undefined
+  const searchPins = directPins ? layoutSearchPins(points, width, height) : []
   const groups: Point[][] = []
-  for (const point of points) {
+  for (const point of directPins ? [] : points) {
     if (point.place.id === emphasized?.place.id) continue
     const previous = groups.find(([anchor]) => Math.abs(anchor.x - point.x) < 126 && Math.abs(anchor.y - point.y) < 42)
     if (previous) previous.push(point)
     else groups.push([point])
   }
-  const linePoints = route.map(screenPoint)
-  const line = linePoints.slice(1).map(({ x, y }, index) => {
+  const linePoints = route.map(({ place, day }) => ({ ...screenPoint(place), day }))
+  const distanceLabels: Position[] = []
+  const segments = linePoints.slice(1).map((to, index) => {
     const from = linePoints[index]
-    const bend = Math.min(56, Math.hypot(x - from.x, y - from.y) * .22)
-    return 'M' + from.x + ',' + from.y + ' Q' + (from.x + x) / 2 + ',' + ((from.y + y) / 2 - bend) + ' ' + x + ',' + y
-  }).join(' ')
+    const length = distance(from, to)
+    const center = midpoint(from, to)
+    const bend = Math.min(56, length * .36)
+    const label = { x: center.x, y: center.y - bend / 2 }
+    const sameDay = from.day === to.day
+    const showLabel = sameDay && length >= 82 && inView(label.x - 30, label.y - 11) && inView(label.x + 30, label.y + 11) &&
+      !distanceLabels.some(other => Math.abs(other.x - label.x) < 70 && Math.abs(other.y - label.y) < 24) &&
+      !linePoints.some(stop => stop !== from && stop !== to && Math.abs(stop.x - label.x) < 55 && Math.abs(stop.y - label.y) < 21)
+    if (showLabel) distanceLabels.push(label)
+    const d = `M${from.x},${from.y} Q${center.x},${center.y - bend} ${to.x},${to.y}`
+    return { d, day: to.day, sameDay, label: showLabel ? label : undefined, from, to }
+  })
 
   const tallies = useMemo(() => {
     const indexed = new Map(provinces.map(province => [province.name, { sights: 0, foods: 0, done: 0, wanted: 0 }]))
@@ -272,13 +405,15 @@ export function ChinaAtlasMap(props: Props) {
     return 20 + 57 * (tally.sights + tally.foods - lowest) / spread
   }
 
-  function pickProvince(province: ProvinceMeta) {
-    if (suppressClick.current) { suppressClick.current = false; return }
-    props.onProvince(province)
+  function pickProvince(event: MouseEvent<SVGPathElement>, province: ProvinceMeta) {
+    const mouse = event.detail > 0 && (!('pointerType' in event.nativeEvent) || event.nativeEvent.pointerType === 'mouse')
+    if (!mouse) { props.onProvince(province); return }
+    window.clearTimeout(provinceClick.current)
+    if (event.detail === 1) provinceClick.current = window.setTimeout(() => props.onProvince(province), 300)
   }
 
   function showProvince(event: { clientX: number; clientY: number }, province: ProvinceMeta) {
-    if (regional || drag.current?.moved) return
+    if (regional || (pointers.current.size && gestureMoved.current)) return
     const rect = root.current!.getBoundingClientRect()
     setHoverProvince({ province, x: event.clientX - rect.left, y: event.clientY - rect.top })
   }
@@ -321,13 +456,44 @@ export function ChinaAtlasMap(props: Props) {
     return []
   })
 
-  return <div className="map-board" ref={root} aria-label="中国旅行地图">
-    <svg className="map-surface" width={width} height={height} aria-label="中国省级行政区地图"
-      onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={() => { drag.current = undefined }}
-      onPointerCancel={() => { drag.current = undefined }} onPointerLeave={() => {
-        if (!drag.current?.moved) drag.current = undefined
-        setHoverProvince(undefined)
-      }}>
+  const markerObstacles = [
+    ...groups.map(([anchor, ...nearby]) => ({ ...anchor, halfWidth: nearby.length ? 17 : 63, halfHeight: 17 })),
+    ...searchPins.map(point => ({ ...point, halfWidth: 63, halfHeight: 16 })),
+    ...labelPositions.map(label => ({ ...label, halfWidth: label.width / 2, halfHeight: 11 })),
+    ...distanceLabels.map(label => ({ ...label, halfWidth: 30, halfHeight: 9 })),
+  ]
+  if (emphasized) markerObstacles.push({ ...emphasized, halfWidth: 63, halfHeight: 16 })
+  const routeBadges = linePoints.map((stop, index) => {
+    if (!inView(stop.x, stop.y)) return undefined
+    const halfWidth = index >= 99 ? 14 : 11
+    const halfHeight = 11
+    const offsets = [[-15, -31], [15, -31], [-15, 31], [15, 31], [-42, -29], [42, -29], [0, -52], [0, 52]]
+    const free = offsets.map(([dx, dy]) => ({ x: stop.x + dx, y: stop.y + dy })).find(position =>
+      inView(position.x - halfWidth, position.y - halfHeight) && inView(position.x + halfWidth, position.y + halfHeight) &&
+      markerObstacles.every(obstacle => Math.abs(position.x - obstacle.x) >= halfWidth + obstacle.halfWidth ||
+        Math.abs(position.y - obstacle.y) >= halfHeight + obstacle.halfHeight))
+    const position = free ?? { x: clamp(stop.x - 15, halfWidth, width - halfWidth),
+      y: clamp(stop.y - 31, halfHeight, height - halfHeight) }
+    markerObstacles.push({ ...position, halfWidth, halfHeight })
+    return { ...stop, ...position }
+  })
+
+  return <div className="map-board" ref={root} aria-label="中国旅行地图"
+    onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}
+    onLostPointerCapture={event => { if (event.target === event.currentTarget) endDrag(event) }}
+    onPointerLeave={event => {
+      if (!event.currentTarget.hasPointerCapture(event.pointerId)) endDrag(event)
+      setHoverProvince(undefined)
+    }}
+    onClickCapture={event => {
+      if (event.detail > 0 && suppressClick.current && event.target instanceof Element &&
+        event.target.closest('.map-surface, .map-float')) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+    }}
+    onDoubleClick={doubleClick}>
+    <svg className="map-surface" width={width} height={height} aria-label="中国省级行政区地图">
       <g transform={'translate(' + view.x + ' ' + view.y + ') scale(' + view.k + ')'}>
         <path d={layout.graticule} className="map-grid" />
         {layout.shapes.map(({ province, d }) => <path key={province.adcode} role="button" tabIndex={regional ? -1 : 0}
@@ -337,14 +503,19 @@ export function ChinaAtlasMap(props: Props) {
             opacity: selectedProvince && selectedProvince !== province.name ? .55 : !visibility.has(province.name) ? .62 : 1 }}
           onPointerMove={event => showProvince(event, province)}
           onPointerLeave={() => setHoverProvince(undefined)}
-          onClick={() => pickProvince(province)}
+          onClick={event => pickProvince(event, province)}
           onKeyDown={event => {
             if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); props.onProvince(province) }
           }} />)}
       </g>
       {labels.filter(label => label.displaced).map(({ province, x, y, anchorX, anchorY }) =>
         <line key={province.adcode} className="province-leader" x1={anchorX} y1={anchorY} x2={x} y2={y} />)}
-      {line && <path className="map-route-line" d={line} />}
+      {segments.map(({ d, day, sameDay }, index) => <path key={index} className="map-route-line" d={d}
+        data-day={day} data-color={Math.min(day, 5)} data-transfer={!sameDay || undefined} />)}
+      {segments.map(({ label, from, to }, index) => label && <text key={index} className="map-route-distance"
+        x={label.x} y={label.y} textAnchor="middle" dominantBaseline="central">
+        {Math.round(haversine(from.place.coords, to.place.coords))} km
+      </text>)}
     </svg>
 
     <div className="map-heading">
@@ -381,15 +552,18 @@ export function ChinaAtlasMap(props: Props) {
       if (group.length === 1) return renderPin(point)
       return <button key={point.place.id} className="cluster map-float" style={{ left: point.x, top: point.y }}
         aria-label={'展开 ' + group.length + ' 个地点'} onClick={() => {
-          const coords = layout.projection.invert!([(point.x - view.x) / view.k, (point.y - view.y) / view.k])!
-          if (view.k < 11.9) focusPoint(layout.projection(coords)!, zoomLevel(view.k * 1.8))
-          else setClusterMenu(group)
+          const closeTogether = group.every(({ place }, index) =>
+            group.slice(index + 1).every(other => haversine(place.coords, other.place.coords) < 25))
+          if (view.k >= 4.2 || closeTogether) setClusterMenu(group)
+          else fitPlaces(group.map(item => item.place), 0, Math.min(4.2, view.k * 1.45))
         }}>{group.length}</button>
     })}
-    {emphasized && renderPin(emphasized, true)}
-    {linePoints.map(({ x, y, place }, index) => inView(x, y) && <button key={index} className="route-number map-float"
-      style={{ left: x + 11, top: y + 11 }} aria-label={'行程第 ' + (index + 1) + ' 站 ' + place.name}
-      onClick={() => props.onPlace(place)}>{index + 1}</button>)}
+    {searchPins.map(point => renderPin(point, point.place.id === emphasized?.place.id))}
+    {emphasized && !searchPins.some(point => point.place.id === emphasized.place.id) && renderPin(emphasized, true)}
+    {routeBadges.map((stop, index) => stop && <button key={index} className="route-number map-float"
+      data-color={Math.min(stop.day, 5)} style={{ left: stop.x, top: stop.y }}
+      aria-label={'行程第 ' + (index + 1) + ' 站 ' + stop.place.name}
+      onClick={() => props.onPlace(stop.place)}>{index + 1}</button>)}
     {hoverProvince && <div role="tooltip" className="province-tooltip" style={{
       left: Math.max(8, Math.min(width - 238, hoverProvince.x + 13)),
       top: Math.max(8, Math.min(height - 132, hoverProvince.y + 13)),
@@ -397,12 +571,21 @@ export function ChinaAtlasMap(props: Props) {
       <strong>{hoverProvince.province.name}</strong><p>{hoverProvince.province.summary}</p>
       <small>{tallies.get(hoverProvince.province.name)!.sights} 景 · {tallies.get(hoverProvince.province.name)!.foods} 味 · 已打卡 {tallies.get(hoverProvince.province.name)!.done}</small>
     </div>}
-    {clusterMenu && <div className="cluster-menu">
+    {!directPins && clusterMenu && <div className="cluster-menu" role="region" aria-label="聚合地点">
       <div className="section-row"><strong>这一带的地点</strong><button className="icon-button" aria-label="关闭聚合地点" onClick={() => setClusterMenu(undefined)}><X size={16} /></button></div>
-      {clusterMenu.map(({ place }) => <button key={place.id} onClick={() => {
-        setClusterMenu(undefined)
-        props.onPlace(place)
-      }}>{place.name} · {formatPrice(placeCost(place))}</button>)}
+      {clusterMenu.map(({ place }) => <div key={place.id} className={'cluster-item ' + place.type}>
+        <button type="button" className="cluster-place" onClick={() => {
+          setClusterMenu(undefined)
+          props.onPlace(place)
+        }}>
+          <ArtworkCover {...place} imageUrl={progress.customImagesById[place.id]} mode={progress.coverMode} eager />
+          <span><strong>{place.name}</strong><small>{place.type === 'attraction' ? '景点' : '美食'} · {formatPrice(placeCost(place))}</small></span>
+        </button>
+        <button type="button" className="quiet-button cluster-trip" aria-label={place.name + '加入行程'}
+          disabled={props.tripIds.has(place.id)} onClick={() => props.onTrip(place)}>
+          {props.tripIds.has(place.id) ? '已加入' : '+ 行程'}
+        </button>
+      </div>)}
     </div>}
     {props.previewName && <div className="route-preview"><span>路线预览 · {props.previewName}</span>
       <button className="icon-button" aria-label="关闭路线预览" onClick={props.onClearPreview}><X size={15} /></button></div>}
@@ -412,7 +595,7 @@ export function ChinaAtlasMap(props: Props) {
       </svg>
       <span>南海诸岛及九段线</span>
     </div>
-    <div className="map-credit"><span>地图数据 · DataV</span><a href="./media/credits.json">图片来源</a></div>
+    <div className="map-credit"><span>地图数据 · DataV</span><a href={mediaCredits}>图片来源</a></div>
   </div>
 }
 

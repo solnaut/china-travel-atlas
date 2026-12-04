@@ -22,6 +22,7 @@
     "typecheck": "tsc --noEmit",
     "prepare:geo": "node scripts/prepare-geo.mjs",
     "fetch:media": "node scripts/fetch-media.mjs",
+    "optimize:media": "node scripts/optimize-media.mjs",
     "deploy:pages": "node scripts/deploy-gh-pages.mjs"
   },
   "dependencies": {
@@ -32,7 +33,6 @@
     "@tauri-apps/plugin-process": "2.4.0",
     "@tauri-apps/plugin-updater": "2.14.1",
     "d3-geo": "^3.1.1",
-    "framer-motion": "^12.0.0",
     "lucide-react": "^0.577.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

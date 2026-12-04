@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { chromium } from 'playwright-core'
+import { sample, verifyMedia } from './lib/media-test.mjs'
 
 const candidates = [
   process.env.ATLAS_CHROMIUM_PATH,
@@ -12,6 +13,9 @@ const candidates = [
 ]
 const executablePath = candidates.find(path => path && existsSync(path))
 assert(existsSync('dist/index.html'), 'Run npm run build before the browser tests.')
+const images = verifyMedia('public')
+assert.deepEqual(verifyMedia('dist'), images)
+console.log(`✓ ${images.length} WebP photos match the source and production manifests`)
 
 const port = await new Promise((resolve, reject) => {
   const socket = createServer().listen(0, '127.0.0.1', () => {
@@ -20,7 +24,9 @@ const port = await new Promise((resolve, reject) => {
   })
   socket.on('error', reject)
 })
-const url = 'http://127.0.0.1:' + port
+const origin = 'http://127.0.0.1:' + port
+const base = (process.env.VITE_BASE_PATH || '/').replace(/\/?$/, '/')
+const url = origin + base
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
   stdio: 'inherit', windowsHide: true,
 })
@@ -44,6 +50,7 @@ try {
   console.log('Headless Chromium ' + browser.version())
   await desktop()
   await mobile()
+  await clusters()
   for (const [name, items] of Object.entries(failures)) assert.deepEqual(items, [], name + ' browser errors or requests')
   console.log('Desktop + mobile: console errors 0, page errors 0, external requests 0, local HTTP errors 0')
 } finally {
@@ -55,7 +62,7 @@ async function newPage(options) {
   const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'], ...options })
   await context.route('**/*', route => {
     const requestUrl = route.request().url()
-    if (/^https?:/.test(requestUrl) && new URL(requestUrl).origin !== url) {
+    if (/^https?:/.test(requestUrl) && new URL(requestUrl).origin !== origin) {
       failures.external.push(requestUrl)
       return route.abort()
     }
@@ -77,6 +84,13 @@ async function overflow(page) {
     body: document.body.scrollWidth,
   }))
   assert(sizes.document <= sizes.viewport && sizes.body <= sizes.viewport, 'Horizontal overflow: ' + JSON.stringify(sizes))
+}
+
+async function mapTransform(page) {
+  return page.locator('.map-surface > g').first().evaluate(group => {
+    const matrix = group.transform.baseVal.consolidate().matrix
+    return { x: matrix.e, y: matrix.f, k: matrix.a }
+  })
 }
 
 async function desktop() {
@@ -102,10 +116,7 @@ async function desktop() {
   const surface = page.locator('.map-surface')
   const board = await surface.boundingBox()
   const anchor = { x: board.width * .49, y: board.height * .42 }
-  const transform = () => page.locator('.map-surface g').evaluate(group => {
-    const matrix = group.transform.baseVal.consolidate().matrix
-    return { x: matrix.e, y: matrix.f, k: matrix.a }
-  })
+  const transform = () => mapTransform(page)
   await page.mouse.move(board.x + anchor.x, board.y + anchor.y)
   await page.mouse.wheel(0, -240)
   await page.waitForFunction(() => document.querySelector('.map-surface g').transform.baseVal.consolidate().matrix.a > 1)
@@ -117,6 +128,41 @@ async function desktop() {
   await page.mouse.move(board.x + 85, board.y + 280, { steps: 5 })
   await page.mouse.up()
   assert(Math.abs((await transform()).x - zoomed.x - 40) < 1)
+  await page.getByRole('button', { name: '重置全国' }).click()
+  await page.waitForFunction(() => document.querySelector('.map-surface g').transform.baseVal.consolidate().matrix.a === 1)
+  const pointer = await surface.evaluate(svg => {
+    const box = svg.getBoundingClientRect()
+    for (let y = 160; y < box.height - 100; y += 8) {
+      for (let x = box.width * .27; x < box.width * .75; x += 8) {
+        if (document.elementFromPoint(box.x + x, box.y + y)?.matches('.map-province')) return { x, y }
+      }
+    }
+    throw new Error('No unobstructed province surface for double-click test')
+  })
+  const initial = await transform()
+  await page.mouse.dblclick(board.x + pointer.x, board.y + pointer.y)
+  await page.waitForFunction(() => Math.abs(document.querySelector('.map-surface > g').transform.baseVal.consolidate().matrix.a - 1.85) < .001)
+  const doubled = await transform()
+  assert(Math.abs((pointer.x - doubled.x) / doubled.k - (pointer.x - initial.x) / initial.k) < 2)
+  assert(Math.abs((pointer.y - doubled.y) / doubled.k - (pointer.y - initial.y) / initial.k) < 2)
+  assert(!(await page.locator('.province-filter').isVisible()), 'Double-click must not select a province')
+  await page.mouse.wheel(0, -4000)
+  await page.waitForFunction(() => document.querySelector('.map-surface > g').transform.baseVal.consolidate().matrix.a === 12)
+  for (const [x, y] of [[-1500, -1000], [2500, 1700]]) {
+    await page.mouse.move(board.x + 50, board.y + 250)
+    await page.mouse.down()
+    await page.mouse.move(x, y, { steps: 5 })
+    await page.mouse.up()
+    assert(await surface.evaluate(svg => {
+      const box = svg.getBoundingClientRect()
+      for (let y = 28; y < box.height - 28; y += 8) {
+        for (let x = 28; x < box.width - 28; x += 8) {
+          if (document.elementFromPoint(box.x + x, box.y + y)?.matches('.map-province')) return true
+        }
+      }
+      return false
+    }), 'Extreme drag must leave country geometry in the viewport')
+  }
   await page.getByRole('button', { name: '重置全国' }).click()
   await page.waitForFunction(() => document.querySelector('.map-surface g').transform.baseVal.consolidate().matrix.a === 1)
 
@@ -133,10 +179,18 @@ async function desktop() {
   await westLake.click()
   const detail = page.locator('.detail-drawer')
   await detail.getByRole('heading', { name: '透明花费' }).waitFor()
+  const photo = detail.locator(`img[src="${base}${sample}"]`).first()
+  await photo.waitFor()
+  assert(await photo.evaluate(async image => { await image.decode(); return image.naturalWidth > 0 }))
+  const attribution = page.getByRole('link', { name: '图片来源' })
+  assert.equal(await attribution.getAttribute('href'), base + 'media/credits.json')
+  const credit = await page.request.get(url + 'media/credits.json')
+  assert(credit.ok())
+  assert.equal((await credit.json())['zj-westlake'].path, '/' + sample)
   await detail.getByRole('button', { name: '去过' }).click()
   await detail.getByRole('button', { name: '加入行程' }).click()
   await detail.getByRole('textbox', { name: '我的私人笔记' }).fill('带上相机去看清晨西湖。')
-  const addedImage = 'public/media/attractions/zj-westlake.jpg'
+  const addedImage = 'public/' + sample
   await detail.getByLabel('上传个人照片').setInputFiles(addedImage)
   await detail.getByText('照片已保存。', { exact: true }).waitFor()
   const dimensions = await detail.locator('img[src^="data:"]').evaluate(async image => {
@@ -162,6 +216,11 @@ async function desktop() {
   await detail.getByRole('button', { name: '关闭详情' }).click()
   const dock = page.getByRole('region', { name: '逛吃行程画布' })
   await dock.getByRole('button', { name: '展开行程' }).click()
+  await page.waitForFunction(() => {
+    const dockTop = document.querySelector('.trip-dock').getBoundingClientRect().top
+    const stops = [...document.querySelectorAll('.route-number')]
+    return stops.length === 3 && stops.every(stop => stop.getBoundingClientRect().bottom < dockTop)
+  })
   await dock.locator('.trip-options').getByRole('button', { name: '顺路排序' }).click()
   await dock.getByRole('status').getByText(/节省 .* km/).waitFor()
   assert.equal(await dock.locator('.trip-stop').count(), 3)
@@ -181,13 +240,27 @@ async function desktop() {
   assert.equal((await page.pdf()).subarray(0, 4).toString(), '%PDF')
   await page.emulateMedia({ media: 'screen' })
   await dock.getByRole('button', { name: '收起行程' }).click()
+  await page.getByRole('searchbox').fill('故宫博物院')
+  await page.getByRole('searchbox').press('Enter')
+  await detail.getByRole('button', { name: '加入行程' }).click()
+  await detail.getByRole('button', { name: '关闭详情' }).click()
+  await dock.getByRole('button', { name: '展开行程' }).click()
+  const mileage = page.locator('.map-route-distance').first()
+  await mileage.waitFor()
+  assert.match(await mileage.textContent(), /\d+ km/)
+  const dayOne = page.locator('.map-route-line[data-day="1"]').first()
+  const dayTwo = page.locator('.map-route-line[data-day="2"]').first()
+  const stroke = path => path.evaluate(element => getComputedStyle(element).stroke)
+  assert.notEqual(await stroke(dayOne), await stroke(dayTwo))
+  assert.equal(await dayTwo.evaluate(element => getComputedStyle(element).animationName), 'route-flow')
+  await dock.getByRole('button', { name: '收起行程' }).click()
 
   await page.getByRole('button', { name: /精选路线/ }).click()
   let dialog = page.getByRole('dialog')
   assert.equal(await dialog.locator('.library-card').count(), 13)
   await dialog.getByRole('button', { name: '地图预览' }).first().click()
   await page.locator('.route-preview').waitFor()
-  await page.locator('.map-route-line').waitFor()
+  await page.locator('.map-route-line[data-day]').first().waitFor({ state: 'attached' })
   await page.getByRole('button', { name: '关闭路线预览' }).click()
   await page.getByRole('button', { name: /精选路线/ }).click()
   await dialog.getByRole('button', { name: '导入行程' }).first().click()
@@ -226,6 +299,17 @@ async function desktop() {
   await dialog.getByRole('status').getByText('个人备份已恢复。').waitFor()
   await dialog.getByRole('button', { name: '关闭弹窗' }).click()
   await page.reload({ waitUntil: 'networkidle' })
+  await page.getByRole('searchbox').fill('长沙')
+  await page.getByRole('searchbox').press('Enter')
+  await page.waitForFunction(() => document.querySelector('.map-surface > g').transform.baseVal.consolidate().matrix.a > 8.9)
+  assert(await page.getByRole('button', { name: '地图地点 橘子洲' }).isVisible())
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (let step = 0; step < 4; step++) await page.getByRole('button', { name: '缩小地图' }).click()
+  assert((await mapTransform(page)).k < 2.2)
+  assert(await page.getByRole('button', { name: '地图地点 橘子洲' }).isVisible())
+  assert.equal(await page.locator('.cluster').count(), 0, 'Small search result sets should show individual photo pins')
+  assert(!(await detail.isVisible()), 'A partial search should not open a detail drawer')
+  await page.getByRole('button', { name: '重置全国' }).click()
   await page.getByRole('searchbox').fill('手作桂花糯米糍')
   await page.getByRole('searchbox').press('Enter')
   await detail.getByRole('heading', { name: '手作桂花糯米糍', exact: true }).waitFor()
@@ -239,7 +323,9 @@ async function desktop() {
 }
 
 async function mobile() {
-  const { page, context } = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+  const { page, context } = await newPage({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
+  })
   await overflow(page)
   if (screenshots) await page.screenshot({ path: 'dist/.inspection/mobile.png' })
   const cdp = await context.newCDPSession(page)
@@ -253,7 +339,36 @@ async function mobile() {
   await touch('touchEnd')
   await page.waitForFunction(() =>
     document.querySelector('.map-surface g').transform.baseVal.consolidate().matrix.e > 30)
-  await page.getByRole('button', { name: '重置全国' }).tap()
+  // Chromium can suppress a synthetic tap sent immediately after a pan.
+  const reset = page.getByRole('button', { name: '重置全国' })
+  await reset.press('Enter')
+  await page.waitForFunction(() => Math.abs(document.querySelector('.map-surface g').transform.baseVal.consolidate().matrix.e) < .01)
+  const touchY = surface.y + surface.height * .54
+  const pair = (type, left, right, dy = 0) => cdp.send('Input.dispatchTouchEvent', {
+    type, touchPoints: type === 'touchEnd' ? [] : [{ id: 1, x: left, y: touchY + dy }, { id: 2, x: right, y: touchY + dy }],
+  })
+  await pair('touchStart', 65, 155)
+  await pair('touchMove', 37, 205, 20)
+  await page.waitForFunction(() => document.querySelector('.map-surface g').transform.baseVal.consolidate().matrix.a > 1.6)
+  const pinched = await mapTransform(page)
+  assert(Math.abs(pinched.k - 168 / 90) < .02)
+  assert(Math.abs((121 - surface.x - pinched.x) / pinched.k - (110 - surface.x)) < 2)
+  assert(Math.abs((touchY + 20 - surface.y - pinched.y) / pinched.k - (touchY - surface.y)) < 2)
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd', touchPoints: [{ id: 2, x: 205, y: touchY + 20 }],
+  })
+  assert.deepEqual(await mapTransform(page), pinched, 'Lifting one finger must keep the pinch view')
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchMove', touchPoints: [{ id: 1, x: 61, y: touchY + 34 }],
+  })
+  await page.waitForFunction(expected => {
+    const matrix = document.querySelector('.map-surface > g').transform.baseVal.consolidate().matrix
+    return Math.abs(matrix.e - expected.x - 24) < 1 && Math.abs(matrix.f - expected.y - 14) < 1 &&
+      Math.abs(matrix.a - expected.k) < .01
+  }, pinched)
+  await pair('touchEnd')
+  assert(!(await page.locator('.province-filter').isVisible()), 'A pinch must never select a province')
+  await reset.press('Enter')
   await page.getByRole('button', { name: '探索列表', exact: true }).tap()
   const sidebar = page.getByRole('complementary', { name: '探索景点与美食' })
   await sidebar.getByRole('button', { name: '美食', exact: true }).tap()
@@ -261,16 +376,59 @@ async function mobile() {
   const detail = page.locator('.detail-drawer')
   await detail.getByRole('heading', { name: '寻味概览' }).waitFor()
   await overflow(page)
+  await detail.getByRole('button', { name: '加入行程' }).tap()
   await detail.getByRole('button', { name: '关闭详情' }).tap()
   await page.getByRole('button', { name: '展开行程' }).tap()
   await page.getByRole('heading', { name: 'Day 1', exact: true }).waitFor()
+  await page.waitForFunction(() => {
+    const stop = document.querySelector('.route-number')
+    return stop && stop.getBoundingClientRect().bottom < document.querySelector('.trip-dock').getBoundingClientRect().top
+  })
   await overflow(page)
   await page.getByRole('button', { name: '收起行程' }).tap()
   await page.getByRole('button', { name: '收录宝藏' }).tap()
   await page.getByRole('heading', { name: '收录我的宝藏' }).waitFor()
   await overflow(page)
   await page.getByRole('button', { name: '关闭弹窗' }).tap()
-  console.log('✓ 1440×900 desktop and 390×844 touch viewport, no horizontal overflow')
+  console.log('✓ 1440×900 desktop and 390×844 touch, double-click, 12× pan bounds, pinch-to-pan, and no horizontal overflow')
+  await context.close()
+}
+
+async function clusters() {
+  const { page, context } = await newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+  await page.locator('.map-province[aria-label*="澳门"]').press('Enter')
+  const zoomOut = page.getByRole('button', { name: '缩小地图' })
+  await zoomOut.click()
+  await zoomOut.click()
+  const low = await mapTransform(page)
+  assert(low.k < 4.2)
+  await page.locator('.cluster').first().click()
+  const menu = page.getByRole('region', { name: '聚合地点' })
+  await menu.waitFor()
+  assert.deepEqual(await mapTransform(page), low)
+  const item = menu.locator('.cluster-item').filter({ hasText: '氹仔旧城区' })
+  assert.match(await item.textContent(), /景点.*免费/)
+  await item.locator('.artwork img').waitFor()
+  await item.getByRole('button', { name: '氹仔旧城区加入行程' }).click()
+  assert(await item.getByRole('button', { name: '氹仔旧城区加入行程' }).isDisabled())
+  await item.locator('.cluster-place').click()
+  const detail = page.locator('.detail-drawer')
+  await detail.getByRole('heading', { name: '氹仔旧城区', exact: true }).waitFor()
+  await detail.getByRole('button', { name: '关闭详情' }).click()
+  await page.getByRole('button', { name: '放大地图' }).click()
+  assert((await mapTransform(page)).k >= 4.2)
+  await page.locator('.cluster').first().click()
+  await menu.waitFor()
+  await overflow(page)
+  await page.getByRole('button', { name: '山河寻味 · 返回全国' }).click()
+  await page.locator('.map-province[aria-label="聚焦广东省"]').press('Enter')
+  for (let step = 0; step < 4; step++) await zoomOut.click()
+  const wide = await mapTransform(page)
+  assert(wide.k < 2.2)
+  await page.locator('.cluster').first().click()
+  assert((await mapTransform(page)).k > wide.k)
+  assert(!(await menu.isVisible()))
+  console.log('✓ close-range and high-zoom clusters show photo cards and direct actions, wide clusters fit their members')
   await context.close()
 }
 

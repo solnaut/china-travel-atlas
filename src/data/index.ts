@@ -23,8 +23,10 @@ export interface ChinaGeoProperties {
 export const chinaGeo = sourceGeo as FeatureCollection<Polygon | MultiPolygon, ChinaGeoProperties>
 const rawBase = import.meta.env.BASE_URL
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`
+const mediaPath = (path: string) => base + path.replace(/^\/+/, '')
+export const mediaCredits = mediaPath('/media/credits.json')
 export const media: Readonly<Partial<Record<string, string>>> = Object.fromEntries(
-  Object.entries(mediaManifest).map(([id, path]) => [id, `${base}${path.replace(/^\/+/, '')}`]),
+  Object.entries(mediaManifest).map(([id, path]) => [id, mediaPath(path)]),
 )
 
 const groups = [...east, ...south, ...southwest, ...northwest, ...north, ...northeast, ...central, ...hmt]

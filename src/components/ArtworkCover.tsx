@@ -191,7 +191,8 @@ export interface ArtworkCoverProps {
 
 function localImage(url?: string) {
   if (!url) return undefined
-  if (/^(?:blob:|data:image\/(?:jpeg|png|webp|avif|gif);base64,)/i.test(url)) return url
+  if (/^data:image\/(?:jpeg|png|webp|avif|gif);base64,/i.test(url)) return url
+  if (url.startsWith('blob:') && URL.canParse(url) && new URL(url).origin === window.location.origin) return url
   // Disallow protocol-relative URLs and encoded or literal slash/backslash escapes at the root.
   if (/^\/(?![\\/]|%2f|%5c)[^\\\u0000-\u0020]*$/i.test(url)) return url
   return undefined

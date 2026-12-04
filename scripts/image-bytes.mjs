@@ -85,10 +85,12 @@ function stripJpeg(bytes) {
 }
 
 function stripChunks(bytes, webp) {
+  if (webp && bytes.readUInt32LE(4) + 8 !== bytes.length) return null
   const head = Buffer.from(bytes.subarray(0, webp ? 12 : 8))
   const parts = [head]
   let offset = head.length
-  const unwanted = webp ? ['EXIF', 'XMP '] : ['tEXt', 'iTXt', 'zTXt', 'eXIf']
+  const unwanted = webp ? ['EXIF', 'XMP ', 'ICCP'] : ['tEXt', 'iTXt', 'zTXt', 'eXIf']
+  let imageData = false
   while (offset + 8 <= bytes.length) {
     const length = webp ? bytes.readUInt32LE(offset + 4) : bytes.readUInt32BE(offset)
     const name = bytes.toString('ascii', offset + (webp ? 0 : 4), offset + (webp ? 4 : 8))
@@ -96,12 +98,16 @@ function stripChunks(bytes, webp) {
     if (next > bytes.length) return null
     if (!unwanted.includes(name)) {
       const chunk = Buffer.from(bytes.subarray(offset, next))
-      if (webp && name === 'VP8X' && chunk.length > 8) chunk[8] &= ~0x0c
+      if (webp && name === 'VP8X') {
+        if (length !== 10) return null
+        chunk[8] &= ~0x2c
+      }
+      if (name === 'VP8 ' || name === 'VP8L' || name === 'ANMF') imageData = true
       parts.push(chunk)
     }
     offset = next
   }
-  if (offset !== bytes.length) return null
+  if (offset !== bytes.length || (webp && !imageData)) return null
   const result = Buffer.concat(parts)
   if (webp) result.writeUInt32LE(result.length - 8, 4)
   return result

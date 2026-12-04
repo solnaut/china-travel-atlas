@@ -37,6 +37,9 @@ export default function App() {
   const [toast, setToast] = useState<{ message: string; blind: boolean }>()
   const timer = useRef<number | undefined>(undefined)
   const map = useRef<AtlasMapHandle>(null)
+  const mapStage = useRef<HTMLDivElement>(null)
+  const dock = useRef<HTMLElement>(null)
+  const fittedTrip = useRef('')
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const places = useMemo(() => mergePlaces(progress.customPlaces), [progress.customPlaces])
@@ -51,18 +54,32 @@ export default function App() {
   const tripIds = new Set(activeTrip.stops.map(stop => stop.placeId))
   const selected = detailStack.at(-1) ?? ''
   const detail = placeIndex.get(selected)
-  const routePlaces = (route: CuratedRoute) => route.stops.flatMap(stop => {
+  const routeStops = (route: CuratedRoute) => route.stops.flatMap(stop => {
     const place = placeIndex.get(stop.id)
-    return place ? [place] : []
+    return place ? [{ place, day: stop.day }] : []
   })
-  const displayedRoute = preview ? routePlaces(preview) : [...activeTrip.stops].sort((a, b) => a.day - b.day)
+  const activeRoute = useMemo(() => [...activeTrip.stops].sort((a, b) => a.day - b.day)
     .flatMap(stop => {
       const place = placeIndex.get(stop.placeId)
-      return place ? [place] : []
-    })
+      return place ? [{ place, day: stop.day }] : []
+    }), [activeTrip.stops, placeIndex])
+  const displayedRoute = preview ? routeStops(preview) : activeRoute
   const onBounds = useCallback((bounds: ViewportBounds) => {
     setFilters(current => ({ ...current, bounds }))
   }, [])
+
+  function bottomInset() {
+    if (!dock.current || !mapStage.current) return 0
+    return Math.max(0, mapStage.current.getBoundingClientRect().bottom - dock.current.getBoundingClientRect().top)
+  }
+
+  useEffect(() => {
+    if (!tripOpen || !activeRoute.length) { fittedTrip.current = ''; return }
+    const signature = JSON.stringify([activeTrip.id, activeRoute.map(({ place }) => place.coords)])
+    if (fittedTrip.current === signature) return
+    fittedTrip.current = signature
+    map.current?.fitPlaces(activeRoute.map(({ place }) => place), bottomInset())
+  }, [tripOpen, activeTrip.id, activeRoute])
 
   function notify(message: string, blind = false) {
     window.clearTimeout(timer.current)
@@ -112,13 +129,19 @@ export default function App() {
   }
 
   function handleSearch(query: string) {
-    const term = query.trim().normalize('NFKC')
-    const exact = places.find(place => place.name.normalize('NFKC') === term) ??
-      places.find(place => place.wikiTitle.normalize('NFKC') === term)
-    if (exact) { chooseSearch(exact); return }
-    adjustFilters({ query: query.trim(), province: '' })
+    const normalize = (value: string) => value.trim().normalize('NFKC').toLowerCase()
+    const term = normalize(query)
+    const byName = term ? places.filter(place => normalize(place.name) === term) : []
+    const exact = byName.length || !term ? byName : places.filter(place =>
+      normalize(place.wikiTitle) === term || (place.wikiTitleEn && normalize(place.wikiTitleEn) === term))
+    if (exact.length === 1) { chooseSearch(exact[0]); return }
+    const next = { query: query.trim(), province: '', bounds: undefined }
+    adjustFilters(next)
     setDetailStack([])
-    map.current?.resetView()
+    setPreview(undefined)
+    const matches = term ? filterPlaces(places, { ...filters, ...next }, progress) : []
+    if (matches.length > 0 && matches.length <= 24) map.current?.fitPlaces(matches, tripOpen ? bottomInset() : 0)
+    else map.current?.resetView()
   }
 
   function blindBox() {
@@ -213,10 +236,12 @@ export default function App() {
           selected={selected} hovered={listHover || pinHover} mapHover={pinHover} linked={linked} mobileOpen={mobileList}
           onMobileClose={() => setMobileList(false)} onFilter={adjustFilters} onProvince={focusProvince} onHover={setListHover}
           onOpen={place => openPlace(place, true)} onClear={home} />
-        <div className="map-stage">
+        <div ref={mapStage} className="map-stage">
           <ChinaAtlasMap ref={map} allPlaces={places} visiblePlaces={visible} selectedProvince={filters.province}
             selectedPlace={detail ?? placeIndex.get(locatedId)} season={filters.season} progress={progress} hovered={listHover}
             route={displayedRoute} previewName={preview?.title ?? ''} onClearPreview={() => setPreview(undefined)}
+            directPins={Boolean(filters.query.trim()) && visible.length > 0 && visible.length <= 24}
+            tripIds={tripIds} onTrip={toggleTrip}
             linked={linked} onLink={value => {
               setLinked(value)
               if (!value) adjustFilters({ bounds: undefined })
@@ -226,8 +251,11 @@ export default function App() {
             setMobileList(!mobileList)
             if (!mobileList) { setDetailStack([]); setTripOpen(false) }
           }}><PanelsTopLeft size={17} />探索列表</button>
-          <TripDock trip={activeTrip} trips={progress.savedTrips} places={placeIndex} open={tripOpen}
-            onToggle={setTripOpen} onUpdate={editTrip} onSelect={id => {
+          <TripDock ref={dock} trip={activeTrip} trips={progress.savedTrips} places={placeIndex} open={tripOpen}
+            onToggle={open => {
+              if (open) setPreview(undefined)
+              setTripOpen(open)
+            }} onUpdate={editTrip} onSelect={id => {
               update(current => ({ ...current, activeTripId: id }))
               setPreview(undefined)
             }}
@@ -252,13 +280,12 @@ export default function App() {
           setFilters(emptyFilters)
           setDetailStack([])
           setPreview(route)
-          map.current?.fitPlaces(routePlaces(route))
+          map.current?.fitPlaces(routeStops(route).map(({ place }) => place), tripOpen ? bottomInset() : 0)
         }} onImport={route => {
           insertTrip(cloneRoute(route))
           setModal(undefined)
           setTripOpen(true)
           setDetailStack([])
-          map.current?.fitPlaces(routePlaces(route))
           notify('已导入「' + route.title + '」')
         }} />}
       {modal === 'add' && <AddPlaceModal province={filters.province} places={places} onSave={savePlace} onClose={() => setModal(undefined)} />}

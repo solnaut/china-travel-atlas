@@ -1,8 +1,11 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import {
-  attractionById, attractions, chinaGeo, curatedRoutes, foodById, foods, media, provinces,
+  attractionById, attractions, chinaGeo, curatedRoutes, foodById, foods, provinces,
 } from '../data'
+import media from '../data/media-manifest.json'
 import type { Coordinates } from '../types/atlas'
 import { defaultTheme, themeList } from '../config/themes'
 
@@ -150,23 +153,33 @@ describe('全国景点、美食与路线', () => {
 
 describe('离线图片与皮肤', () => {
   it('本地清单只含真实且有图片签名的项目资源', () => {
-    expect(Object.keys(media).length).toBeGreaterThan(0)
+    expect(Object.keys(media).length).toBeGreaterThanOrEqual(213)
+    const mediaRoot = fileURLToPath(new URL('media/', publicUrl))
+    const files = readdirSync(mediaRoot, { recursive: true, withFileTypes: true })
+      .filter(entry => entry.isFile() && relative(mediaRoot, entry.parentPath))
+      .map(entry => ['/media', relative(mediaRoot, entry.parentPath).replaceAll('\\', '/'), entry.name].join('/'))
+    expect(files.sort()).toEqual(Object.values(media).sort())
     const credits: Record<string, { path: string; source: string; author?: string; license?: string }> =
       JSON.parse(readFileSync(new URL('media/credits.json', publicUrl), 'utf8'))
     expect(Object.keys(credits).sort()).toEqual(Object.keys(media).sort())
     for (const [id, path] of Object.entries(media)) {
       const group = attractionById.has(id) ? 'attractions' : foodById.has(id) ? 'foods' : null
       expect(group, id).not.toBeNull()
-      expect(path, id).toMatch(new RegExp(`^/media/${group}/${id}\\.(jpg|png|webp)$`))
+      expect(path, id).toBe(`/media/${group}/${id}.webp`)
       const content = readFileSync(new URL(path!.slice(1), publicUrl))
       expect(content.length, id).toBeGreaterThan(1024)
-      const valid =
-        (path!.endsWith('.jpg') && content.subarray(0, 3).equals(Buffer.from([255, 216, 255]))) ||
-        (path!.endsWith('.png') && content.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) ||
-        (path!.endsWith('.webp') && content.toString('ascii', 0, 4) === 'RIFF' && content.toString('ascii', 8, 12) === 'WEBP')
-      expect(valid, id).toBe(true)
+      expect(content.toString('ascii', 0, 4), id).toBe('RIFF')
+      expect(content.toString('ascii', 8, 12), id).toBe('WEBP')
+      expect(content.readUInt32LE(4) + 8, id).toBe(content.length)
+      for (let offset = 12; offset < content.length;) {
+        expect(['EXIF', 'XMP ', 'ICCP'], id).not.toContain(content.toString('ascii', offset, offset + 4))
+        const length = content.readUInt32LE(offset + 4)
+        offset += 8 + length + (length % 2)
+        expect(offset, id).toBeLessThanOrEqual(content.length)
+      }
       expect(credits[id]?.path, id).toBe(path)
       expect(credits[id]?.source, id).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+      expect(credits[id]?.license, id).toBeTruthy()
     }
   })
 

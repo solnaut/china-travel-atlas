@@ -121,7 +121,7 @@
   box-shadow: 0 8px 22px #0006, inset 0 1px #b4d9ff21;
 }
 [data-theme="nightmap"] :is(.price-pin, .cluster, .province-badge) { box-shadow: 0 0 13px #93f3ef37; }
-[data-theme="nightmap"] .map-route-line { filter: drop-shadow(0 0 4px var(--route)); }
+[data-theme="nightmap"] .map-route-line { filter: drop-shadow(0 0 3px var(--day-color)); }
 [data-theme="nightmap"] .map-province { stroke-opacity: .72; }
 [data-theme="song"] .map-board {
   background:
