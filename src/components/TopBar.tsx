@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { Ref } from 'react'
 import { Compass, MapPinned, Palette, Plus, Route, Search, Shuffle, X } from 'lucide-react'
 import { themeList } from '../config/themes'
 import type { AtlasProgress, Place, ThemeId } from '../types/atlas'
@@ -6,6 +7,8 @@ import type { AtlasProgress, Place, ThemeId } from '../types/atlas'
 const hot = ['川西', '免费', '早茶', '火锅', '雪山', '古镇', '海岛', '夜宵']
 
 interface Props {
+  searchRef: Ref<HTMLInputElement>
+  suspended?: boolean
   progress: AtlasProgress
   counts: { sights: number; foods: number }
   query: string
@@ -36,7 +39,7 @@ export function TopBar(props: Props) {
     document.addEventListener('pointerdown', close)
     return () => document.removeEventListener('pointerdown', close)
   }, [])
-  return <header className="topbar">
+  return <header className="topbar" inert={props.suspended}>
     <div className="brand-group">
       <button className="brand" type="button" aria-label="山河寻味 · 返回全国" onClick={props.onHome}>
         <span className="brand-mark"><Compass size={20} strokeWidth={1.6} /></span><span>山河寻味</span>
@@ -48,10 +51,13 @@ export function TopBar(props: Props) {
       setSearchOpen(false)
       props.onSubmit(props.query)
     }} onKeyDown={event => {
-      if (event.key === 'Escape') setSearchOpen(false)
+      if (event.key === 'Escape' && searchOpen) {
+        event.preventDefault()
+        setSearchOpen(false)
+      }
     }}>
       <Search size={17} aria-hidden="true" />
-      <input aria-label="搜索地点或风味" type="search" placeholder="搜目的地、风味或街区" autoComplete="off"
+      <input ref={props.searchRef} aria-label="搜索地点或风味" aria-keyshortcuts="/" type="search" placeholder="搜目的地、风味或街区" autoComplete="off"
         value={props.query} onFocus={() => setSearchOpen(true)} onChange={event => {
           setSearchOpen(true)
           props.onQuery(event.target.value)
@@ -77,7 +83,9 @@ export function TopBar(props: Props) {
       <button type="button" className="quiet-button" onClick={props.onBlindBox}><Shuffle size={15} />盲盒飞跃</button>
       <button type="button" className="quiet-button" onClick={props.onRoutes}><Route size={16} />精选路线<span className="action-count">{props.routes}</span></button>
       <button type="button" className="primary-button" onClick={props.onAdd}><Plus size={16} /><span>收录宝藏</span></button>
-      <div className="theme-anchor" ref={skin} onKeyDown={event => { if (event.key === 'Escape') setThemeOpen(false) }}>
+      <div className="theme-anchor" ref={skin} onKeyDown={event => {
+        if (event.key === 'Escape' && themeOpen) { event.preventDefault(); setThemeOpen(false) }
+      }}>
         <button type="button" className="icon-button skin-trigger" aria-label="切换主题与封面" aria-expanded={themeOpen}
           onClick={() => setThemeOpen(!themeOpen)}><Palette size={18} /></button>
         {themeOpen && <div className="theme-popover">

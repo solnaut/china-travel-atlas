@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { curatedRoutes } from '../data'
-import { defaultProgress, exportBackup, parseBackup } from '../store/useAtlasStore'
+import { defaultProgress, exportBackup, mergeBackup, parseBackup } from '../store/useAtlasStore'
 import type { CustomPlaceRecord, UserProgress } from '../types/atlas'
+import { provinceAt } from '../utils/chinaMap'
 import { emptyFilters, defaultPlaces, filterPlaces, mergePlaces } from '../utils/filter'
 import { cloneRoute } from '../utils/trip'
 
 const custom: CustomPlaceRecord = {
   id: 'custom-zj-cake', name: '巷口糯米糍', type: 'food', province: '浙江省', city: '杭州市', coords: [120.15, 30.26],
-  summary: '在河坊街找刚蒸好的糕点。', category: '糕点', illustrationKind: 'meal',
+  summary: '在河坊街找刚蒸好的糕点。', category: '糕点', illustrationKind: 'dessert',
   price: 12, practicalTips: ['来份红糖味'], avoidPitfalls: ['卖完即止'],
 }
 
@@ -30,9 +31,32 @@ describe('探索筛选', () => {
     expect(merged).toHaveLength(defaultPlaces.length + 1)
     expect(filterPlaces(merged, { ...emptyFilters, query: '河坊街 糯米糍', province: '浙江省', budget: '50',
       layer: 'food', category: '糕点', spicy: '0', sort: 'price' }, progress)[0]).toMatchObject({
-      id: custom.id, type: 'food', avgPrice: 12, coords: custom.coords, howToOrder: ['来份红糖味'],
+      id: custom.id, type: 'food', illustrationKind: 'dessert', avgPrice: 12, coords: custom.coords, howToOrder: ['来份红糖味'],
     })
   })
+  it.each([
+    ['川渝火锅', 'cq-hotpot'], ['江南', 'zj-westlake'], ['包邮区', 'sh-bund'], ['岭南', 'gd-tower'], ['潮汕火锅', 'gd-hotpot'],
+    ['平路', 'sh-bund'], ['亲子', 'sh-museum'], ['避暑', 'jx-lushan'], ['看雪', 'hlj-ice'],
+    ['海边', 'fj-gulangyu'], ['博物馆', 'js-szmuseum'],
+  ])('匹配旅行意图 %s', (query, id) => {
+    expect(filterPlaces(defaultPlaces, { ...emptyFilters, query }, progress).map(place => place.id)).toContain(id)
+  })
+  it('低预约难度意图只匹配相应景点', () => {
+    const result = filterPlaces(defaultPlaces, { ...emptyFilters, query: '免预约' }, progress)
+    expect(result.length).toBeGreaterThan(0)
+    expect(result.every(place => place.type === 'attraction' && place.pricing.bookingDifficulty === '低')).toBe(true)
+  })
+  it('评分排序让有高分关联景点的美食排在低分景点之前', () => {
+    const places = [defaultPlaces.find(place => place.id === 'bj-palace')!, defaultPlaces.find(place => place.id === 'bj-duck')!,
+      mergePlaces([{ ...custom, id: 'custom-poi', type: 'attraction', illustrationKind: 'lake' }]).at(-1)!]
+    expect(filterPlaces(places, { ...emptyFilters, sort: 'rating' }, progress).at(-1)?.id).toBe('custom-poi')
+  })
+})
+
+it('识别陆上省份并为近海点选取最近省份', () => {
+  expect(provinceAt([120.141, 30.253]).name).toBe('浙江省')
+  expect(provinceAt([116.397, 39.916]).name).toBe('北京市')
+  expect(provinceAt([123, 29.5]).name).toBe('浙江省')
 })
 
 describe('本地备份', () => {
@@ -71,6 +95,39 @@ describe('本地备份', () => {
     expect(() => changed({ savedTrips: [{ ...base.savedTrips[0], stops: [
       { ...cloneRoute(curatedRoutes[0]).stops[0], placeId: 'absent-place' },
     ] }] })).toThrow('不存在的宝藏')
+  })
+  it('合并保留本机设置和记录，重映射碰撞的宝藏、照片、笔记与站点', () => {
+    const base = defaultProgress()
+    const trip = base.savedTrips[0]
+    const current = { ...base, customPlaces: [custom], visitedAttractionIds: ['bj-palace'],
+      notesById: { [custom.id]: '本机' }, favoriteFoodIds: [custom.id] }
+    const incoming = { ...base, theme: 'song' as const, customPlaces: [{ ...custom, name: '另一家糕点' }],
+      visitedAttractionIds: ['bj-palace', 'zj-westlake'], tastedFoodIds: [custom.id], favoriteFoodIds: [custom.id],
+      notesById: { [custom.id]: '导入' }, customImagesById: { [custom.id]: 'data:image/jpeg;base64,/9j/2Q==' },
+      savedTrips: [{ ...trip, stops: [{ id: 'old-stop', type: 'food' as const, day: 1, placeId: custom.id, note: '' }] }] }
+    const { progress, stats } = mergeBackup(current, incoming)
+    const added = progress.customPlaces[1].id
+    expect(added).not.toBe(custom.id)
+    expect(stats).toEqual({ addedVisited: 2, addedWished: 1, addedCustomPlaces: 1, addedTrips: 1 })
+    expect(progress).toMatchObject({
+      theme: current.theme, activeTripId: trip.id, tastedFoodIds: [added], favoriteFoodIds: [custom.id, added],
+      notesById: { [custom.id]: '本机', [added]: '导入' }, customImagesById: { [added]: incoming.customImagesById[custom.id] },
+    })
+    expect(progress.savedTrips[1]).toMatchObject({ stops: [{ placeId: added }] })
+    expect(progress.savedTrips[1].id).not.toBe(trip.id)
+    expect(parseBackup(exportBackup(progress))).toEqual(progress)
+    expect(mergeBackup(progress, incoming).stats).toEqual({ addedVisited: 0, addedWished: 0, addedCustomPlaces: 0, addedTrips: 0 })
+    expect(current.customPlaces).toEqual([custom])
+    expect(incoming.savedTrips[0].stops[0].placeId).toBe(custom.id)
+  })
+  it('校验旺淡季和人数，允许历史行程省略这两个字段', () => {
+    const base = defaultProgress()
+    const read = (fields: object) => parseBackup(JSON.stringify({ ...base, savedTrips: [{ ...base.savedTrips[0], ...fields }] })).savedTrips[0]
+    expect(read({}).travelers).toBeUndefined()
+    expect(read({ seasonMode: 'offPeak', travelers: 10 })).toMatchObject({ seasonMode: 'offPeak', travelers: 10 })
+    for (const fields of [{ seasonMode: null }, { seasonMode: 'winter' }, { travelers: 0 }, { travelers: 11 }, { travelers: 1.5 }]) {
+      expect(() => read(fields)).toThrow('行程')
+    }
   })
 })
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { defaultTheme, themeList } from '../config/themes'
 import type { AtlasProgress, CustomPlaceInput, CustomPlaceRecord, SavedTrip, TripStop } from '../types/atlas'
 import { defaultPlaces, provinceByName } from '../utils/filter'
@@ -65,8 +65,12 @@ function readTrip(value: unknown): SavedTrip {
   if (!isObject(value) || !isId(value.id) || !isString(value.name, 120) || !value.name.trim() ||
     !isDay(value.days) || !Array.isArray(value.stops) || value.stops.length > 1000 ||
     !isString(value.createdAt) || !isString(value.updatedAt) ||
-    (value.startDate !== undefined && !isString(value.startDate, 30))) return invalid('有一份行程的资料无效。')
-  const { id, name, days, createdAt, updatedAt, startDate } = value
+    (value.startDate !== undefined && !isString(value.startDate, 30)) ||
+    (value.seasonMode !== undefined && value.seasonMode !== 'peak' && value.seasonMode !== 'offPeak') ||
+    (value.travelers !== undefined && (!isNumber(value.travelers, 1, 10) || !Number.isInteger(value.travelers)))) {
+    return invalid('有一份行程的资料无效。')
+  }
+  const { id, name, days, createdAt, updatedAt, startDate, seasonMode, travelers } = value
   const stops: TripStop[] = value.stops.map(stop => {
     if (!isObject(stop) || !isId(stop.id) || !isId(stop.placeId) || !isDay(stop.day) || stop.day > days ||
       !isString(stop.note) || !['attraction', 'food', 'custom'].includes(stop.type as string) ||
@@ -78,6 +82,8 @@ function readTrip(value: unknown): SavedTrip {
   if (value.customPlaces !== undefined && !Array.isArray(value.customPlaces)) return invalid('请检查行程中的个人宝藏。')
   return {
     id, name, days, createdAt, updatedAt, startDate, stops,
+    ...(seasonMode === undefined ? {} : { seasonMode }),
+    ...(travelers === undefined ? {} : { travelers }),
     customPlaces: (value.customPlaces ?? []).map(place => readPlace(place, true)),
   }
 }
@@ -139,6 +145,95 @@ export function parseBackup(source: string): AtlasProgress {
 
 export const exportBackup = (progress: AtlasProgress) => JSON.stringify(progress, null, 2)
 
+const placeFingerprint = (place: CustomPlaceRecord) => JSON.stringify([
+  place.name, place.type, place.province, place.city, place.coords, place.summary, place.category,
+  place.illustrationKind, place.price, place.practicalTips, place.avoidPitfalls,
+])
+const tripFingerprint = (trip: SavedTrip) => JSON.stringify([
+  trip.name, trip.startDate || '', trip.days, trip.seasonMode ?? 'peak', trip.travelers ?? 1,
+  [...trip.stops].sort((a, b) => a.day - b.day).map(stop =>
+    [stop.placeId, stop.day, stop.note, stop.scheduledTime || '']),
+])
+
+// A stable UUID makes a second import of the same collision idempotent.
+function collisionUuid(source: string) {
+  const words = [0x811c9dc5, 0x9e3779b9, 0x85ebca6b, 0xc2b2ae35]
+  for (let i = 0; i < source.length; i++) {
+    const code = source.charCodeAt(i)
+    for (let j = 0; j < words.length; j++) words[j] = Math.imul(words[j] ^ (code + j), 0x01000193 + j * 2)
+  }
+  const hex = words.map(word => (word >>> 0).toString(16).padStart(8, '0')).join('')
+  return [hex.slice(0, 8), hex.slice(8, 12), '8' + hex.slice(13, 16),
+    ((parseInt(hex[16], 16) & 3) | 8).toString(16) + hex.slice(17, 20), hex.slice(20)].join('-')
+}
+
+export function mergeBackup(current: AtlasProgress, incoming: AtlasProgress) {
+  const customPlaces = new Map(current.customPlaces.map(place => [place.id, place]))
+  const reservedPlaces = new Set(incoming.customPlaces.map(place => place.id))
+  const remapped = new Map<string, string>()
+  for (const place of incoming.customPlaces) {
+    const fingerprint = placeFingerprint(place)
+    let id = place.id
+    const local = customPlaces.get(id)
+    if (local) {
+      if (placeFingerprint(local) === fingerprint) continue
+      let attempt = 0
+      do {
+        id = 'custom-' + collisionUuid(JSON.stringify([place.id, fingerprint, attempt++]))
+        const existing = customPlaces.get(id)
+        if (!reservedPlaces.has(id) && (!existing || placeFingerprint(existing) === fingerprint)) break
+      } while (true)
+      remapped.set(place.id, id)
+    }
+    if (!customPlaces.has(id)) customPlaces.set(id, { ...place, id })
+  }
+  const remap = (id: string) => remapped.get(id) ?? id
+  const mergeIds = (local: string[], imported: string[]) => [...new Set([...local, ...imported.map(remap)])]
+  const mergeRecords = (local: Record<string, string>, imported: Record<string, string>) =>
+    ({ ...Object.fromEntries(Object.entries(imported).map(([id, value]) => [remap(id), value])), ...local })
+  const savedTrips = [...current.savedTrips]
+  const usedTripIds = new Set(savedTrips.map(trip => trip.id))
+  const reservedTripIds = new Set(incoming.savedTrips.map(trip => trip.id))
+  const fingerprints = new Set(savedTrips.map(tripFingerprint))
+  for (const trip of incoming.savedTrips) {
+    const imported = {
+      ...trip,
+      stops: trip.stops.map(stop => ({ ...stop, placeId: remap(stop.placeId) })),
+      customPlaces: trip.customPlaces.map(place => ({ ...place, id: remap(place.id) })),
+    }
+    const fingerprint = tripFingerprint(imported)
+    if (fingerprints.has(fingerprint)) continue
+    if (usedTripIds.has(imported.id)) {
+      let attempt = 0
+      do {
+        imported.id = collisionUuid(JSON.stringify([trip.id, fingerprint, attempt++]))
+      } while (usedTripIds.has(imported.id) || reservedTripIds.has(imported.id))
+    }
+    savedTrips.push(imported)
+    usedTripIds.add(imported.id)
+    fingerprints.add(fingerprint)
+  }
+  const progress: AtlasProgress = {
+    ...current, savedTrips, customPlaces: [...customPlaces.values()],
+    visitedAttractionIds: mergeIds(current.visitedAttractionIds, incoming.visitedAttractionIds),
+    tastedFoodIds: mergeIds(current.tastedFoodIds, incoming.tastedFoodIds),
+    favoriteAttractionIds: mergeIds(current.favoriteAttractionIds, incoming.favoriteAttractionIds),
+    favoriteFoodIds: mergeIds(current.favoriteFoodIds, incoming.favoriteFoodIds),
+    notesById: mergeRecords(current.notesById, incoming.notesById),
+    customImagesById: mergeRecords(current.customImagesById, incoming.customImagesById),
+  }
+  const added = (key: 'visitedAttractionIds' | 'tastedFoodIds' | 'favoriteAttractionIds' | 'favoriteFoodIds') =>
+    progress[key].length - new Set(current[key]).size
+  return { progress, stats: {
+    addedVisited: added('visitedAttractionIds') + added('tastedFoodIds'),
+    addedWished: added('favoriteAttractionIds') + added('favoriteFoodIds'),
+    addedCustomPlaces: progress.customPlaces.length - current.customPlaces.length,
+    addedTrips: savedTrips.length - current.savedTrips.length,
+  } }
+}
+
+export type BackupMode = 'merge' | 'replace'
+
 function loadProgress() {
   try {
     const saved = localStorage.getItem(storageKey)
@@ -152,6 +247,9 @@ export function useAtlasStore() {
   const [initial] = useState(loadProgress)
   const [progress, update] = useState(initial.progress)
   const [storageError, setStorageError] = useState(initial.error)
+  const latest = useRef(progress)
+
+  useLayoutEffect(() => { latest.current = progress }, [progress])
 
   useEffect(() => {
     document.documentElement.dataset.theme = progress.theme
@@ -167,10 +265,14 @@ export function useAtlasStore() {
     }
   }, [initial, progress])
 
-  function restore(source: string) {
-    const restored = parseBackup(source)
-    localStorage.setItem(storageKey, JSON.stringify(restored))
-    update(restored)
+  function restore(source: string, mode: BackupMode) {
+    const incoming = parseBackup(source)
+    const result = mode === 'merge' ? mergeBackup(latest.current, incoming) : { progress: incoming }
+    const backup = JSON.stringify(result.progress)
+    parseBackup(backup)
+    localStorage.setItem(storageKey, backup)
+    update(result.progress)
+    return 'stats' in result ? result.stats : undefined
   }
 
   return { progress, update, storageError, restore }

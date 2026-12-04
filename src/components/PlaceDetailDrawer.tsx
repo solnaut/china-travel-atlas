@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowUpRight, Camera, Clock3, MapPin, Mountain, Ticket, TriangleAlert, Utensils, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Camera, Clock3, MapPin, Mountain, Pencil, RotateCcw, Ticket, Trash2, TriangleAlert, Utensils, X } from 'lucide-react'
 import type { Place } from '../types/atlas'
 import { haversine, nearbyPlaces } from '../utils/geo'
 import { compressImage } from '../utils/image'
@@ -17,6 +17,8 @@ interface Props extends PlaceActionProps {
   onOpen(place: Place): void
   onLocate(place: Place): void
   onImage(id: string, image: string): void
+  onEdit(): void
+  onDelete(): void
   onNote(id: string, note: string): void
 }
 
@@ -114,9 +116,8 @@ export function PlaceDetailDrawer(props: Props) {
       all.findIndex(other => other.place.id === entry.place.id) === index).slice(0, 3)
   }
   const food = place.type === 'food'
-  return <aside className="detail-drawer" aria-label={place.name + '详情'} onKeyDown={event => {
-    if (event.key === 'Escape') props.onClose()
-  }}>
+  const isCustom = progress.customPlaces.some(item => item.id === place.id)
+  return <aside className="detail-drawer" aria-label={place.name + '详情'}>
     <header className="drawer-bar">
       {props.canBack ? <button className="quiet-button" onClick={props.onBack}><ArrowLeft size={17} />返回上一处</button>
         : <span><MapPin size={15} />{place.province} · {place.city}</span>}
@@ -125,6 +126,11 @@ export function PlaceDetailDrawer(props: Props) {
     <div className="drawer-scroll" ref={top}>
       <div className={'detail-hero ' + place.type}>
         <ArtworkCover {...place} imageUrl={progress.customImagesById[place.id]} mode={progress.coverMode} eager />
+        <div className="detail-photo-actions">
+        {progress.customImagesById[place.id] && <button type="button" className="photo-upload" disabled={uploading} onClick={() => {
+          props.onImage(place.id, '')
+          setPhotoStatus('已恢复默认图。')
+        }}><RotateCcw size={15} />恢复默认图</button>}
         <label className="photo-upload"><Camera size={16} />{uploading ? '正在压缩' : '换成我的照片'}
           <input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" aria-label="上传个人照片"
             disabled={uploading} onChange={async event => {
@@ -137,17 +143,24 @@ export function PlaceDetailDrawer(props: Props) {
                 setPhotoStatus(progress.coverMode === 'illustration' ? '照片已保存，切换实景图即可查看。' : '照片已保存。')
               } catch { setPhotoStatus('无法读取这张图片，请换一张 30 MB 以内的图片。') }
               finally { setUploading(false) }
-            }} /></label>
+            }} /></label></div>
       </div>
       {photoStatus && <p className="detail-feedback" role="status">{photoStatus}</p>}
       <div className="detail-body">
         <div className={place.type}>
-          <div className="chips"><span className="tag">{food ? '美食' : '景点'}</span><span className="tag">{place.category}</span></div>
+          <div className="chips"><span className="tag">{food ? '美食' : '景点'}</span><span className="tag">{place.category}</span>
+            {!food && place.rating > 0 && <span className="tag place-rating" title="编辑评分">★ {place.rating.toFixed(1)}</span>}
+            {!food && <span className="tag">最佳季节 · {place.bestSeasons.join('、')}</span>}
+          </div>
           <div className="section-row detail-title"><h2>{place.name}</h2><strong className="place-price">{formatPrice(placeCost(place))}</strong></div>
           <p className="detail-summary">{place.summary}</p>
           <div className="detail-actions">
             <PlaceActions {...props} place={place} />
             <button className="quiet-button" onClick={() => props.onLocate(place)}><MapPin size={15} />在地图定位</button>
+            {isCustom && <>
+              <button className="quiet-button" onClick={props.onEdit}><Pencil size={15} />编辑</button>
+              <button className="quiet-button custom-delete" onClick={props.onDelete}><Trash2 size={15} />删除</button>
+            </>}
           </div>
         </div>
         {food ? <FoodGuide place={place} /> : <AttractionGuide place={place} />}

@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { PanelsTopLeft } from 'lucide-react'
+import { Columns3, PanelsTopLeft } from 'lucide-react'
 import { AddPlaceModal } from './components/AddPlaceModal'
+import type { MapPick } from './components/AddPlaceModal'
 import { AppUpdater } from './components/AppUpdater'
 import { BlindBoxToast } from './components/BlindBoxToast'
 import { ChinaAtlasMap } from './components/ChinaAtlasMap'
 import type { AtlasMapHandle } from './components/ChinaAtlasMap'
+import { CompareModal } from './components/CompareModal'
 import { CuratedRoutesModal } from './components/CuratedRoutesModal'
 import { ExploreSidebar } from './components/ExploreSidebar'
 import { FootprintModal } from './components/FootprintModal'
@@ -14,13 +16,14 @@ import { PrintableTrip, TripDock } from './components/TripDock'
 import { curatedRoutes } from './data'
 import { useAtlasStore } from './store/useAtlasStore'
 import type { AtlasProgress, CuratedRoute, CustomPlaceRecord, Place, SavedTrip } from './types/atlas'
-import { emptyFilters, filterPlaces, mergePlaces, provinceByName } from './utils/filter'
+import { defaultPlaces, emptyFilters, filterPlaces, mergePlaces, provinceByName } from './utils/filter'
 import type { Filters, ViewportBounds } from './utils/filter'
 import { nearbyPlaces } from './utils/geo'
 import { cloneRoute, newTrip } from './utils/trip'
 
-type Modal = 'routes' | 'add' | 'footprint'
+type Modal = 'routes' | 'add' | 'footprint' | 'compare'
 type ListKey = 'visitedAttractionIds' | 'tastedFoodIds' | 'favoriteAttractionIds' | 'favoriteFoodIds'
+const defaultPlaceIds = new Set(defaultPlaces.map(place => place.id))
 
 export default function App() {
   const { progress, update, storageError, restore } = useAtlasStore()
@@ -31,6 +34,10 @@ export default function App() {
   const [detailStack, setDetailStack] = useState<string[]>([])
   const [locatedId, setLocatedId] = useState('')
   const [modal, setModal] = useState<Modal>()
+  const [editing, setEditing] = useState<CustomPlaceRecord>()
+  const [picking, setPicking] = useState(false)
+  const [picked, setPicked] = useState<MapPick>()
+  const [compareIds, setCompareIds] = useState<string[]>([])
   const [preview, setPreview] = useState<CuratedRoute>()
   const [tripOpen, setTripOpen] = useState(false)
   const [mobileList, setMobileList] = useState(false)
@@ -39,11 +46,16 @@ export default function App() {
   const map = useRef<AtlasMapHandle>(null)
   const mapStage = useRef<HTMLDivElement>(null)
   const dock = useRef<HTMLElement>(null)
+  const search = useRef<HTMLInputElement>(null)
   const fittedTrip = useRef('')
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const places = useMemo(() => mergePlaces(progress.customPlaces), [progress.customPlaces])
   const placeIndex = useMemo(() => new Map(places.map(place => [place.id, place])), [places])
+  const comparePlaces = compareIds.flatMap(id => {
+    const place = placeIndex.get(id)
+    return place ? [place] : []
+  })
   const visible = useMemo(() => filterPlaces(places, filters, progress), [places, filters, progress])
   const suggestions = useMemo(() => {
     if (!filters.query.trim()) return []
@@ -80,6 +92,27 @@ export default function App() {
     fittedTrip.current = signature
     map.current?.fitPlaces(activeRoute.map(({ place }) => place), bottomInset())
   }, [tripOpen, activeTrip.id, activeRoute])
+
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return
+      if (event.key === '/' && !modal && !picking && !(event.target instanceof HTMLElement &&
+        (event.target.isContentEditable || event.target.closest('input, textarea, select')))) {
+        event.preventDefault()
+        search.current?.focus()
+      }
+      if (event.key !== 'Escape' || event.repeat) return
+      if (picking) setPicking(false)
+      else if (modal) setModal(undefined)
+      else if (detailStack.length) setDetailStack([])
+      else if (tripOpen) setTripOpen(false)
+      else if (mobileList) setMobileList(false)
+      else return
+      event.preventDefault()
+    }
+    document.addEventListener('keydown', shortcut)
+    return () => document.removeEventListener('keydown', shortcut)
+  }, [picking, modal, detailStack.length, tripOpen, mobileList])
 
   function notify(message: string, blind = false) {
     window.clearTimeout(timer.current)
@@ -197,42 +230,109 @@ export default function App() {
   }
 
   function setImage(id: string, image: string) {
-    update(current => ({ ...current, customImagesById: { ...current.customImagesById, [id]: image } }))
+    update(current => {
+      if (!defaultPlaceIds.has(id) && !current.customPlaces.some(place => place.id === id)) return current
+      const customImagesById = { ...current.customImagesById }
+      if (image) customImagesById[id] = image
+      else delete customImagesById[id]
+      return { ...current, customImagesById }
+    })
+  }
+
+  function openAdd(record?: CustomPlaceRecord) {
+    setEditing(record)
+    setPicked(undefined)
+    setPicking(false)
+    setModal('add')
+  }
+
+  function deletePlace(place: Place) {
+    if (!window.confirm('删除「' + place.name + '」及其照片、笔记、打卡和行程站点？')) return
+    const remove = (ids: string[]) => ids.filter(id => id !== place.id)
+    update(current => {
+      const notesById = { ...current.notesById }
+      const customImagesById = { ...current.customImagesById }
+      delete notesById[place.id]
+      delete customImagesById[place.id]
+      return {
+        ...current, notesById, customImagesById,
+        customPlaces: current.customPlaces.filter(item => item.id !== place.id),
+        visitedAttractionIds: remove(current.visitedAttractionIds), tastedFoodIds: remove(current.tastedFoodIds),
+        favoriteAttractionIds: remove(current.favoriteAttractionIds), favoriteFoodIds: remove(current.favoriteFoodIds),
+        savedTrips: current.savedTrips.map(trip => ({
+          ...trip, stops: trip.stops.filter(stop => stop.placeId !== place.id),
+          customPlaces: trip.customPlaces.filter(item => item.id !== place.id),
+        })),
+      }
+    })
+    setCompareIds(remove)
+    setDetailStack([])
+    setLocatedId('')
+    adjustFilters({ query: '' })
+    notify('已删除「' + place.name + '」')
   }
 
   function savePlace(record: CustomPlaceRecord, image: string) {
-    update(current => ({
-      ...current, customPlaces: [...current.customPlaces, record],
-      customImagesById: image ? { ...current.customImagesById, [record.id]: image } : current.customImagesById,
-    }))
+    update(current => {
+      const existing = current.customPlaces.find(place => place.id === record.id)
+      const next = {
+        ...current, customPlaces: existing
+          ? current.customPlaces.map(item => item.id === record.id ? record : item)
+          : [...current.customPlaces, record],
+        customImagesById: image ? { ...current.customImagesById, [record.id]: image } : current.customImagesById,
+      }
+      if (!existing || existing.type === record.type) return next
+      function transfer(sights: string[], foods: string[]) {
+        const marked = sights.includes(record.id) || foods.includes(record.id)
+        const without = (ids: string[]) => ids.filter(id => id !== record.id)
+        return record.type === 'attraction'
+          ? [[...without(sights), ...(marked ? [record.id] : [])], without(foods)]
+          : [without(sights), [...without(foods), ...(marked ? [record.id] : [])]]
+      }
+      const [visitedAttractionIds, tastedFoodIds] = transfer(current.visitedAttractionIds, current.tastedFoodIds)
+      const [favoriteAttractionIds, favoriteFoodIds] = transfer(current.favoriteAttractionIds, current.favoriteFoodIds)
+      return {
+        ...next, visitedAttractionIds, tastedFoodIds, favoriteAttractionIds, favoriteFoodIds,
+        savedTrips: current.savedTrips.map(trip => ({
+          ...trip, stops: trip.stops.map(stop => stop.placeId === record.id ? { ...stop, type: record.type } : stop),
+        })),
+      }
+    })
     setModal(undefined)
     setFilters({ ...emptyFilters, province: record.province, query: record.name })
     setPreview(undefined)
     setMobileList(false)
     setDetailStack([record.id])
     map.current?.flyTo(record.coords)
-    notify('已收录「' + record.name + '」')
+    notify((editing ? '已更新「' : '已收录「') + record.name + '」')
+  }
+
+  function toggleCompare(place: Place) {
+    if (compareIds.includes(place.id)) setCompareIds(current => current.filter(id => id !== place.id))
+    else if (compareIds.length >= 3) notify('最多对比 3 处，移出一处后可继续添加。')
+    else setCompareIds(current => [...current, place.id])
   }
 
   const placeActions = {
-    progress, tripIds,
+    progress, tripIds, compareIds,
     onFavorite: (place: Place) => toggleList(place.type === 'attraction' ? 'favoriteAttractionIds' : 'favoriteFoodIds', place),
     onVisited: (place: Place) => toggleList(place.type === 'attraction' ? 'visitedAttractionIds' : 'tastedFoodIds', place),
     onTrip: toggleTrip,
+    onCompare: toggleCompare,
   }
   const setPreference = (preference: Partial<Pick<AtlasProgress, 'theme' | 'coverMode'>>) =>
     update(current => ({ ...current, ...preference }))
 
   return <>
     <div className="atlas" data-theme={progress.theme}>
-      <TopBar progress={progress} counts={{ sights, foods: places.length - sights }} query={filters.query}
+      <TopBar searchRef={search} suspended={picking} progress={progress} counts={{ sights, foods: places.length - sights }} query={filters.query}
         routes={curatedRoutes.length} suggestions={suggestions} onQuery={query => adjustFilters({ query })}
         onSubmit={handleSearch} onPlace={chooseSearch} onHome={home} onBlindBox={blindBox}
-        onRoutes={() => setModal('routes')} onAdd={() => setModal('add')} onFootprint={() => setModal('footprint')}
+        onRoutes={() => setModal('routes')} onAdd={() => openAdd()} onFootprint={() => setModal('footprint')}
         onTheme={theme => setPreference({ theme })} onCover={coverMode => setPreference({ coverMode })} />
       {storageError && <div className="storage-message" role="alert">{storageError}</div>}
       <main className="atlas-workspace">
-        <ExploreSidebar {...placeActions} filters={filters} places={visible} allPlaces={places}
+        <ExploreSidebar {...placeActions} suspended={picking} filters={filters} places={visible} allPlaces={places}
           selected={selected} hovered={listHover || pinHover} mapHover={pinHover} linked={linked} mobileOpen={mobileList}
           onMobileClose={() => setMobileList(false)} onFilter={adjustFilters} onProvince={focusProvince} onHover={setListHover}
           onOpen={place => openPlace(place, true)} onClear={home} />
@@ -246,12 +346,25 @@ export default function App() {
               setLinked(value)
               if (!value) adjustFilters({ bounds: undefined })
             }} onBounds={onBounds} onProvince={province => focusProvince(province.name)} onReset={() => focusProvince('')}
-            onHover={setPinHover} onPlace={place => openPlace(place)} />
-          <button className="quiet-button mobile-explore" aria-expanded={mobileList} onClick={() => {
+            onHover={setPinHover} onPlace={place => openPlace(place)}
+            picking={picking} onCancelPick={() => setPicking(false)} onPick={pick => {
+              setPicked(pick)
+              setPicking(false)
+            }} />
+          {!picking && <button className="quiet-button mobile-explore" aria-expanded={mobileList} onClick={() => {
             setMobileList(!mobileList)
             if (!mobileList) { setDetailStack([]); setTripOpen(false) }
-          }}><PanelsTopLeft size={17} />探索列表</button>
-          <TripDock ref={dock} trip={activeTrip} trips={progress.savedTrips} places={placeIndex} open={tripOpen}
+          }}><PanelsTopLeft size={17} />探索列表</button>}
+          {!picking && comparePlaces.length > 0 && <aside className="compare-tray" aria-label="已选对比地点">
+            <Columns3 size={16} aria-hidden="true" />
+            <span className="compare-tray-names" title={comparePlaces.map(place => place.name).join('、')}>
+              {comparePlaces.map(place => place.name).join('、')}
+            </span>
+            <strong>{comparePlaces.length}/3</strong>
+            <button type="button" className="quiet-button" onClick={() => setModal('compare')}>开始对比</button>
+            <button type="button" className="quiet-button" onClick={() => setCompareIds([])}>清空</button>
+          </aside>}
+          <TripDock ref={dock} trip={activeTrip} trips={progress.savedTrips} places={placeIndex} open={tripOpen} hidden={picking}
             onToggle={open => {
               if (open) setPreview(undefined)
               setTripOpen(open)
@@ -261,7 +374,7 @@ export default function App() {
             }}
             onCreate={() => insertTrip(newTrip())} onDelete={deleteTrip} onRoutes={() => setModal('routes')}
             onPlace={place => openPlace(place, true)} onNotify={notify} />
-          {detail && <PlaceDetailDrawer {...placeActions} key={detail.id} place={detail} places={places}
+          {!picking && detail && <PlaceDetailDrawer {...placeActions} key={detail.id} place={detail} places={places}
             canBack={detailStack.length > 1} onBack={() => setDetailStack(current => current.slice(0, -1))}
             onClose={() => setDetailStack([])} onOpen={place => openPlace(place, false, true)}
             onLocate={place => {
@@ -269,6 +382,8 @@ export default function App() {
               setLocatedId(place.id)
               setDetailStack([])
             }}
+            onEdit={() => openAdd(progress.customPlaces.find(item => item.id === detail.id))}
+            onDelete={() => deletePlace(detail)}
             onImage={setImage} onNote={(id, note) => update(current => ({ ...current, notesById: { ...current.notesById, [id]: note } }))} />}
           {toast && <BlindBoxToast {...toast} onClose={() => setToast(undefined)} />}
           <AppUpdater />
@@ -288,10 +403,23 @@ export default function App() {
           setDetailStack([])
           notify('已导入「' + route.title + '」')
         }} />}
-      {modal === 'add' && <AddPlaceModal province={filters.province} places={places} onSave={savePlace} onClose={() => setModal(undefined)} />}
-      {modal === 'footprint' && <FootprintModal progress={progress} places={places} onRestore={source => {
-        restore(source)
+      {modal === 'add' && <AddPlaceModal key={editing?.id ?? 'new-place'} province={filters.province} places={places}
+        editing={editing} existingImage={editing && progress.customImagesById[editing.id]} picking={picking} picked={picked}
+        onPick={() => { setMobileList(false); setPicking(true) }}
+        onSave={savePlace} onClose={() => setModal(undefined)} />}
+      {modal === 'compare' && comparePlaces.length > 0 && <CompareModal places={comparePlaces} allPlaces={places}
+        progress={progress} tripIds={tripIds} onClose={() => setModal(undefined)} onOpen={place => {
+          setModal(undefined)
+          openPlace(place, true)
+        }} onTrip={toggleTrip} onRemove={place => {
+          toggleCompare(place)
+          if (comparePlaces.length === 1) setModal(undefined)
+        }} />}
+      {modal === 'footprint' && <FootprintModal progress={progress} places={places} onRestore={(source, mode) => {
+        const stats = restore(source, mode)
+        if (mode === 'replace') setCompareIds([])
         home()
+        return stats
       }} onProvince={province => {
         setModal(undefined)
         focusProvince(province.name)

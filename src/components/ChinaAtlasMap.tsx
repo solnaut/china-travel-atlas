@@ -1,18 +1,18 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import type { MouseEvent, PointerEvent, Ref } from 'react'
 import { geoGraticule, geoMercator, geoPath } from 'd3-geo'
-import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson'
 import { Crosshair, Focus, Minus, Plus, X } from 'lucide-react'
-import { chinaGeo, mediaCredits, provinces } from '../data'
-import type { ChinaGeoProperties } from '../data'
+import { mediaCredits, provinces } from '../data'
 import type { AtlasProgress, Coordinates, Place, ProvinceMeta, Season } from '../types/atlas'
 import { favorite, visited, currentSeason } from '../utils/filter'
 import type { ViewportBounds } from '../utils/filter'
 import { formatPrice, placeCost } from '../utils/trip'
 import { haversine } from '../utils/geo'
+import { chinaFeatures, chinaInsetProjection, mainland, provinceAt } from '../utils/chinaMap'
+import { validCoords } from '../store/useAtlasStore'
+import type { MapPick } from './AddPlaceModal'
 import { ArtworkCover } from './ArtworkCover'
 
-type MapFeature = Feature<Polygon | MultiPolygon, ChinaGeoProperties>
 type View = { x: number; y: number; k: number }
 type Position = { x: number; y: number }
 type Point = Position & { place: Place }
@@ -78,25 +78,10 @@ function layoutSearchPins(points: Point[], width: number, height: number) {
   return placed
 }
 
-// GeoJSON exterior rings use the opposite winding from D3's spherical renderer.
-const rewound: MapFeature[] = chinaGeo.features.map(feature => ({
-  ...feature, geometry: feature.geometry.type === 'Polygon'
-    ? { type: 'Polygon', coordinates: feature.geometry.coordinates.map(ring => [...ring].reverse()) }
-    : { type: 'MultiPolygon', coordinates: feature.geometry.coordinates.map(polygon => polygon.map(ring => [...ring].reverse())) },
-}))
-const mainland: FeatureCollection<Polygon | MultiPolygon, ChinaGeoProperties> = {
-  type: 'FeatureCollection', features: rewound.filter(feature => typeof feature.properties.adcode === 'number').map(feature => {
-    if (feature.geometry.type === 'MultiPolygon') {
-      return { ...feature, geometry: { type: 'MultiPolygon', coordinates: feature.geometry.coordinates
-        .filter(polygon => polygon[0][0][1] >= 17) } }
-    }
-    return feature
-  }),
-}
-const insetProjection = geoMercator().center([114.5, 14.3]).translate([56, 54]).scale(231).clipExtent([[0, 0], [112, 105]])
+const insetProjection = chinaInsetProjection()
 const insetPath = geoPath(insetProjection)
-const insetLand = rewound.filter(feature => typeof feature.properties.adcode === 'number').map(feature => insetPath(feature)).filter(Boolean).join('')
-const insetLine = insetPath(rewound.find(feature => feature.properties.adcode === '100000_JD')!) ?? ''
+const insetLand = chinaFeatures.filter(feature => typeof feature.properties.adcode === 'number').map(feature => insetPath(feature)).filter(Boolean).join('')
+const insetLine = insetPath(chinaFeatures.find(feature => feature.properties.adcode === '100000_JD')!) ?? ''
 const grid = geoGraticule().extent([[70, 15], [137, 55]]).step([5, 5])()
 
 export interface AtlasMapHandle {
@@ -128,6 +113,9 @@ interface Props {
   onHover(id: string): void
   onPlace(place: Place): void
   onTrip(place: Place): void
+  picking: boolean
+  onPick(pick: MapPick): void
+  onCancelPick(): void
 }
 
 export function ChinaAtlasMap(props: Props) {
@@ -138,6 +126,14 @@ export function ChinaAtlasMap(props: Props) {
   const [paint, setPaint] = useState<Paint>('density')
   const [hoverProvince, setHoverProvince] = useState<{ province: ProvinceMeta; x: number; y: number }>()
   const [clusterMenu, setClusterMenu] = useState<Point[]>()
+  const [pickWarning, setPickWarning] = useState(false)
+  useEffect(() => {
+    if (!props.picking) return
+    setPickWarning(false)
+    setHoverProvince(undefined)
+    setClusterMenu(undefined)
+    window.clearTimeout(provinceClick.current)
+  }, [props.picking])
   const root = useRef<HTMLDivElement>(null)
   const frame = useRef(0)
   const pointers = useRef(new Map<number, Position>())
@@ -329,7 +325,7 @@ export function ChinaAtlasMap(props: Props) {
   }
 
   function doubleClick(event: MouseEvent<HTMLDivElement>) {
-    if (suppressClick.current || !(event.target instanceof Element) || !event.target.closest('.map-surface')) return
+    if (props.picking || suppressClick.current || !(event.target instanceof Element) || !event.target.closest('.map-surface')) return
     window.clearTimeout(provinceClick.current)
     const rect = event.currentTarget.getBoundingClientRect()
     const old = liveView.current
@@ -413,6 +409,7 @@ export function ChinaAtlasMap(props: Props) {
   }
 
   function showProvince(event: { clientX: number; clientY: number }, province: ProvinceMeta) {
+    if (props.picking) return
     if (regional || (pointers.current.size && gestureMoved.current)) return
     const rect = root.current!.getBoundingClientRect()
     setHoverProvince({ province, x: event.clientX - rect.left, y: event.clientY - rect.top })
@@ -478,7 +475,7 @@ export function ChinaAtlasMap(props: Props) {
     return { ...stop, ...position }
   })
 
-  return <div className="map-board" ref={root} aria-label="中国旅行地图"
+  return <div className={'map-board' + (props.picking ? ' is-picking' : '')} ref={root} aria-label="中国旅行地图"
     onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}
     onLostPointerCapture={event => { if (event.target === event.currentTarget) endDrag(event) }}
     onPointerLeave={event => {
@@ -486,17 +483,40 @@ export function ChinaAtlasMap(props: Props) {
       setHoverProvince(undefined)
     }}
     onClickCapture={event => {
-      if (event.detail > 0 && suppressClick.current && event.target instanceof Element &&
-        event.target.closest('.map-surface, .map-float')) {
+      if (!(event.target instanceof Element)) return
+      if (event.detail > 0 && suppressClick.current && event.target.closest('.map-surface, .map-float, .map-inset')) {
         event.preventDefault()
         event.stopPropagation()
+        return
+      }
+      const inset = event.target.closest('.map-inset svg')
+      if (props.picking && event.detail > 0 && (inset || event.target.closest('.map-surface'))) {
+        event.preventDefault()
+        event.stopPropagation()
+        const rect = (inset ?? event.currentTarget).getBoundingClientRect()
+        const x = event.clientX - rect.left
+        const y = event.clientY - rect.top
+        const current = liveView.current
+        const result = inset ? insetProjection.invert!([x * 112 / rect.width, y * 105 / rect.height])
+          : layout.projection.invert!([(x - current.x) / current.k, (y - current.y) / current.k])
+        if (!result || !validCoords(result)) { setPickWarning(true); return }
+        const coords: Coordinates = [Number(result[0].toFixed(3)), Number(result[1].toFixed(3))]
+        setPickWarning(false)
+        props.onPick({ coords, province: provinceAt(result).name })
       }
     }}
     onDoubleClick={doubleClick}>
+    {props.picking && <div className="map-pick-banner">
+      <span role="status">{pickWarning ? '请在中国地图范围内拾取位置' : '点击地图拾取位置（可先缩放拖拽）'}</span>
+      <button type="button" className="quiet-button" onClick={() => {
+        setPickWarning(false)
+        props.onCancelPick()
+      }}>取消取点</button>
+    </div>}
     <svg className="map-surface" width={width} height={height} aria-label="中国省级行政区地图">
       <g transform={'translate(' + view.x + ' ' + view.y + ') scale(' + view.k + ')'}>
         <path d={layout.graticule} className="map-grid" />
-        {layout.shapes.map(({ province, d }) => <path key={province.adcode} role="button" tabIndex={regional ? -1 : 0}
+        {layout.shapes.map(({ province, d }) => <path key={province.adcode} role="button" tabIndex={regional || props.picking ? -1 : 0}
           aria-label={'聚焦' + province.name} data-province={province.name} d={d}
           className={'map-province ' + (province.name === selectedProvince ? 'is-selected' : '')}
           style={{ fill: 'color-mix(in srgb, var(--map-active) ' + strength(province) + '%, var(--map-land))',
@@ -505,7 +525,7 @@ export function ChinaAtlasMap(props: Props) {
           onPointerLeave={() => setHoverProvince(undefined)}
           onClick={event => pickProvince(event, province)}
           onKeyDown={event => {
-            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); props.onProvince(province) }
+            if (!props.picking && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); props.onProvince(province) }
           }} />)}
       </g>
       {labels.filter(label => label.displaced).map(({ province, x, y, anchorX, anchorY }) =>

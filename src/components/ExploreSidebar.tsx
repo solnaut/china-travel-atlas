@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Compass, MapPin, Mountain, SlidersHorizontal, Utensils, X } from 'lucide-react'
 import { provinces } from '../data'
 import type { Place } from '../types/atlas'
-import { seasons } from '../utils/filter'
+import { seasons, visited } from '../utils/filter'
 import type { Filters, Layer } from '../utils/filter'
 import { formatPrice, placeCost } from '../utils/trip'
 import { ArtworkCover } from './ArtworkCover'
@@ -23,6 +23,7 @@ interface Props extends PlaceActionProps {
   mapHover: string
   linked: boolean
   mobileOpen: boolean
+  suspended?: boolean
   onMobileClose(): void
   onFilter(filters: Partial<Filters>): void
   onProvince(province: string): void
@@ -62,7 +63,7 @@ export function ExploreSidebar(props: Props) {
     place.type === filters.layer).map(place => place.category))].sort((a, b) => a.localeCompare(b, 'zh-CN'))
   const flavors = [...new Set(allPlaces.flatMap(place => place.type === 'food' ? place.flavors : []))].sort((a, b) => a.localeCompare(b, 'zh-CN'))
 
-  return <aside className={'explore-sidebar' + (props.mobileOpen ? ' is-mobile-open' : '')} aria-label="探索景点与美食">
+  return <aside className={'explore-sidebar' + (props.mobileOpen ? ' is-mobile-open' : '')} inert={props.suspended} aria-label="探索景点与美食">
     <header className="explore-header">
       <div className="section-row">
         <h2><Compass size={19} /> 找风景，也找味道</h2>
@@ -124,12 +125,19 @@ export function ExploreSidebar(props: Props) {
             <div className="card-photo">
               <ArtworkCover {...place} mode={props.progress.coverMode} imageUrl={props.progress.customImagesById[place.id]} />
               <span className="place-badge"><Kind size={13} />{place.type === 'attraction' ? '景点' : '美食'}</span>
+              {visited(place, props.progress) && <span className="visit-stamp">{place.type === 'attraction' ? '去过' : '吃过'}</span>}
             </div>
             <div className="card-body">
               <small>{place.city} · {place.category}</small>
               <div className="section-row"><h3>{place.name}</h3><strong className="place-price">{formatPrice(placeCost(place))}</strong></div>
               <p>{place.summary}</p>
-              <div className="chips">{place.tags.slice(0, 3).map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
+              <div className="chips">
+                {place.type === 'attraction' && <>
+                  {place.rating > 0 && <span className="tag place-rating" title="编辑评分">★ {place.rating.toFixed(1)}</span>}
+                  <span className="tag">最佳季节 · {place.bestSeasons.join('、')}</span>
+                </>}
+                {place.tags.slice(0, 2).map(tag => <span className="tag" key={tag}>{tag}</span>)}
+              </div>
             </div>
           </button>
           <PlaceActions {...props} place={place} compact />

@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { Coordinates, Place, TripStop } from '../types/atlas'
 import { defaultPlaces } from '../utils/filter'
 import { haversine, nearbyPlaces, optimizeTrip } from '../utils/geo'
-import { markdownTrip, newTrip, tripSummary } from '../utils/trip'
+import { autoSplitTripDays, markdownTrip, newTrip, tripSummary } from '../utils/trip'
+import { posterSize, wrapPosterText } from '../utils/poster'
 
 const places = new Map(defaultPlaces.map(place => [place.id, place]))
 const base = places.get('bj-palace')!
@@ -59,11 +60,45 @@ describe('地理计算与行程', () => {
     expect(tripSummary(trip, index)).toMatchObject({
       attractionCount: 1, foodCount: 1, attractionTotal: 120, foodTotal: meal.avgPrice, total: 120 + meal.avgPrice,
     })
+    const winter = { ...trip, seasonMode: 'offPeak' as const, travelers: 3 }
+    expect(tripSummary(winter, index)).toMatchObject({
+      attractionTotal: 80, perPersonTotal: 80 + meal.avgPrice, groupTotal: 3 * (80 + meal.avgPrice),
+      seasonMode: 'offPeak', travelers: 3,
+    })
+    expect(markdownTrip(winter, index)).toContain('淡季 · 3 人')
     const markdown = markdownTrip(trip, index)
     for (const item of ['## 总账单', '## Day 1', '## Day 2', '旺季门票 ¥90', '必乘景交 ¥30（必花）',
       '可选栈道 ¥50（可选）', '预订靠窗席', '游玩动线', '点单口诀', '避坑', '合计 ¥' + (120 + meal.avgPrice)]) {
       expect(markdown).toContain(item)
     }
+  })
+  it('按天累计耗时与相邻距离，并提示超过 180 公里的区段', () => {
+    const makePlace = (id: string, durationHours: number, coords: Coordinates): Place =>
+      ({ ...base as Extract<Place, { type: 'attraction' }>, id, coords,
+        guide: { ...(base as Extract<Place, { type: 'attraction' }>).guide, durationHours } })
+    const index = new Map([makePlace('a', 5, [100, 30]), makePlace('b', 3.5, [103, 30]), makePlace('c', 9, [104, 30])]
+      .map(place => [place.id, place]))
+    const summary = tripSummary({ ...newTrip(), days: 3, stops: [stop('a'), stop('b'), stop('c', 3)] }, index)
+    expect(summary.dayMetrics).toMatchObject([
+      { day: 1, hours: 8.5, pace: '适中', hasLongJump: true },
+      { day: 2, hours: 0, pace: '轻松', distanceKm: 0, maxJumpKm: 0, hasLongJump: false },
+      { day: 3, hours: 9, pace: '偏紧凑', hasLongJump: false },
+    ])
+    expect(summary.dayMetrics[0].distanceKm).toBeCloseTo(289, 0)
+    expect(summary.dayMetrics[0].maxJumpKm).toBe(summary.dayMetrics[0].distanceKm)
+  })
+  it('智能分天保留站点次序与备忘，长站点单独成天', () => {
+    const attraction = base as Extract<Place, { type: 'attraction' }>
+    const index = new Map([4, 4, 9, 2].map((durationHours, i) => [String(i),
+      { ...attraction, guide: { ...attraction.guide, durationHours } }]))
+    const stops = [stop('0'), stop('1', 1, '保留'), stop('2'), stop('3')]
+    const result = autoSplitTripDays(stops, index)
+    expect(result).toEqual({ days: 3, stops: stops.map((item, i) => ({ ...item, day: [1, 1, 2, 3][i] })) })
+    expect(autoSplitTripDays([], index)).toEqual({ stops: [], days: 1 })
+  })
+  it('长图使用 2 倍像素尺寸并保留中文、表情和手动换行', () => {
+    expect(posterSize(873)).toEqual({ width: 960, height: 1746 })
+    expect(wrapPosterText('中文路线\n🍜继续', 3, text => [...text].length)).toEqual(['中文路', '线', '🍜继续'])
   })
 })
 

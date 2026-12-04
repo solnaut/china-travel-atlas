@@ -136,7 +136,7 @@ body { margin: 0; background: var(--background, #f5f2ea); }
 .card-body .tag, .detail-body .tag, .library-body .tag { background: var(--kind-tint, var(--surface-secondary)); color: var(--kind, var(--text-secondary)); border-color: transparent; }
 .place-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
 .place-actions.is-compact { padding: 4px 7px 5px; border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }
-.place-actions.is-compact button:last-child { margin-left: auto; }
+.place-actions.is-compact button:nth-child(3) { margin-left: auto; }
 .empty-state { text-align: center; padding: 27px 9px; color: var(--text-secondary); }
 .empty-state svg { margin-inline: auto; color: var(--attraction); margin-bottom: 10px; }
 .empty-state h3 { color: var(--text); }
@@ -646,6 +646,89 @@ body { margin: 0; background: var(--background, #f5f2ea); }
 }
 @media (max-width: 650px) {
   .map-inset { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+}
+.map-board.is-picking :is(.map-surface, .map-province, .map-inset) { cursor: crosshair; }
+.map-board.is-picking :is(.map-float, .map-inset span) { pointer-events: none; }
+.map-board.is-picking :is(.map-heading, .map-paint, .route-preview) { visibility: hidden; }
+.map-pick-banner {
+  position: absolute; z-index: 7; top: 18px; left: 18px; right: 65px; width: fit-content;
+  max-width: calc(100% - 83px); display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+  padding: 8px 10px; background: var(--surface); color: var(--attraction); font-weight: 750;
+  border: 1px solid var(--map-active); border-radius: 12px; box-shadow: var(--shadow);
+}
+.map-pick-banner .quiet-button { min-height: 30px; }
+.trip-dock[hidden] { display: none; }
+.art-picker {
+  min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px;
+  padding: 8px; border: 1px solid var(--border); border-radius: 12px;
+}
+.art-picker legend { padding-inline: 5px; font-weight: 700; }
+.atlas .art-choice {
+  min-width: 0; display: grid; gap: 4px; justify-items: center; padding: 3px;
+  border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: var(--surface);
+}
+.atlas .art-choice[aria-pressed="true"] { outline: 2px solid var(--attraction); background: var(--attraction-tint); }
+.art-choice .artwork { width: 100%; border-radius: 4px; }
+.art-choice span { font-size: 12px; }
+.visit-stamp {
+  position: absolute; top: 8px; right: 8px; padding: 3px 8px;
+  border-radius: 999px; background: var(--attraction); color: var(--surface);
+  font-size: 12px; font-weight: 800; box-shadow: 0 2px 9px #0004;
+}
+[data-theme="song"] .visit-stamp {
+  color: var(--food); background: var(--surface); border: 2px solid currentColor;
+  border-radius: 3px; box-shadow: inset 0 0 0 1px var(--food-tint);
+  transform: rotate(7deg); font-family: var(--font-heading);
+}
+.place-rating { color: var(--attraction); font-weight: 800; }
+.detail-photo-actions { position: absolute; inset: auto 9px 9px; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+.detail-photo-actions .photo-upload { position: relative; inset: auto; }
+.atlas .custom-delete { color: var(--food); }
+.dock-preferences {
+  display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; padding: 5px 9px 7px; border-top: 1px solid var(--border);
+}
+.dock-preferences label, .backup-mode { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-secondary); }
+.atlas .dock-preferences select { min-height: 27px; padding-block: 2px; }
+.trip-day-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.pace-chip, .trip-jump {
+  display: inline-flex; padding: 2px 7px; border-radius: 999px; color: var(--attraction);
+  background: var(--attraction-tint); font-size: 11px; font-weight: 750;
+}
+.pace-chip[data-pace="适中"] { color: var(--text-secondary); background: var(--surface-secondary); }
+.pace-chip[data-pace="偏紧凑"], .trip-day-heading .trip-jump { color: var(--food); background: var(--food-tint); }
+.footprint-poster { margin-block: 10px 3px; }
+.backup-mode select { max-width: 100%; }
+.compare-tray {
+  position: absolute; z-index: 7; top: 109px; left: 25px; display: flex; align-items: center; gap: 7px;
+  max-width: min(385px, calc(100% - 79px)); padding: 4px 5px 4px 9px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow);
+}
+.compare-tray > svg { color: var(--attraction); flex: none; }
+.compare-tray-names { min-width: 0; max-width: 168px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.compare-tray strong { color: var(--text-secondary); font-size: 11px; }
+.atlas .compare-tray .quiet-button { min-height: 29px; padding-inline: 6px; font-size: 11px; white-space: nowrap; }
+.map-stage:has(.compare-tray) .route-preview { top: 156px; }
+.atlas-dialog.compare-dialog { width: min(945px, calc(100% - 16px)); }
+.atlas-dialog.compare-dialog:has(th:only-child) { width: min(460px, calc(100% - 16px)); }
+.compare-hint { margin-block: 0 10px; color: var(--text-secondary); }
+.compare-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.compare-table :is(td, th) { padding: 8px 9px; vertical-align: top; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.compare-table :is(th, td) + :is(th, td) { border-left: 1px solid var(--border); }
+.compare-table th strong { display: block; font-size: clamp(14px, 2vw, 21px); margin-top: 5px; }
+.compare-table th .artwork { border-radius: 8px; }
+.compare-table :is(td, th) small, .compare-field { display: block; color: var(--text-secondary); }
+.compare-field { margin-bottom: 2px; font-size: 11px; font-weight: 700; }
+.compare-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+.atlas .compare-buttons .quiet-button { min-height: 29px; padding-inline: 5px; font-size: 12px; }
+@media (max-width: 950px) {
+  .compare-tray { top: 113px; left: 118px; max-width: calc(100% - 130px); }
+}
+@media (max-width: 650px) {
+  .map-pick-banner { top: 12px; left: 10px; max-width: calc(100% - 65px); font-size: 12px; }
+  .map-inset { bottom: calc(123px + env(safe-area-inset-bottom, 0px)); }
+  .detail-drawer { bottom: calc(114px + env(safe-area-inset-bottom, 0px)); }
+  .atlas .compare-table :is(td, th) { padding: 5px; font-size: 12px; }
+  .atlas .compare-buttons .quiet-button { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .atlas *, .atlas *::before, .atlas *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

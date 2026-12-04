@@ -1,6 +1,7 @@
 export type ThemeId = 'magazine' | 'nightmap' | 'song' | 'film'
 export type Region = '华东' | '华南' | '西南' | '西北' | '华北' | '东北' | '华中' | '港澳台'
 export type Season = '春' | '夏' | '秋' | '冬'
+export type SeasonMode = 'peak' | 'offPeak'
 export type Coordinates = [lng: number, lat: number]
 export type AttractionArt = 'snow' | 'lake' | 'town' | 'heritage' | 'island' | 'canyon' | 'grassland' | 'city'
 export type FoodArt = 'hotpot' | 'noodles' | 'dim-sum' | 'grill' | 'snack' | 'seafood' | 'meal' | 'dessert'
@@ -124,6 +125,8 @@ export interface SavedTrip {
   name: string
   startDate?: string
   days: number
+  seasonMode?: SeasonMode
+  travelers?: number
   stops: TripStop[]
   customPlaces: (CustomPlaceInput & { id: string })[]
   createdAt: string

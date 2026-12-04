@@ -1,10 +1,16 @@
 import { attractions, foods, provinces } from '../data'
-import type { AtlasProgress, CustomPlaceRecord, Place, Season } from '../types/atlas'
+import type { AtlasProgress, AttractionArt, CustomPlaceRecord, FoodArt, Place, Season } from '../types/atlas'
 import { placeCost } from './trip'
 
 export const provinceByName = new Map(provinces.map(province => [province.name, province]))
 export const seasons: Season[] = ['春', '夏', '秋', '冬']
 export const currentSeason = seasons[Math.floor(((new Date().getMonth() + 10) % 12) / 3)]
+export const attractionArt: Record<AttractionArt, string> = {
+  snow: '雪山', lake: '湖泊', town: '古镇', heritage: '古建', island: '海岛', canyon: '峡谷', grassland: '草原', city: '城市',
+}
+export const foodArt: Record<FoodArt, string> = {
+  hotpot: '火锅', noodles: '粉面', 'dim-sum': '茶点', grill: '烧烤', snack: '小吃', seafood: '海鲜', meal: '正餐', dessert: '甜品',
+}
 export const defaultPlaces: Place[] = [
   ...attractions.map(place => ({ ...place, type: 'attraction' as const })),
   ...foods.map(place => ({ ...place, type: 'food' as const })),
@@ -15,12 +21,12 @@ export function mergePlaces(custom: CustomPlaceRecord[]): Place[] {
     const province = provinceByName.get(place.province)!
     const common = { ...place, tags: [place.category], region: province.region, wikiTitle: place.name }
     if (place.type === 'food') return {
-      ...common, type: 'food', illustrationKind: 'meal', flavors: [], spicyLevel: 0,
+      ...common, type: 'food', illustrationKind: place.illustrationKind as FoodArt, flavors: [], spicyLevel: 0,
       pricePerPerson: [place.price, place.price], avgPrice: place.price, bestTimes: [],
       recommendedAreas: [], howToOrder: place.practicalTips, relatedAttractionIds: [],
     }
     return {
-      ...common, type: 'attraction', illustrationKind: 'city',
+      ...common, type: 'attraction', illustrationKind: place.illustrationKind as AttractionArt,
       bestSeasons: province.bestSeasons, rating: 0, popularity: 0,
       pricing: {
         ticketPeak: place.price, ticketOffPeak: place.price, freePolicy: '', extraCosts: [],
@@ -67,8 +73,29 @@ function normalize(value: string) {
   return value.toLowerCase().normalize('NFKC').replace(/[\s·、，,]/g, '')
 }
 
+const provinceIntent = (prefixes: string[]) => (place: Place) => prefixes.some(prefix => place.province.startsWith(prefix))
+const jiangnan = provinceIntent(['江苏', '浙江', '上海'])
+const easyWalk = (place: Place) => place.type === 'attraction' && place.guide.physicalLevel === '低'
+const easyBooking = (place: Place) => place.type === 'attraction' && place.pricing.bookingDifficulty === '低'
+const snow = (place: Place) => place.type === 'attraction' && /雪山|冰雪|赏雪|看雪|冰川|雪景|滑雪|雪乡/.test(
+  [place.name, place.category, place.summary, ...place.guide.routeSteps].join(' '))
+const coast = (place: Place) => place.type === 'attraction' && (place.illustrationKind === 'island' ||
+  /海边|海岸|海滨|滨海|海岛|沙滩|海湾/.test([place.name, place.category, place.summary].join(' ')))
+const intents = new Map<string, (place: Place) => boolean>([
+  ['川渝', provinceIntent(['四川', '重庆'])], ['江南', jiangnan], ['包邮区', jiangnan],
+  ['岭南', provinceIntent(['广东', '广西', '海南'])], ['潮汕', place => /潮州|汕头|揭阳/.test(place.city)],
+  ['不爬山', easyWalk], ['平路', easyWalk], ['轻松', easyWalk], ['免预约', easyBooking], ['随去', easyBooking],
+  ['亲子', place => place.type === 'attraction' && place.guide.suitableFor.some(item => item.includes('亲子'))],
+  ['避暑', place => place.type === 'attraction' && (place.bestSeasons.includes('夏') &&
+    /避暑|高山|草原|森林|峡谷|凉爽/.test([place.category, place.summary, ...place.tags].join(' ')))],
+  ['赏雪', snow], ['看雪', snow], ['海边', coast], ['海岛', coast],
+  ['博物馆', place => place.type === 'attraction' && /博物馆|博物院|纪念馆|展览馆/.test(place.name + place.category)],
+])
+const intentPattern = new RegExp('(' + [...intents.keys()].join('|') + ')')
+const attractionRatings = new Map(attractions.map(place => [place.id, place.rating]))
+
 export function filterPlaces(places: Place[], filters: Filters, progress: ProgressLists) {
-  const terms = filters.query.trim().split(/\s+/).map(normalize).filter(Boolean)
+  const terms = filters.query.trim().split(/[\s、，,]+/).flatMap(term => normalize(term).split(intentPattern)).filter(Boolean)
   const result = places.filter(place => {
     if (filters.layer === 'footprint' && !visited(place, progress) && !favorite(place, progress)) return false
     if ((filters.layer === 'attraction' || filters.layer === 'food') && place.type !== filters.layer) return false
@@ -98,11 +125,17 @@ export function filterPlaces(places: Place[], filters: Filters, progress: Progre
     ]
     if (place.province === '四川省' && ['阿坝', '甘孜', '雅安'].some(city => place.city.includes(city))) keywords.push('川西')
     const searchable = normalize(keywords.join('|'))
-    return terms.every(term => searchable.includes(term))
+    if (normalize(place.name) === normalize(filters.query) || normalize(place.wikiTitle) === normalize(filters.query)) return true
+    return terms.every(term => intents.get(term)?.(place) ?? searchable.includes(term))
   })
-  const rating = (place: Place) => place.type === 'attraction' ? place.rating : 0
   if (filters.sort === 'price') return result.sort((a, b) => placeCost(a) - placeCost(b))
-  if (filters.sort === 'rating') return result.sort((a, b) => rating(b) - rating(a))
+  if (filters.sort === 'rating') {
+    const ratings = new Map(attractionRatings)
+    for (const place of places) if (place.type === 'attraction') ratings.set(place.id, place.rating)
+    const rating = (place: Place) => place.type === 'attraction' ? place.rating :
+      Math.max(0, ...place.relatedAttractionIds.map(id => ratings.get(id) ?? 0)) || 4
+    return result.sort((a, b) => rating(b) - rating(a))
+  }
   if (terms.length) {
     const exact = normalize(filters.query)
     const score = (place: Place) => {
