@@ -1,6 +1,10 @@
 node_modules/
 dist/
 release/
+src-tauri/target/
+android/app/build/
+android/.gradle/
+android/local.properties
 .npm-cache/
 .env
 .env.*
@@ -9,3 +13,6 @@ release/
 .desktop-build-*/
 *.log
 *.exe
+*.p12
+*.keystore
+*.key

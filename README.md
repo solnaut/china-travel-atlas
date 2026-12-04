@@ -2,6 +2,31 @@
 
 基于 Vite、React、TypeScript 与 Tailwind CSS 的离线中国旅行与美食图鉴。可在全国地图上探索各省景点和美食，按天编辑逛吃行程，记录去过的地方，并通过 JSON 备份照片、笔记、足迹和行程。
 
+## 桌面版（Windows）与手机版（Android）下载与自动更新
+
+前往 [GitHub Releases 最新版本页](https://github.com/solnaut/china-travel-atlas/releases/latest) 直接下载对应平台的离线安装包（完整内置 34 省地图与 200+ 本地实景照片，安装后可完全离线浏览）：
+
+- **Windows 桌面版（Tauri v2）**：下载 `china-travel-atlas_<版本>_x64-setup.exe`（NSIS 安装包，推荐）或 `china-travel-atlas_<版本>_x64.msi`（WiX 安装包）。常规 Win10/Win11 自带 WebView2 时全程离线安装与运行；应用内支持启动静默检测与左下角手动「检查更新」，发现新版后自动校验 Ed25519 签名、下载安装并重启升级（内置官方 GitHub 直连与国内镜像自动兜底）。
+- **Android 手机版（Capacitor 9）**：下载已签名对齐的 `china-travel-atlas_<版本>_android.apk` 直接安装。应用内支持启动静默检测与左下角手动「检查更新」，发现新版后自动优先选择可用线路提供一键下载与备用镜像。
+- **网页版（GitHub Pages）**：零打扰纯静态浏览，不显示应用更新入口、不发起额外更新请求。
+
+### 项目内一键打包与发版命令
+
+本机已备齐签名配置（默认读取 `D:\software\DevTools\keystores\china-travel-atlas\signing.local.json`，也支持环境变量覆盖）与工具链后，可直接在项目根目录执行：
+
+```sh
+# 仅构建 Windows 桌面安装包（NSIS .exe + .sig、WiX .msi）到 release/apps/
+npm run build:desktop
+
+# 仅构建签名并 16KB 对齐的 Android Release APK 到 release/apps/
+npm run build:android
+
+# 一键同步版本号、双端打包、生成 4 份更新清单并发布/更新 GitHub Release
+npm run release:publish -- --version 0.2.0 --notes "本次更新说明"
+```
+
+不传 `--version` 时沿用当前 `package.json` 版本号直接构建并发布；传入新版本号时会自动同步 `package.json`、`src-tauri/tauri.conf.json`、`src-tauri/Cargo.toml`、`android/app/build.gradle` 并自动递增 `versionCode`。
+
 ## 一键双击启动与打包分享（npm run package）
 
 在 Windows 上执行 `npm run package`，然后将 `release/山河寻味/` 整个文件夹压缩分享。收到后先解压，再双击 `山河寻味.exe`，默认浏览器会打开离线地图。接收方无需安装 Node.js、Python 或第三方运行库，也无需管理员权限。如主入口被系统拦截，可双击同目录的 `一键启动-山河寻味.bat`，关闭它的窗口即可停止服务。项目根目录也有同名快捷启动批处理，优先打开已打包的程序，然后尝试从 `dist/` 启动备用服务。

@@ -1,0 +1,75 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "山河寻味",
+  "version": "0.1.0",
+  "identifier": "com.solnaut.chinatravelatlas",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "山河寻味 · 中国旅行与美食探索地图",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 900,
+        "minHeight": 620,
+        "center": true,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "useLocalToolsDir": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "languages": [
+          "SimpChinese",
+          "English"
+        ],
+        "displayLanguageSelector": false
+      },
+      "wix": {
+        "language": [
+          "zh-CN"
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI2QTdCMUU2NEExOUU0ODcKUldTSDVCbEs1ckdudHBsRzNBZFhrcDMvRUU4dVhLT0k0NXlrQkVZUWJJcmh4N0VwSlpsZWdXb3MK",
+      "endpoints": [
+        "https://github.com/solnaut/china-travel-atlas/releases/latest/download/latest.json",
+        "https://gh-proxy.com/https://github.com/solnaut/china-travel-atlas/releases/latest/download/latest-ghproxy.json",
+        "https://cors.isteed.cc/https://github.com/solnaut/china-travel-atlas/releases/latest/download/latest-isteed.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PanelsTopLeft } from 'lucide-react'
 import { AddPlaceModal } from './components/AddPlaceModal'
+import { AppUpdater } from './components/AppUpdater'
 import { BlindBoxToast } from './components/BlindBoxToast'
 import { ChinaAtlasMap } from './components/ChinaAtlasMap'
 import type { AtlasMapHandle } from './components/ChinaAtlasMap'
@@ -242,6 +243,7 @@ export default function App() {
             }}
             onImage={setImage} onNote={(id, note) => update(current => ({ ...current, notesById: { ...current.notesById, [id]: note } }))} />}
           {toast && <BlindBoxToast {...toast} onClose={() => setToast(undefined)} />}
+          <AppUpdater />
         </div>
       </main>
       {modal === 'routes' && <CuratedRoutesModal places={placeIndex} coverMode={progress.coverMode} onClose={() => setModal(undefined)}
