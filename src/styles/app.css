@@ -263,7 +263,7 @@ body { margin: 0; background: var(--background, #f5f2ea); }
 }
 .atlas .route-preview button { min-height: 24px; width: 24px; }
 .atlas-toast {
-  position: absolute; bottom: 89px; left: 50%; transform: translateX(-50%); z-index: 14;
+  position: absolute; bottom: calc(130px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 14;
   display: flex; gap: 8px; align-items: center; width: max-content; max-width: 90%; padding: 6px 7px 6px 11px;
   border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--attraction); box-shadow: var(--shadow);
 }
@@ -726,6 +726,7 @@ body { margin: 0; background: var(--background, #f5f2ea); }
 @media (max-width: 650px) {
   .map-pick-banner { top: 12px; left: 10px; max-width: calc(100% - 65px); font-size: 12px; }
   .map-inset { bottom: calc(123px + env(safe-area-inset-bottom, 0px)); }
+  .atlas-toast { bottom: calc(134px + env(safe-area-inset-bottom, 0px)); }
   .detail-drawer { bottom: calc(114px + env(safe-area-inset-bottom, 0px)); }
   .atlas .compare-table :is(td, th) { padding: 5px; font-size: 12px; }
   .atlas .compare-buttons .quiet-button { font-size: 11px; }
