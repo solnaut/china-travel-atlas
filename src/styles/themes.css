@@ -1,0 +1,149 @@
+[data-theme="magazine"] {
+  color-scheme: light;
+  --background: #f5f2ea;
+  --surface: #fffdf7;
+  --surface-secondary: #eaece2;
+  --text: #192d29;
+  --text-secondary: #53635b;
+  --border: #cad2c4;
+  --map-ocean: #e0ece6;
+  --map-land: #9ebeb0;
+  --map-hover: #73a492;
+  --map-active: #26715b;
+  --map-boundary: #f8f5eb;
+  --map-grid: #8aa99c;
+  --attraction: #246653;
+  --attraction-tint: #d1e7db;
+  --food: #a84024;
+  --food-tint: #f8ded2;
+  --route: #96603d;
+  --accent: #d89757;
+  --font-body: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --font-heading: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --shadow: 0 18px 48px #27392b14;
+  --radius: 22px;
+}
+
+[data-theme="nightmap"] {
+  color-scheme: dark;
+  --background: #0b1421;
+  --surface: #122338;
+  --surface-secondary: #172b42;
+  --text: #e7f4f6;
+  --text-secondary: #a4bfcc;
+  --border: #314b62;
+  --map-ocean: #0d1e32;
+  --map-land: #25435a;
+  --map-hover: #345e76;
+  --map-active: #54c6c5;
+  --map-boundary: #7297a8;
+  --map-grid: #284b64;
+  --attraction: #83e0d8;
+  --attraction-tint: #193c4b;
+  --food: #f7bb77;
+  --food-tint: #40302d;
+  --route: #edb481;
+  --accent: #9aaef5;
+  --font-body: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --font-heading: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --shadow: 0 18px 56px #0007, inset 0 1px #92c1ff1f;
+  --radius: 16px;
+}
+
+[data-theme="song"] {
+  color-scheme: light;
+  --background: #eee7d6;
+  --surface: #faf3e1;
+  --surface-secondary: #e9e1ce;
+  --text: #243c2c;
+  --text-secondary: #586652;
+  --border: #baad91;
+  --map-ocean: #e3e5d2;
+  --map-land: #89a789;
+  --map-hover: #6b9473;
+  --map-active: #386850;
+  --map-boundary: #f2e9d5;
+  --map-grid: #9ca894;
+  --attraction: #34634c;
+  --attraction-tint: #dce4ce;
+  --food: #963d36;
+  --food-tint: #efd9cb;
+  --route: #97633e;
+  --accent: #a98c50;
+  --font-body: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --font-heading: "Songti SC", SimSun, STSong, "Noto Serif CJK SC", serif;
+  --shadow: 0 10px 30px #3e32111a, 0 0 0 3px #a3945822;
+  --radius: 5px;
+}
+
+[data-theme="film"] {
+  color-scheme: light;
+  --background: #f2e2ce;
+  --surface: #fff3df;
+  --surface-secondary: #eddbc3;
+  --text: #2b2935;
+  --text-secondary: #585064;
+  --border: #a599a5;
+  --map-ocean: #e1dfdf;
+  --map-land: #aaa9be;
+  --map-hover: #8f8eac;
+  --map-active: #544b79;
+  --map-boundary: #f5e8d6;
+  --map-grid: #a5a0b9;
+  --attraction: #454374;
+  --attraction-tint: #e2ddec;
+  --food: #a83b2f;
+  --food-tint: #f5d5ca;
+  --route: #946414;
+  --accent: #d9a437;
+  --font-body: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --font-heading: Georgia, "Songti SC", SimSun, serif;
+  --shadow: 5px 6px 0 #44385833;
+  --radius: 10px;
+}
+
+/* Each theme retains the same semantic color contract and adds its own surface treatment. */
+[data-theme="magazine"] .map-board {
+  background:
+    repeating-radial-gradient(circle at 70% 50%, transparent 0 66px, #4a7b6c0c 67px 68px),
+    radial-gradient(ellipse at 45% 30%, #f3f6e9, var(--map-ocean) 71%);
+}
+[data-theme="magazine"] .topbar { background: color-mix(in srgb, var(--surface) 92%, var(--background)); }
+[data-theme="magazine"] .trip-dock, [data-theme="magazine"] .dialog-shell { border-radius: 19px; }
+[data-theme="nightmap"] .map-board {
+  background:
+    radial-gradient(circle at 18% 22%, #a2ccee70 0 1px, transparent 1.7px) 0 0 / 83px 71px,
+    radial-gradient(circle at 61% 72%, #85d7dd66 0 1px, transparent 1.6px) 0 0 / 117px 93px,
+    radial-gradient(ellipse at 53% 42%, #1b3d55, var(--map-ocean) 71%);
+}
+[data-theme="nightmap"] :is(.topbar, .trip-dock, .map-tools, .map-inset) {
+  background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(15px);
+  box-shadow: 0 8px 22px #0006, inset 0 1px #b4d9ff21;
+}
+[data-theme="nightmap"] :is(.price-pin, .cluster, .province-badge) { box-shadow: 0 0 13px #93f3ef37; }
+[data-theme="nightmap"] .map-route-line { filter: drop-shadow(0 0 4px var(--route)); }
+[data-theme="nightmap"] .map-province { stroke-opacity: .72; }
+[data-theme="song"] .map-board {
+  background:
+    repeating-linear-gradient(110deg, #947c4f13 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 42% 44%, #eef1da, var(--map-ocean) 68%);
+}
+[data-theme="song"] .map-heading h1 { letter-spacing: .04em; }
+[data-theme="song"] :is(.place-card, .detail-block, .trip-dock, .atlas-dialog) { border-radius: 4px; }
+[data-theme="song"] .place-card .artwork { margin: 4px; border: 1px solid var(--border); }
+[data-theme="song"] :is(.visit-button[aria-pressed="true"], .province-stamp.is-visited, .place-badge) {
+  border: 1px double var(--food); color: var(--food); background: var(--food-tint); border-radius: 3px;
+}
+[data-theme="song"] .map-inset { border-radius: 3px; border-style: double; }
+[data-theme="film"] .map-board {
+  background:
+    repeating-linear-gradient(0deg, #76536f11 0 1px, transparent 1px 21px),
+    repeating-linear-gradient(90deg, #76536f11 0 1px, transparent 1px 21px),
+    var(--map-ocean);
+}
+[data-theme="film"] :is(.trip-dock, .map-tools, .map-inset, .place-card) { border-color: var(--text-secondary); box-shadow: 3px 4px 0 #44385866; }
+[data-theme="film"] .card-photo { margin: 5px 5px 0; padding: 4px 4px 8px; border: 1px solid var(--border); background: var(--surface); }
+[data-theme="film"] .card-photo .artwork { border: 1px solid var(--border); }
+[data-theme="film"] .place-badge { border: 1px solid var(--kind); border-radius: 3px; }
+[data-theme="film"] .route-number { border-radius: 4px; }
+

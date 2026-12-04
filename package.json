@@ -1,0 +1,45 @@
+{
+  "name": "china-travel-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "homepage": "https://solnaut.github.io/china-travel-atlas/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/solnaut/china-travel-atlas.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "package": "node scripts/build-portable.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:browser": "node scripts/test-browser.mjs",
+    "test:portable": "node scripts/test-portable.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepare:geo": "node scripts/prepare-geo.mjs",
+    "fetch:media": "node scripts/fetch-media.mjs",
+    "deploy:pages": "node scripts/deploy-gh-pages.mjs"
+  },
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.0",
+    "@types/d3-geo": "^3.1.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "mapshaper": "^0.6.113",
+    "playwright-core": "^1.65.2",
+    "tailwindcss": "^4.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0"
+  }
+}
