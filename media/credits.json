@@ -1,0 +1,2300 @@
+{
+  "ah-fish": {
+    "source": "https://commons.wikimedia.org/wiki/File:Fermented_mandarin_fish.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%87%AD%E9%B1%96%E9%AD%9A",
+    "file": "Fermented_mandarin_fish.jpg",
+    "path": "/media/foods/ah-fish.webp",
+    "author": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ah-hongcun": {
+    "source": "https://commons.wikimedia.org/wiki/File:Yixian_Hongcun_2016.09.09_18-17-55.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%AE%8F%E6%9D%91%E6%9D%91",
+    "file": "Yixian_Hongcun_2016.09.09_18-17-55.jpg",
+    "path": "/media/attractions/ah-hongcun.webp",
+    "author": "Zhangzhugang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ah-huangshan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Huangshan_pic_4.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1",
+    "file": "Huangshan_pic_4.jpg",
+    "path": "/media/attractions/ah-huangshan.webp",
+    "author": "Chi King",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ah-tofu": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%96%B9%E9%91%AB%E7%8E%89%E6%AF%9B%E8%B1%86%E8%85%90_2.jpg",
+    "file": "方鑫玉毛豆腐 2.jpg",
+    "path": "/media/foods/ah-tofu.webp",
+    "author": "EditQ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "ah-tunxi": {
+    "source": "https://commons.wikimedia.org/wiki/File:Loujiepailou.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%B1%AF%E6%BA%AA%E8%80%81%E8%A1%97",
+    "file": "Loujiepailou.jpg",
+    "path": "/media/attractions/ah-tunxi.webp",
+    "author": "Gisling",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "bj-duck": {
+    "source": "https://commons.wikimedia.org/wiki/File:Peking_Duck%2C_2014_(02).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%8C%97%E4%BA%AC%E7%83%A4%E9%B8%AD",
+    "file": "Peking_Duck,_2014_(02).jpg",
+    "path": "/media/foods/bj-duck.webp",
+    "author": "City Foodsters",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "bj-greatwall": {
+    "source": "https://commons.wikimedia.org/wiki/File:GreatWall_Badaling.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%85%AB%E8%BE%BE%E5%B2%AD",
+    "file": "GreatWall_Badaling.jpg",
+    "path": "/media/attractions/bj-greatwall.webp",
+    "author": "DF08 at English Wikipedia",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "bj-hotpot": {
+    "source": "https://commons.wikimedia.org/wiki/File:Instant-boiled_mutton_hot_pot_at_Yangfang_Shengli_(20200111153612).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%B6%AE%E7%BE%8A%E8%82%89",
+    "file": "Instant-boiled_mutton_hot_pot_at_Yangfang_Shengli_(20200111153612).jpg",
+    "path": "/media/foods/bj-hotpot.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "bj-jingshan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jingshan_Park_from_north_gate_of_Forbidden_City.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%99%AF%E5%B1%B1%E5%85%AC%E5%9B%AD",
+    "file": "Jingshan_Park_from_north_gate_of_Forbidden_City.jpg",
+    "path": "/media/attractions/bj-jingshan.webp",
+    "author": "Daniel Case",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "bj-lvdagun": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lyu_Da_Gun.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%A9%B4%E6%89%93%E6%BB%9A",
+    "file": "Lyu_Da_Gun.jpg",
+    "path": "/media/foods/bj-lvdagun.webp",
+    "author": "ZhengZhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "bj-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:Noodles_with_soy_bean_paste.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%82%B8%E9%86%AC%E9%BA%B5",
+    "file": "Noodles_with_soy_bean_paste.jpg",
+    "path": "/media/foods/bj-noodles.webp",
+    "author": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "bj-palace": {
+    "source": "https://commons.wikimedia.org/wiki/File:Forbidden_City_Beijing_Shenwumen_Gate.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E6%95%85%E5%AE%AB%E5%8D%9A%E7%89%A9%E9%99%A2",
+    "file": "Forbidden_City_Beijing_Shenwumen_Gate.JPG",
+    "path": "/media/attractions/bj-palace.webp",
+    "author": "user:kallgan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "bj-summer": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%A2%90%E5%92%8C%E5%9B%AD%E4%B8%87%E5%AF%BF%E5%B1%B1%E4%BD%9B%E9%A6%99%E9%98%81.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%A2%90%E5%92%8C%E5%9B%AD",
+    "file": "颐和园万寿山佛香阁.jpg",
+    "path": "/media/attractions/bj-summer.webp",
+    "author": "shizhao",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "bj-temple": {
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_20160323_01.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E5%9D%9B",
+    "file": "Temple_of_Heaven_20160323_01.jpg",
+    "path": "/media/attractions/bj-temple.webp",
+    "author": "Shujianyang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "cq-cable": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86_%E9%95%BF%E6%B1%9F%E4%B8%8A%E7%9A%84%E6%B8%A1%E6%B1%9F%E7%B4%A2%E9%81%931_-_panoramio.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%95%B7%E6%B1%9F%E7%B4%A2%E9%81%93",
+    "file": "重庆_长江上的渡江索道1_-_panoramio.jpg",
+    "path": "/media/attractions/cq-cable.webp",
+    "author": "Nyx Ning",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "cq-ciqikou": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E7%A3%81%E5%99%A8%E5%8F%A3%E5%8F%A4%E9%95%87%E8%BF%9C%E7%9C%BA.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%A3%81%E5%99%A8%E5%8F%A3%E5%8F%A4%E9%95%87",
+    "file": "重庆磁器口古镇远眺.jpg",
+    "path": "/media/attractions/cq-ciqikou.webp",
+    "author": "Xiumuzidiao",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "cq-dazu": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E8%B6%B3%E7%9F%B3%E5%88%BB.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E8%B6%B3%E7%9F%B3%E5%88%BB",
+    "file": "大足石刻.JPG",
+    "path": "/media/attractions/cq-dazu.webp",
+    "author": "Gisling",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "cq-hongya": {
+    "source": "https://commons.wikimedia.org/wiki/File:202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%B4%AA%E5%B4%96%E6%B4%9E%E6%B0%91%E4%BF%97%E9%A3%8E%E8%B2%8C%E5%8C%BA",
+    "file": "202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg",
+    "path": "/media/attractions/cq-hongya.webp",
+    "author": "Jonashtand",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "cq-hotpot": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%B9%9D%E5%AE%AB%E6%A0%BC%E7%81%AB%E9%94%85.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%BA%BB%E8%BE%A3%E7%81%AB%E9%8D%8B",
+    "file": "九宫格火锅.jpg",
+    "path": "/media/foods/cq-hotpot.webp",
+    "author": "Leeinm",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "cq-mahua": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mafaimage2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Mahua_(snack)",
+    "file": "Mafaimage2.jpg",
+    "path": "/media/foods/cq-mahua.webp",
+    "author": "Ryuka",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "cq-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chongqing_Xiaomian_with_fried_eggs.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%B0%8F%E9%9D%A2",
+    "file": "Chongqing_Xiaomian_with_fried_eggs.jpg",
+    "path": "/media/foods/cq-noodles.webp",
+    "author": "王桁霽",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "cq-suanlafen": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_and_sour_noodles_with_pork_intestines.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%85%B8%E8%BE%A3%E7%B2%89",
+    "file": "Hot_and_sour_noodles_with_pork_intestines.jpg",
+    "path": "/media/foods/cq-suanlafen.webp",
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "cq-wulong": {
+    "source": "https://commons.wikimedia.org/wiki/File:Wulongtianshengsanqiao.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E7%94%9F%E4%B8%89%E6%A1%A5",
+    "file": "Wulongtianshengsanqiao.JPG",
+    "path": "/media/attractions/cq-wulong.webp",
+    "author": "Brookqi",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "fj-gulangyu": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%BC%93%E6%B5%AA%E5%B1%BF_-_panoramio.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%BC%93%E6%B5%AA%E5%B1%BF",
+    "file": "鼓浪屿_-_panoramio.jpg",
+    "path": "/media/attractions/fj-gulangyu.webp",
+    "author": "gdczjkk",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "fj-kou": {
+    "source": "https://commons.wikimedia.org/wiki/File:Cuisine_of_China_0074.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E6%89%A3%E8%82%89",
+    "file": "Cuisine_of_China_0074.JPG",
+    "path": "/media/foods/fj-kou.webp",
+    "author": "Brücke-Osteuropa",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "fj-nanputuo": {
+    "source": "https://commons.wikimedia.org/wiki/File:South_Putuo_Temple_07353-Xiamen_(48814202432).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%8D%97%E6%99%AE%E9%99%80%E5%AF%BA",
+    "file": "South_Putuo_Temple_07353-Xiamen_(48814202432).jpg",
+    "path": "/media/attractions/fj-nanputuo.webp",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "fj-oyster": {
+    "source": "https://commons.wikimedia.org/wiki/File:Billyfoodoysteromelette.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%9A%B5%E4%BB%94%E7%85%8E",
+    "file": "Billyfoodoysteromelette.jpg",
+    "path": "/media/foods/fj-oyster.webp",
+    "author": "Archon6812",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "fj-sanfang": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E7%99%BE%E4%B8%AD%E5%BF%83A%E9%A6%8610%E6%A5%BC%E7%9E%AD%E6%9C%9B%E5%8F%B0%E8%A5%BF%E4%B8%89%E5%9D%8A%E4%B8%83%E5%B7%B7.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E4%B8%89%E5%9D%8A%E4%B8%83%E5%B7%B7",
+    "file": "东百中心A馆10楼瞭望台西三坊七巷.jpg",
+    "path": "/media/attractions/fj-sanfang.webp",
+    "author": "董辰兴",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "fj-shacha": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shachamian.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E6%B2%99%E8%8C%B6%E9%9D%A2",
+    "file": "Shachamian.JPG",
+    "path": "/media/foods/fj-shacha.webp",
+    "author": "Xmhaoyu",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "fj-tea": {
+    "source": "https://commons.wikimedia.org/wiki/File:Da_Hong_Pao_Oolong_tea_leaf.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wuyi_tea",
+    "file": "Da_Hong_Pao_Oolong_tea_leaf.jpg",
+    "path": "/media/foods/fj-tea.webp",
+    "author": "Iateasquirrel at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "fj-tulou": {
+    "source": "https://commons.wikimedia.org/wiki/File:Yongding_Hongkeng_2013.10.03_17-10-28.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%B4%AA%E5%9D%91%E5%9C%9F%E6%A5%BC%E7%BE%A4",
+    "file": "Yongding_Hongkeng_2013.10.03_17-10-28.jpg",
+    "path": "/media/attractions/fj-tulou.webp",
+    "author": "Zhangzhugang",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "fj-wuyi": {
+    "source": "https://commons.wikimedia.org/wiki/File:Wuyi_Mountains_Sea_of_clouds_4.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wuyi_Mountains",
+    "file": "Wuyi_Mountains_Sea_of_clouds_4.jpg",
+    "path": "/media/attractions/fj-wuyi.webp",
+    "author": "老过",
+    "license": "CC BY 2.5 cn",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/cn/deed.en",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "fj-yuwan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Fuzhou_Yu_Wan.jpg",
+    "file": "Fuzhou Yu Wan.jpg",
+    "path": "/media/foods/fj-yuwan.webp",
+    "author": "Lennartbj",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "gd-chen": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chen_Clan_Ancestral_Hall_2025.06_02.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%99%88%E5%AE%B6%E7%A5%A0",
+    "file": "Chen_Clan_Ancestral_Hall_2025.06_02.jpg",
+    "path": "/media/attractions/gd-chen.webp",
+    "author": "Shujianyang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gd-dimsum": {
+    "source": "https://commons.wikimedia.org/wiki/File:Yumcha_Dining.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yum_cha",
+    "file": "Yumcha_Dining.jpg",
+    "path": "/media/foods/gd-dimsum.webp",
+    "author": "Infomofo from (optional)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gd-guangji": {
+    "source": "https://commons.wikimedia.org/wiki/File:Guangji_Bridge.JPG",
+    "article": "https://en.wikipedia.org/wiki/Guangji_Bridge_(Chaozhou)",
+    "file": "Guangji_Bridge.JPG",
+    "path": "/media/attractions/gd-guangji.webp",
+    "author": "小杰杰",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gd-hotpot": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chaoshan_Beef_Hot_Pot_at_Baheli_Haiji%2C_ZGC1_(20221003132726).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%BD%AE%E6%B1%95%E7%89%9B%E8%82%89%E7%81%AB%E9%94%85",
+    "file": "Chaoshan_Beef_Hot_Pot_at_Baheli_Haiji,_ZGC1_(20221003132726).jpg",
+    "path": "/media/foods/gd-hotpot.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gd-kaiping": {
+    "source": "https://commons.wikimedia.org/wiki/File:Zili_Village_Yunhuan_Lou_0005.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%BC%80%E5%B9%B3%E7%A2%89%E6%A5%BC",
+    "file": "Zili_Village_Yunhuan_Lou_0005.jpg",
+    "path": "/media/attractions/gd-kaiping.webp",
+    "author": "Stefan Fussan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gd-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:CantoneseWontonnoodle.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%A4%9B%E9%A3%A9%E9%BA%B5",
+    "file": "CantoneseWontonnoodle.jpg",
+    "path": "/media/foods/gd-noodles.webp",
+    "author": "avlxyz from (optional)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gd-rice": {
+    "source": "https://commons.wikimedia.org/wiki/File:Claypot_Chicken_Rice%2C_Singapore.JPG",
+    "article": "https://en.wikipedia.org/wiki/Claypot_rice",
+    "file": "Claypot_Chicken_Rice,_Singapore.JPG",
+    "path": "/media/foods/gd-rice.webp",
+    "author": "Banej",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gd-shamian": {
+    "source": "https://commons.wikimedia.org/wiki/File:ShaMianBuildings.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E6%B2%99%E9%9D%A2%E5%B2%9B",
+    "file": "ShaMianBuildings.JPG",
+    "path": "/media/attractions/gd-shamian.webp",
+    "author": "Ricky Chow",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gd-tower": {
+    "source": "https://commons.wikimedia.org/wiki/File:Canton_Tower_2013.11.15_18-12-45.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%B9%BF%E5%B7%9E%E5%A1%94",
+    "file": "Canton_Tower_2013.11.15_18-12-45.jpg",
+    "path": "/media/attractions/gd-tower.webp",
+    "author": "Zhangzhugang",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gs-crescent": {
+    "source": "https://commons.wikimedia.org/wiki/File:Crescent_Lake_from_the_Singing_Sand_Dunes_(20230918101214).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%9C%88%E7%89%99%E6%B3%89",
+    "file": "Crescent_Lake_from_the_Singing_Sand_Dunes_(20230918101214).jpg",
+    "path": "/media/attractions/gs-crescent.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gs-danxia": {
+    "source": "https://commons.wikimedia.org/wiki/File:Zhangye_Danxia.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E7%94%98%E8%82%83%E5%BC%A0%E6%8E%96%E5%9B%BD%E5%AE%B6%E5%9C%B0%E8%B4%A8%E5%85%AC%E5%9B%AD",
+    "file": "Zhangye_Danxia.JPG",
+    "path": "/media/attractions/gs-danxia.webp",
+    "author": "YubYub41",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gs-donkey": {
+    "source": "https://commons.wikimedia.org/wiki/File:L%C3%BCrou_Huangmian_at_Daji_Jiangl%C3%BCrou_Huangmian_Guan%2C_Dunhuang_(20230917193656).jpg",
+    "file": "Lürou Huangmian at Daji Jianglürou Huangmian Guan, Dunhuang (20230917193656).jpg",
+    "path": "/media/foods/gs-donkey.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "gs-lanzhou": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%85%B0%E5%B7%9E%E7%89%9B%E8%82%89%E9%9D%A2.jpg",
+    "file": "兰州牛肉面.jpg",
+    "path": "/media/foods/gs-lanzhou.webp",
+    "author": "三猎",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "gs-mogao": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dunhuang_Mogao_Ku_2013.12.31_12-30-18.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%8E%AB%E9%AB%98%E7%AA%9F",
+    "file": "Dunhuang_Mogao_Ku_2013.12.31_12-30-18.jpg",
+    "path": "/media/attractions/gs-mogao.webp",
+    "author": "Zhangzhugang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gs-museum": {
+    "source": "https://commons.wikimedia.org/wiki/File:New_Exhibition_Building_of_the_Gansu_Provincial_Museum.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%94%98%E8%82%83%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86",
+    "file": "New_Exhibition_Building_of_the_Gansu_Provincial_Museum.jpg",
+    "path": "/media/attractions/gs-museum.webp",
+    "author": "幽灵巴尼",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gx-detian": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%BE%9E%E4%B8%AD%E5%9C%8B%E5%A2%83%E5%85%A7%E8%A7%80%E7%9C%8B%E7%9A%84%E5%BE%B7%E5%A4%A9%E7%80%91%E5%B8%83.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%BE%B7%E5%A4%A9%E7%80%91%E5%B8%83",
+    "file": "從中國境內觀看的德天瀑布.jpg",
+    "path": "/media/attractions/gx-detian.webp",
+    "author": "黃雲紫水",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gx-juanfen": {
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_cu%E1%BB%91n_Thanh_Tr%C3%AC.jpg",
+    "article": "https://en.wikipedia.org/wiki/B%C3%A1nh_cu%E1%BB%91n",
+    "file": "Bánh_cuốn_Thanh_Trì.jpg",
+    "path": "/media/foods/gx-juanfen.webp",
+    "author": "Casablanca1911 at vi.wikipedia",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gx-liuzhou": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%9F%B3%E5%B7%9E%E9%BE%99%E6%BD%AD%E5%85%AC%E5%9B%AD%E9%A3%8E%E9%9B%A8%E6%A1%A5.jpg",
+    "file": "柳州龙潭公园风雨桥.jpg",
+    "path": "/media/attractions/gx-liuzhou.webp",
+    "author": "EditQ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gx-luosifen": {
+    "source": "https://commons.wikimedia.org/wiki/File:Luosifen_at_Guangya%2C_Liuzhou_(20190420141814).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%9E%BA%E8%9B%B3%E7%B2%89",
+    "file": "Luosifen_at_Guangya,_Liuzhou_(20190420141814).jpg",
+    "path": "/media/foods/gx-luosifen.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gx-rice": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%A1%82%E6%9E%97%E7%B1%B3%E7%B2%89(Guilin_Rice_Noodle_).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%A1%82%E6%9E%97%E7%B1%B3%E7%B2%89",
+    "file": "桂林米粉(Guilin_Rice_Noodle_).jpg",
+    "path": "/media/foods/gx-rice.webp",
+    "author": "Flickr user gigijin",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gx-sour": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%85%B8%E5%98%A2%E6%91%8A.jpg",
+    "file": "酸嘢摊.jpg",
+    "path": "/media/foods/gx-sour.webp",
+    "author": "水餃喵",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "gx-yangshuo": {
+    "source": "https://commons.wikimedia.org/wiki/File:Yangshuo_Yulong_He_2012.09.30_09-10-15.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%81%87%E9%BE%99%E6%B2%B3",
+    "file": "Yangshuo_Yulong_He_2012.09.30_09-10-15.jpg",
+    "path": "/media/attractions/gx-yangshuo.webp",
+    "author": "Zhangzhugang",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gz-guojuan": {
+    "source": "https://commons.wikimedia.org/wiki/File:A_Steam_White_Rice_Noodle_Rolls_from_KC_Chinese_Restaurant.jpg",
+    "article": "https://en.wikipedia.org/wiki/Rice_noodle_roll",
+    "file": "A_Steam_White_Rice_Noodle_Rolls_from_KC_Chinese_Restaurant.jpg",
+    "path": "/media/foods/gz-guojuan.webp",
+    "author": "Peachyeung316",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gz-huangguoshu": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%BB%84%E6%9E%9C%E6%A0%91%E7%80%91%E5%B8%83_2026-07-31_01.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%BB%84%E6%9E%9C%E6%A0%91%E7%80%91%E5%B8%83",
+    "file": "黄果树瀑布_2026-07-31_01.jpg",
+    "path": "/media/attractions/gz-huangguoshu.webp",
+    "author": "Kcx36",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gz-qingyan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Qingyan_Town.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%9D%92%E5%B2%A9%E9%95%87",
+    "file": "Qingyan_Town.jpg",
+    "path": "/media/attractions/gz-qingyan.webp",
+    "author": "Harry Alverson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gz-soup": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%85%B8%E8%8F%9C%E9%B1%BC_Preserved_Mustard_Green_with_Fish_-_Charming_Spice_AUD24.80_(4104355401).jpg",
+    "article": "https://en.wikipedia.org/wiki/Sour_soup_fish",
+    "file": "酸菜鱼_Preserved_Mustard_Green_with_Fish_-_Charming_Spice_AUD24.80_(4104355401).jpg",
+    "path": "/media/foods/gz-soup.webp",
+    "author": "Alpha from Melbourne, Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gz-trotter": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tonight's_stew_thickener_-_a_pig's_trotter_(as_recommended_by_Hugh_Fearnley-Whittingstall).jpg",
+    "article": "https://en.wikipedia.org/wiki/Pig's_trotter",
+    "file": "Tonight's_stew_thickener_-_a_pig's_trotter_(as_recommended_by_Hugh_Fearnley-Whittingstall).jpg",
+    "path": "/media/foods/gz-trotter.webp",
+    "author": "Francis Storr",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "gz-xijiang": {
+    "source": "https://commons.wikimedia.org/wiki/File:Xijiang_Miao_Village.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E6%B1%9F%E5%8D%83%E6%88%B7%E8%8B%97%E5%AF%A8",
+    "file": "Xijiang_Miao_Village.jpg",
+    "path": "/media/attractions/gz-xijiang.webp",
+    "author": "SONG1907",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ha-bao": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%BC%80%E5%B0%81%E7%AC%AC%E4%B8%80%E6%A5%BC%E5%B0%8F%E7%AC%BC%E5%8C%85.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E7%81%8C%E6%B1%A4%E5%8C%85",
+    "file": "开封第一楼小笼包.JPG",
+    "path": "/media/foods/ha-bao.webp",
+    "author": "Gisling",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ha-hulatang": {
+    "source": "https://commons.wikimedia.org/wiki/File:20240826_Hulatang_in_Xiaoyao_Town.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%83%A1%E8%BE%A3%E6%B1%A4",
+    "file": "20240826_Hulatang_in_Xiaoyao_Town.jpg",
+    "path": "/media/foods/ha-hulatang.webp",
+    "author": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ha-longmen": {
+    "source": "https://commons.wikimedia.org/wiki/File:27427-Luoyang_(49067744628).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%BE%99%E9%97%A8%E7%9F%B3%E7%AA%9F",
+    "file": "27427-Luoyang_(49067744628).jpg",
+    "path": "/media/attractions/ha-longmen.webp",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ha-qingming": {
+    "source": "https://commons.wikimedia.org/wiki/File:Millennium_City_Park_01.jpg",
+    "file": "Millennium City Park 01.jpg",
+    "path": "/media/attractions/ha-qingming.webp",
+    "author": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ha-shaolin": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shaolin_Temple_(10199450903).jpg",
+    "article": "https://en.wikipedia.org/wiki/Shaolin_Monastery",
+    "file": "Shaolin_Temple_(10199450903).jpg",
+    "path": "/media/attractions/ha-shaolin.webp",
+    "author": "Gary Todd from Xinzheng, China",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hb-doupi": {
+    "source": "https://commons.wikimedia.org/wiki/File:Freshly_made_Doupi.jpeg",
+    "article": "https://en.wikipedia.org/wiki/Doupi",
+    "file": "Freshly_made_Doupi.jpeg",
+    "path": "/media/foods/hb-doupi.webp",
+    "author": "ZhengZhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hb-fish": {
+    "source": "https://commons.wikimedia.org/wiki/File:Steamed_Wuchang_Bream.jpg",
+    "file": "Steamed Wuchang Bream.jpg",
+    "path": "/media/foods/hb-fish.webp",
+    "author": "ZhengZhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "hb-lake": {
+    "source": "https://commons.wikimedia.org/wiki/File:East_Lake_Wuhan.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%B9%96_(%E6%AD%A6%E6%B1%89)",
+    "file": "East_Lake_Wuhan.JPG",
+    "path": "/media/attractions/hb-lake.webp",
+    "author": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hb-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_Dry_Noodles.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%83%AD%E5%B9%B2%E9%9D%A2",
+    "file": "Hot_Dry_Noodles.jpg",
+    "path": "/media/foods/hb-noodles.webp",
+    "author": "ZhengZhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hb-tower": {
+    "source": "https://commons.wikimedia.org/wiki/File:CN_-_Hubei_-_Wuhan_-_Kranichpagode.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%BB%84%E9%B9%A4%E6%A5%BC",
+    "file": "CN_-_Hubei_-_Wuhan_-_Kranichpagode.jpg",
+    "path": "/media/attractions/hb-tower.webp",
+    "author": "MonsieurRoi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hb-wudang": {
+    "source": "https://commons.wikimedia.org/wiki/File:Wudangshan_pic_7.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E5%BD%93%E5%B1%B1",
+    "file": "Wudangshan_pic_7.jpg",
+    "path": "/media/attractions/hb-wudang.webp",
+    "author": "gongfu_king",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "he-chengde": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chengde_Mountain_Resort_22630-Chengde_(42954495010).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%89%BF%E5%BE%B7%E9%81%BF%E6%9A%91%E5%B1%B1%E5%BA%84%E5%8F%8A%E5%85%B6%E5%91%A8%E5%9B%B4%E5%AF%BA%E5%BA%99",
+    "file": "Chengde_Mountain_Resort_22630-Chengde_(42954495010).jpg",
+    "path": "/media/attractions/he-chengde.webp",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "he-donkey": {
+    "source": "https://commons.wikimedia.org/wiki/File:Donkey_sandwich%2C_Baoding_style_(20160310111719).jpg",
+    "article": "https://en.wikipedia.org/wiki/Donkey_burger",
+    "file": "Donkey_sandwich,_Baoding_style_(20160310111719).jpg",
+    "path": "/media/foods/he-donkey.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "he-lamb": {
+    "source": "https://commons.wikimedia.org/wiki/File:Roast_Whole_Lamb.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%83%A4%E5%85%A8%E7%BE%8A",
+    "file": "Roast_Whole_Lamb.jpg",
+    "path": "/media/foods/he-lamb.webp",
+    "author": "W457137120",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "he-seafood": {
+    "source": "https://commons.wikimedia.org/wiki/File:Steamed_mantis_shrimp.jpg",
+    "file": "Steamed mantis shrimp.jpg",
+    "path": "/media/foods/he-seafood.webp",
+    "author": "Fumikas Sagisavas",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized and converted to WebP"
+  },
+  "he-shanhaiguan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shanhaiguan.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%B1%B1%E6%B5%B7%E5%85%B3",
+    "file": "Shanhaiguan.jpg",
+    "path": "/media/attractions/he-shanhaiguan.webp",
+    "author": "BenBenW",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "he-zhaozhou": {
+    "source": "https://commons.wikimedia.org/wiki/File:Anji_Bridge%2C_Zhao_County%2C_2020-09-06_05.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%B5%B5%E5%B7%9E%E6%A1%A5",
+    "file": "Anji_Bridge,_Zhao_County,_2020-09-06_05.jpg",
+    "path": "/media/attractions/he-zhaozhou.webp",
+    "author": "Siyuwj",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hi-chicken": {
+    "source": "https://commons.wikimedia.org/wiki/File:Wenchang_Chicken_1.JPG",
+    "article": "https://en.wikipedia.org/wiki/Wenchang_chicken",
+    "file": "Wenchang_Chicken_1.JPG",
+    "path": "/media/foods/hi-chicken.webp",
+    "author": "Anna Frodesiak",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hi-coconut": {
+    "source": "https://commons.wikimedia.org/wiki/File:Coconut_milk_Ching_Bo_Leung_(20220421141453).jpg",
+    "file": "Coconut milk Ching Bo Leung (20220421141453).jpg",
+    "path": "/media/foods/hi-coconut.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "hi-huoshankou": {
+    "source": "https://commons.wikimedia.org/wiki/File:Leiqiong_Global_Geopark_-_01.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%8F%A3%E7%9F%B3%E5%B1%B1%E7%81%AB%E5%B1%B1%E7%BE%A4%E5%9B%BD%E5%AE%B6%E5%9C%B0%E8%B4%A8%E5%85%AC%E5%9B%AD",
+    "file": "Leiqiong_Global_Geopark_-_01.jpg",
+    "path": "/media/attractions/hi-huoshankou.webp",
+    "author": "Anna Frodesiak",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hi-qi": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%8F%A3%E9%AA%91%E6%A5%BC%E8%80%81%E8%A1%97_-_Haikou_Arcaded_Streets_-_2016.01_-_panoramio_(1).jpg",
+    "file": "海口骑楼老街 - Haikou Arcaded Streets - 2016.01 - panoramio (1).jpg",
+    "path": "/media/attractions/hi-qi.webp",
+    "author": "rheins",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "hi-yalong": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%9A%E9%BE%99%E6%B9%BE.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E4%BA%9A%E9%BE%99%E6%B9%BE",
+    "file": "亚龙湾.JPG",
+    "path": "/media/attractions/hi-yalong.webp",
+    "author": "The original uploader was TIY at Chinese Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hk-ball": {
+    "source": "https://commons.wikimedia.org/wiki/File:Processed_seafood_clipped.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fish_ball",
+    "file": "Processed_seafood_clipped.jpg",
+    "path": "/media/foods/hk-ball.webp",
+    "author": "Wee Keat Chin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hk-dimsum": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shrimp_dumplings.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%9D%A6%E9%A4%83",
+    "file": "Shrimp_dumplings.jpg",
+    "path": "/media/foods/hk-dimsum.webp",
+    "author": "Matt @ PEK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hk-lantau": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tian_Tan_Buddha_2013.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E5%9D%9B%E5%A4%A7%E4%BD%9B",
+    "file": "Tian_Tan_Buddha_2013.JPG",
+    "path": "/media/attractions/hk-lantau.webp",
+    "author": "Mimihitam",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hk-peak": {
+    "source": "https://commons.wikimedia.org/wiki/File:Victoria_Peak_from_Findlay_Road.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E5%B9%B3%E5%B1%B1_(%E9%A6%99%E6%B8%AF)",
+    "file": "Victoria_Peak_from_Findlay_Road.jpg",
+    "path": "/media/attractions/hk-peak.webp",
+    "author": "Daniel Case",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hk-pineapple": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pineapple_bun_with_butter_from_Kim_Kee_Cafe.jpg",
+    "file": "Pineapple bun with butter from Kim Kee Cafe.jpg",
+    "path": "/media/foods/hk-pineapple.webp",
+    "author": "Peachyeung316",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "hk-victoria": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Skyline_viewed_from_Victoria_Peak.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E6%B8%AF",
+    "file": "Hong_Kong_Skyline_viewed_from_Victoria_Peak.jpg",
+    "path": "/media/attractions/hk-victoria.webp",
+    "author": "Haydn Hsin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hlj-ice": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ice_Snow_World.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%93%88%E5%B0%94%E6%BB%A8%E5%86%B0%E9%9B%AA%E5%A4%A7%E4%B8%96%E7%95%8C",
+    "file": "Ice_Snow_World.jpg",
+    "path": "/media/attractions/hlj-ice.webp",
+    "author": "Photo by Lin Yang",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hlj-lieba": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dalieba_bread_in_Dalian_(2018).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%88%97%E5%B7%B4",
+    "file": "Dalieba_bread_in_Dalian_(2018).jpg",
+    "path": "/media/foods/hlj-lieba.webp",
+    "author": "Yoshi Canopus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hlj-sausage": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%93%88%E5%B0%94%E6%BB%A8%E7%BA%A2%E8%82%A0.jpg",
+    "file": "哈尔滨红肠.jpg",
+    "path": "/media/foods/hlj-sausage.webp",
+    "author": "PangDifei",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized and converted to WebP"
+  },
+  "hlj-sophia": {
+    "source": "https://commons.wikimedia.org/wiki/File:West_facade_of_St._Sophia_Cathedral%2C_Harbin_(20230721150450).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%9C%A3%E7%B4%A2%E8%8F%B2%E4%BA%9A%E6%95%99%E5%A0%82_(%E5%93%88%E5%B0%94%E6%BB%A8)",
+    "file": "West_facade_of_St._Sophia_Cathedral,_Harbin_(20230721150450).jpg",
+    "path": "/media/attractions/hlj-sophia.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hlj-zhalong": {
+    "source": "https://commons.wikimedia.org/wiki/File:Zhalong.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%BB%91%E9%BE%99%E6%B1%9F%E6%89%8E%E9%BE%99%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA",
+    "file": "Zhalong.jpg",
+    "path": "/media/attractions/hlj-zhalong.webp",
+    "author": "Fanghong",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hn-fenghuang": {
+    "source": "https://commons.wikimedia.org/wiki/File:Fenghuang_County%2C_Hunan%2C_China%2C_21_December_2016a.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%87%A4%E5%87%B0%E5%8F%A4%E5%9F%8E",
+    "file": "Fenghuang_County,_Hunan,_China,_21_December_2016a.jpg",
+    "path": "/media/attractions/hn-fenghuang.webp",
+    "author": "凌晨疯子",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hn-museum": {
+    "source": "https://commons.wikimedia.org/wiki/File:Entrance_of_Hunan_Museum%2C_2018-09-28.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%B9%96%E5%8D%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86",
+    "file": "Entrance_of_Hunan_Museum,_2018-09-28.jpg",
+    "path": "/media/attractions/hn-museum.webp",
+    "author": "Siyuwj",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hn-orange": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%A9%98%E5%AD%90%E6%B4%B2_1.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%A9%98%E5%AD%90%E6%B4%B2",
+    "file": "橘子洲_1.jpg",
+    "path": "/media/attractions/hn-orange.webp",
+    "author": "維基小霸王",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hn-pepper": {
+    "source": "https://commons.wikimedia.org/wiki/File:Steamed_Fish_Head_with_Diced_Chili_(20150726122046).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%89%81%E6%A4%92%E9%B1%BC%E5%A4%B4",
+    "file": "Steamed_Fish_Head_with_Diced_Chili_(20150726122046).jpg",
+    "path": "/media/foods/hn-pepper.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hn-pork": {
+    "source": "https://commons.wikimedia.org/wiki/File:Saut%C3%A9ed_pork_with_chili_pepper_at_Yinxiang_Restaurant_(20210522180012).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%BE%A3%E6%A4%92%E7%82%92%E8%82%89",
+    "file": "Sautéed_pork_with_chili_pepper_at_Yinxiang_Restaurant_(20210522180012).jpg",
+    "path": "/media/foods/hn-pork.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hn-tofu": {
+    "source": "https://commons.wikimedia.org/wiki/File:Stinkender_Tofu_1.JPG",
+    "article": "https://en.wikipedia.org/wiki/Stinky_tofu",
+    "file": "Stinkender_Tofu_1.JPG",
+    "path": "/media/foods/hn-tofu.webp",
+    "author": "Pilzland",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hn-yuelu": {
+    "source": "https://commons.wikimedia.org/wiki/File:Changsha_Yuelu_Shuyuan_2014.03.04_08-09-37_(adjusted).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%B2%B3%E9%BA%93%E4%B9%A6%E9%99%A2",
+    "file": "Changsha_Yuelu_Shuyuan_2014.03.04_08-09-37_(adjusted).jpg",
+    "path": "/media/attractions/hn-yuelu.webp",
+    "author": "Zhangzhugang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "hn-zhangjiajie": {
+    "source": "https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%BC%B5%E5%AE%B6%E7%95%8C%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9C%92",
+    "file": "1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+    "path": "/media/attractions/hn-zhangjiajie.webp",
+    "author": "chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "jl-changbai": {
+    "source": "https://commons.wikimedia.org/wiki/File:Satellite_picture_of_Heaven_Lake_-_ISS041-E-78210.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%95%BF%E7%99%BD%E5%B1%B1%E5%A4%A9%E6%B1%A0",
+    "file": "Satellite_picture_of_Heaven_Lake_-_ISS041-E-78210.jpg",
+    "path": "/media/attractions/jl-changbai.webp",
+    "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "jl-coldnoodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:Naengmyeon_(cold_noodles).jpg",
+    "article": "https://en.wikipedia.org/wiki/Naengmyeon",
+    "file": "Naengmyeon_(cold_noodles).jpg",
+    "path": "/media/foods/jl-coldnoodles.webp",
+    "author": "wjlee4284",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "jl-guobao": {
+    "source": "https://commons.wikimedia.org/wiki/File:Guobaorou_at_Zhenbutong%2C_Changchun_(20220826174428).jpg",
+    "file": "Guobaorou at Zhenbutong, Changchun (20220826174428).jpg",
+    "path": "/media/foods/jl-guobao.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "jl-mifan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dolsot-bibimbap.jpg",
+    "article": "https://en.wikipedia.org/wiki/Bibimbap",
+    "file": "Dolsot-bibimbap.jpg",
+    "path": "/media/foods/jl-mifan.webp",
+    "author": "Sous Chef",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "jl-puppet": {
+    "source": "https://commons.wikimedia.org/wiki/File:Imperial_Household_Office_of_Manchukuo.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E5%81%BD%E6%BB%BF%E7%9A%87%E5%AE%AE%E5%8D%9A%E7%89%A9%E9%99%A2",
+    "file": "Imperial_Household_Office_of_Manchukuo.JPG",
+    "path": "/media/attractions/jl-puppet.webp",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "jl-rime": {
+    "source": "https://commons.wikimedia.org/wiki/File:Rime_Island_27.jpg",
+    "file": "Rime Island 27.jpg",
+    "path": "/media/attractions/jl-rime.webp",
+    "author": "闫恩铭 / Enming Yan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "js-duck": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nanjing_Salted_Duck.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%9B%90%E6%B0%B4%E9%B8%AD",
+    "file": "Nanjing_Salted_Duck.jpg",
+    "path": "/media/foods/js-duck.webp",
+    "author": "AddisWang",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "js-fish": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E9%BC%A0%E9%B3%9C%E9%B1%BC.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%9D%BE%E9%BC%A0%E9%B3%9C%E9%B1%BC",
+    "file": "松鼠鳜鱼.jpg",
+    "path": "/media/foods/js-fish.webp",
+    "author": "dejur",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "js-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:20240205_Set-meal_served_at_Songhelou.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%8B%8F%E5%BC%8F%E6%B1%A4%E9%9D%A2",
+    "file": "20240205_Set-meal_served_at_Songhelou.jpg",
+    "path": "/media/foods/js-noodles.webp",
+    "author": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "js-qinhuai": {
+    "source": "https://commons.wikimedia.org/wiki/File:LingXingMen_of_Nanjing_Confucian_Temple.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%8D%97%E4%BA%AC%E5%A4%AB%E5%AD%90%E5%BA%99",
+    "file": "LingXingMen_of_Nanjing_Confucian_Temple.jpg",
+    "path": "/media/attractions/js-qinhuai.webp",
+    "author": "Kinden Kuo from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "js-slender": {
+    "source": "https://commons.wikimedia.org/wiki/File:Five_Pavilion_Bridge_and_White_Pagoda_2017.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%98%A6%E8%A5%BF%E6%B9%96",
+    "file": "Five_Pavilion_Bridge_and_White_Pagoda_2017.jpg",
+    "path": "/media/attractions/js-slender.webp",
+    "author": "Amarespeco",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "js-suzhou": {
+    "source": "https://commons.wikimedia.org/wiki/File:Humble_Administrator's_Garden_Suzhou_November_2017_008.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%8B%99%E6%94%BF%E5%9B%AD",
+    "file": "Humble_Administrator's_Garden_Suzhou_November_2017_008.jpg",
+    "path": "/media/attractions/js-suzhou.webp",
+    "author": "King of Hearts",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "js-szmuseum": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%8B%8F%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86%C2%B7%E8%8B%8F%E5%B7%9E%C2%B7%E8%A5%BF%E5%8D%97%E5%90%91%E4%B8%9C%E5%8C%97.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%8B%8F%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86",
+    "file": "苏州博物馆·苏州·西南向东北.jpg",
+    "path": "/media/attractions/js-szmuseum.webp",
+    "author": "Legolas1024",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "js-yangzhou": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_fried_rice_by_stu_spivack_in_Cleveland%2C_OH.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%8F%9A%E5%B7%9E%E7%82%92%E9%A3%AF",
+    "file": "Chinese_fried_rice_by_stu_spivack_in_Cleveland,_OH.jpg",
+    "path": "/media/foods/js-yangzhou.webp",
+    "author": "stu_spivack from C &amp; Y Chinese Restaurant in Cleveland's Chinatown, Ohio",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "js-zhongshan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hall_of_Sun_Yat-sen_Mausoleum.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%B1%B1%E9%99%B5",
+    "file": "Hall_of_Sun_Yat-sen_Mausoleum.jpg",
+    "path": "/media/attractions/js-zhongshan.webp",
+    "author": "Jiong Sheng from London, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "jx-jingdezhen": {
+    "source": "https://commons.wikimedia.org/wiki/File:01-Jingdezhen_Imperial_Kiln_Museum.jpg",
+    "file": "01-Jingdezhen Imperial Kiln Museum.jpg",
+    "path": "/media/attractions/jx-jingdezhen.webp",
+    "author": "Zhu Pei",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "jx-lushan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mount_Lushan_-_fog.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E5%BA%90%E5%B1%B1",
+    "file": "Mount_Lushan_-_fog.JPG",
+    "path": "/media/attractions/jx-lushan.webp",
+    "author": "me (w:User:pfctdayelise)",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "jx-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nanchang_Banfen_(20251205_085026).jpg",
+    "file": "Nanchang Banfen (20251205 085026).jpg",
+    "path": "/media/foods/jx-noodles.webp",
+    "author": "Nagae Iku",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized and converted to WebP"
+  },
+  "jx-soup": {
+    "source": "https://commons.wikimedia.org/wiki/File:Xiamen-Waguan_weitang-%E7%93%A6%E7%BD%90%E7%85%A8%E6%B1%A4.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%93%A6%E7%BD%90%E6%B1%A4",
+    "file": "Xiamen-Waguan_weitang-瓦罐煨汤.jpg",
+    "path": "/media/foods/jx-soup.webp",
+    "author": "Popolon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "jx-tengwang": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%BB%95%E7%8E%8B%E9%98%81_2024-08-05_04.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%BB%95%E7%8E%8B%E9%98%81",
+    "file": "滕王阁_2024-08-05_04.jpg",
+    "path": "/media/attractions/jx-tengwang.webp",
+    "author": "xiquinhosilva",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ln-bairou": {
+    "source": "https://commons.wikimedia.org/wiki/File:Suan_cai%2C_pork%2C_and_Chinese_blood_sausage_stew.jpg",
+    "file": "Suan cai, pork, and Chinese blood sausage stew.jpg",
+    "path": "/media/foods/ln-bairou.webp",
+    "author": "Techyan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "ln-beiling": {
+    "source": "https://commons.wikimedia.org/wiki/File:2014_North_Tomb_(Zhaoling%2C_Tomb_of_Manchu_Chief_Abahai_or_Huang_Taiji)_60.jpg",
+    "file": "2014 North Tomb (Zhaoling, Tomb of Manchu Chief Abahai or Huang Taiji) 60.jpg",
+    "path": "/media/attractions/ln-beiling.webp",
+    "author": "Gary Lee Todd, Ph.D.",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ln-dumplings": {
+    "source": "https://commons.wikimedia.org/wiki/File:Laobian_Dumpling_at_Beijing_South_Railway_Station_arrivals_(20200828194351).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%80%81%E8%BE%B9%E9%A5%BA%E5%AD%90",
+    "file": "Laobian_Dumpling_at_Beijing_South_Railway_Station_arrivals_(20200828194351).jpg",
+    "path": "/media/foods/ln-dumplings.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ln-men": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dalian_Menzi.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E7%84%96%E5%AD%90",
+    "file": "Dalian_Menzi.JPG",
+    "path": "/media/foods/ln-men.webp",
+    "author": "JesseW900",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ln-palace": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mukden_Palace_drone_view_5_(cropped_%26_rotated).jpg",
+    "article": "https://en.wikipedia.org/wiki/Mukden_Palace",
+    "file": "Mukden_Palace_drone_view_5_(cropped_&_rotated).jpg",
+    "path": "/media/attractions/ln-palace.webp",
+    "author": "Techyan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "ln-xinghai": {
+    "source": "https://commons.wikimedia.org/wiki/File:Xinghai_Square_.jpg",
+    "article": "https://en.wikipedia.org/wiki/Xinghai_Square",
+    "file": "Xinghai_Square_.jpg",
+    "path": "/media/attractions/ln-xinghai.webp",
+    "author": "HSJ233",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "mo-a-ma": {
+    "source": "https://commons.wikimedia.org/wiki/File:A_Ma_Temple_200907.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%AA%BD%E7%A5%96%E9%96%A3",
+    "file": "A_Ma_Temple_200907.jpg",
+    "path": "/media/attractions/mo-a-ma.webp",
+    "author": "WiNG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "mo-jerky": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bak_kwa.jpg",
+    "article": "https://en.wikipedia.org/wiki/Bakkwa",
+    "file": "Bak_kwa.jpg",
+    "path": "/media/foods/mo-jerky.webp",
+    "author": "Alpha",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "mo-porkbun": {
+    "source": "https://commons.wikimedia.org/wiki/File:PorkChopBun.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%B1%AC%E6%89%92%E5%8C%85",
+    "file": "PorkChopBun.jpg",
+    "path": "/media/foods/mo-porkbun.webp",
+    "author": "No machine-readable author provided. Glio~commonswiki assumed (based on copyright claims).",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "mo-ruins": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ru%C3%ADnas_de_S%C3%A3o_Paulo_28-09-2023.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E4%B8%89%E5%B7%B4%E7%89%8C%E5%9D%8A",
+    "file": "Ruínas_de_São_Paulo_28-09-2023.jpg",
+    "path": "/media/attractions/mo-ruins.webp",
+    "author": "LN9267",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "mo-taipa": {
+    "source": "https://commons.wikimedia.org/wiki/File:Taipa_Village_stairs_(43310909624).jpg",
+    "file": "Taipa Village stairs (43310909624).jpg",
+    "path": "/media/attractions/mo-taipa.webp",
+    "author": "Jim 陳",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "mo-tart": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lisboa_L1190050_(25113863982).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%91%A1%E5%BC%8F%E8%9B%8B%E6%92%BB",
+    "file": "Lisboa_L1190050_(25113863982).jpg",
+    "path": "/media/foods/mo-tart.webp",
+    "author": "tak.wing",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "nm-dazhao": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dazhao_(Wuliang)_Temple_of_Hohhot2.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%8F%AC",
+    "file": "Dazhao_(Wuliang)_Temple_of_Hohhot2.JPG",
+    "path": "/media/attractions/nm-dazhao.webp",
+    "author": "兜兜",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "nm-hulun": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hulunbuir_Grasslands%2C_Inner_Mongolia_-_9758734754.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%91%BC%E4%BC%A6%E8%B4%9D%E5%B0%94%E8%8D%89%E5%8E%9F",
+    "file": "Hulunbuir_Grasslands,_Inner_Mongolia_-_9758734754.jpg",
+    "path": "/media/attractions/nm-hulun.webp",
+    "author": "Sergio Tittarini",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "nm-lamb": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chanasan_makh.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%89%8B%E6%8A%93%E8%82%89",
+    "file": "Chanasan_makh.jpg",
+    "path": "/media/foods/nm-lamb.webp",
+    "author": "Mizu_Basyo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "nm-shaomai": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shaomai_and_Dubaorou_in_Inner_Mongolia.jpg",
+    "file": "Shaomai and Dubaorou in Inner Mongolia.jpg",
+    "path": "/media/foods/nm-shaomai.webp",
+    "author": "Phlins Chen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "nm-tea": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tsai.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E8%92%99%E5%8F%A4%E5%A5%B6%E8%8C%B6",
+    "file": "Tsai.JPG",
+    "path": "/media/foods/nm-tea.webp",
+    "author": "user:takoradee",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "nm-xiangshawan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nomad_Theater_Xiangshawan.jpg",
+    "article": "https://en.wikipedia.org/wiki/Xiangshawan",
+    "file": "Nomad_Theater_Xiangshawan.jpg",
+    "path": "/media/attractions/nm-xiangshawan.webp",
+    "author": "Muzzleflash",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "nx-rock": {
+    "source": "https://commons.wikimedia.org/wiki/File:Helan_Mountain%E2%80%99s_rock_paintings.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%B4%BA%E5%85%B0%E5%B1%B1%E5%B2%A9%E7%94%BB",
+    "file": "Helan_Mountain’s_rock_paintings.jpg",
+    "path": "/media/attractions/nx-rock.webp",
+    "author": "Phlins Chen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "nx-shapotou": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shapotou.jpg",
+    "article": "https://en.wikipedia.org/wiki/Shapotou%2C_Zhongwei",
+    "file": "Shapotou.jpg",
+    "path": "/media/attractions/nx-shapotou.webp",
+    "author": "Fred Feng at English Wikipedia",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "nx-tea": {
+    "source": "https://commons.wikimedia.org/wiki/File:San_pao_tai.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%85%AB%E5%AE%9D%E8%8C%B6",
+    "file": "San_pao_tai.jpg",
+    "path": "/media/foods/nx-tea.webp",
+    "author": "Brücke-Osteuropa",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "nx-tombs": {
+    "source": "https://commons.wikimedia.org/wiki/File:XiXia_Tomb_3_F.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%A4%8F%E9%99%B5",
+    "file": "XiXia_Tomb_3_F.jpg",
+    "path": "/media/attractions/nx-tombs.webp",
+    "author": "BabelStone",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "qh-chaka": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chaqia_Salt_Lake.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E8%8C%B6%E5%8D%A1%E7%9B%90%E6%B9%96",
+    "file": "Chaqia_Salt_Lake.JPG",
+    "path": "/media/attractions/qh-chaka.webp",
+    "author": "ZhengZhou",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "qh-kumbum": {
+    "source": "https://commons.wikimedia.org/wiki/File:Taersi.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A1%94%E5%B0%94%E5%AF%BA",
+    "file": "Taersi.jpg",
+    "path": "/media/attractions/qh-kumbum.webp",
+    "author": "慕尼黑啤酒",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "qh-lake": {
+    "source": "https://commons.wikimedia.org/wiki/File:Qinghai_lake.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%9D%92%E6%B5%B7%E6%B9%96",
+    "file": "Qinghai_lake.jpg",
+    "path": "/media/attractions/qh-lake.webp",
+    "author": "NASA",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "qh-lamb": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lamb_meat_(1).jpg",
+    "article": "https://en.wikipedia.org/wiki/Lamb_and_mutton",
+    "file": "Lamb_meat_(1).jpg",
+    "path": "/media/foods/qh-lamb.webp",
+    "author": "I would appreciate being notified if you use my work outside Wikimedia. Do not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms. More of my work can be found in my personal gallery.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "qh-pot": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_Pot.jpg",
+    "article": "https://en.wikipedia.org/wiki/Hot_pot",
+    "file": "Hot_Pot.jpg",
+    "path": "/media/foods/qh-pot.webp",
+    "author": "Praneeth Thalla",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "qh-yogurt": {
+    "source": "https://commons.wikimedia.org/wiki/File:Joghurt.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yogurt",
+    "file": "Joghurt.jpg",
+    "path": "/media/foods/qh-yogurt.webp",
+    "author": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sc-bobo": {
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Oil_Bobo-Chicken.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%92%B5%E9%92%B5%E9%B8%A1",
+    "file": "Red_Oil_Bobo-Chicken.jpg",
+    "path": "/media/foods/sc-bobo.webp",
+    "author": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sc-dandan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dan-dan_noodles%2C_Shanghai.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%8B%85%E6%8B%85%E9%9D%A2",
+    "file": "Dan-dan_noodles,_Shanghai.jpg",
+    "path": "/media/foods/sc-dandan.webp",
+    "author": "Steven G. Johnson",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sc-dujiangyan": {
+    "source": "https://commons.wikimedia.org/wiki/File:36661-Dujiangyan_(44634340644).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%83%BD%E6%B1%9F%E5%A0%B0",
+    "file": "36661-Dujiangyan_(44634340644).jpg",
+    "path": "/media/attractions/sc-dujiangyan.webp",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sc-jinli": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E4%BE%AF%E7%A5%A0.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%88%90%E9%83%BD%E6%AD%A6%E4%BE%AF%E7%A5%A0",
+    "file": "武侯祠.jpg",
+    "path": "/media/attractions/sc-jinli.webp",
+    "author": "Shizhao",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sc-jiuzhai": {
+    "source": "https://commons.wikimedia.org/wiki/File:1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E4%B9%9D%E5%AF%A8%E6%B2%9F",
+    "file": "1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg",
+    "path": "/media/attractions/sc-jiuzhai.webp",
+    "author": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sc-leshan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Leshan_Buddha_Statue_View.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E4%B9%90%E5%B1%B1%E5%A4%A7%E4%BD%9B",
+    "file": "Leshan_Buddha_Statue_View.JPG",
+    "path": "/media/attractions/sc-leshan.webp",
+    "author": "Ariel Steiner",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sc-mapo": {
+    "source": "https://commons.wikimedia.org/wiki/File:Billyfoodmabodofu3.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%BA%BB%E5%A9%86%E8%B1%86%E8%85%90",
+    "file": "Billyfoodmabodofu3.jpg",
+    "path": "/media/foods/sc-mapo.webp",
+    "author": "Archon6812",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sc-panda": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chengdu_Research_Base_Eingang.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%88%90%E9%83%BD%E5%A4%A7%E7%86%8A%E7%8C%AB%E7%B9%81%E8%82%B2%E7%A0%94%E7%A9%B6%E5%9F%BA%E5%9C%B0",
+    "file": "Chengdu_Research_Base_Eingang.jpg",
+    "path": "/media/attractions/sc-panda.webp",
+    "author": "Kreisverkehrsampel",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sc-suan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tibetan_breakfast.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tibetan_cuisine",
+    "file": "Tibetan_breakfast.jpg",
+    "path": "/media/foods/sc-suan.webp",
+    "author": "Ritesh Man Tamrakar",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sd-baotu": {
+    "source": "https://commons.wikimedia.org/wiki/File:Baotu_Spring%2C_Jinan_in_Oct_2013.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%B6%B5%E7%AA%81%E6%B3%89",
+    "file": "Baotu_Spring,_Jinan_in_Oct_2013.jpg",
+    "path": "/media/attractions/sd-baotu.webp",
+    "author": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sd-dumpling": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou%2C_Taiwan_Caotun_dumplings.jpg",
+    "article": "https://en.wikipedia.org/wiki/Jiaozi",
+    "file": "台灣南投草屯水餃Nantou,_Taiwan_Caotun_dumplings.jpg",
+    "path": "/media/foods/sd-dumpling.webp",
+    "author": "Yeepunchmen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sd-jj": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%8A%8A%E5%AD%90%E8%82%89%E5%92%8C%E9%BB%84%E9%9D%A2%E9%B8%A1.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%8A%8A%E5%AD%90%E8%82%89",
+    "file": "把子肉和黄面鸡.jpg",
+    "path": "/media/foods/sd-jj.webp",
+    "author": "Suginami",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sd-laoshan": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%B4%82%E5%B1%B1.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E5%B4%82%E5%B1%B1",
+    "file": "崂山.JPG",
+    "path": "/media/attractions/sd-laoshan.webp",
+    "author": "No machine-readable author provided. Nescoffee assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sd-pancake": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shandong_multigrain_pancakes.jpg",
+    "file": "Shandong multigrain pancakes.jpg",
+    "path": "/media/foods/sd-pancake.webp",
+    "author": "Fumikas Sagisavas",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized and converted to WebP"
+  },
+  "sd-qingdao": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%9D%92%E5%B2%9B%E5%85%AB%E5%A4%A7%E5%85%B3%E8%8A%B1%E7%9F%B3%E6%A5%BC.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%85%AB%E5%A4%A7%E5%85%B3",
+    "file": "青岛八大关花石楼.jpg",
+    "path": "/media/attractions/sd-qingdao.webp",
+    "author": "Gisling",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sd-qufu": {
+    "source": "https://commons.wikimedia.org/wiki/File:20230612_Dacheng_Dian%2C_Qufu_Kongmiao.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%9B%B2%E9%98%9C%E5%AD%94%E5%BA%99%E3%80%81%E5%AD%94%E6%9E%97%E5%92%8C%E5%AD%94%E5%BA%9C",
+    "file": "20230612_Dacheng_Dian,_Qufu_Kongmiao.jpg",
+    "path": "/media/attractions/sd-qufu.webp",
+    "author": "Yumeto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sd-taishan": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%B3%B0%E5%B1%B1_%E5%8D%97%E5%A4%A9%E9%97%A8.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%B3%B0%E5%B1%B1",
+    "file": "泰山_南天门.jpg",
+    "path": "/media/attractions/sd-taishan.webp",
+    "author": "Charlie fong",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sh-bund": {
+    "source": "https://commons.wikimedia.org/wiki/File:A_picture_from_China_every_day_101.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%96%E6%BB%A9",
+    "file": "A_picture_from_China_every_day_101.jpg",
+    "path": "/media/attractions/sh-bund.webp",
+    "author": "Carsten Ullrich from Shanghai, China",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sh-museum": {
+    "source": "https://commons.wikimedia.org/wiki/File:20694-Shanghai_(32225501024).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A6%86",
+    "file": "20694-Shanghai_(32225501024).jpg",
+    "path": "/media/attractions/sh-museum.webp",
+    "author": "xiquinhosilva from Cacau",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sh-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%91%B1%E8%8A%B1%E8%91%B1%E6%B2%B9%E6%8B%8C%E9%9D%A2.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%91%B1%E6%B2%B9%E6%8B%8C%E9%9D%A2",
+    "file": "葱花葱油拌面.jpg",
+    "path": "/media/foods/sh-noodles.webp",
+    "author": "Suginami",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sh-shengjian": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shengjianbao_by_buncheduptv_in_San_Mateo%2C_CA.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%94%9F%E7%85%8E%E9%A6%92%E5%A4%B4",
+    "file": "Shengjianbao_by_buncheduptv_in_San_Mateo,_CA.jpg",
+    "path": "/media/foods/sh-shengjian.webp",
+    "author": "buncheduptv from Shanghainese restaurant Little Shanghai Restaurant in San Mateo, California",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sh-xiaolong": {
+    "source": "https://commons.wikimedia.org/wiki/File:Xiaolongbao_Shanghai.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%B0%8F%E7%B1%A0%E5%8C%85",
+    "file": "Xiaolongbao_Shanghai.jpg",
+    "path": "/media/foods/sh-xiaolong.webp",
+    "author": "Robigasp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sh-yuyuan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Yu_Garden_-_0035.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%B1%AB%E5%9B%AD",
+    "file": "Shanghai_-_Yu_Garden_-_0035.jpg",
+    "path": "/media/attractions/sh-yuyuan.webp",
+    "author": "Stefan Fussan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sn-army": {
+    "source": "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%A7%A6%E5%A7%8B%E7%9A%87%E5%85%B5%E9%A9%AC%E4%BF%91",
+    "file": "51714-Terracota-Army.jpg",
+    "path": "/media/attractions/sn-army.webp",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sn-biang": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bi%C3%A1ng_Bi%C3%A1ng_Mi%C3%A0n_noodles_with_its_Hanzi.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%F0%B0%BB%9E%F0%B0%BB%9E%E9%BA%B5",
+    "file": "Biáng_Biáng_Miàn_noodles_with_its_Hanzi.jpg",
+    "path": "/media/foods/sn-biang.webp",
+    "author": "田纳西的雨",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sn-bun": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%99%AE%E9%80%9A%E8%85%8A%E6%B1%81%E8%82%89%E5%A4%B9%E9%A6%8D_01.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%82%89%E5%A4%B9%E9%A6%8D",
+    "file": "普通腊汁肉夹馍_01.jpg",
+    "path": "/media/foods/sn-bun.webp",
+    "author": "Liuxingy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sn-huashan": {
+    "source": "https://commons.wikimedia.org/wiki/File:1_mount_hua_shan_china_2011.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%8D%8E%E5%B1%B1",
+    "file": "1_mount_hua_shan_china_2011.jpg",
+    "path": "/media/attractions/sn-huashan.webp",
+    "author": "chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sn-museum": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%99%95%E5%8E%86%E5%8D%9A%E6%AD%A3%E9%97%A8.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%99%95%E8%A5%BF%E5%8E%86%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A6%86",
+    "file": "陕历博正门.jpg",
+    "path": "/media/attractions/sn-museum.webp",
+    "author": "Nishino Asuka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sn-pagoda": {
+    "source": "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E9%9B%81%E5%A1%94",
+    "file": "Giant_Wild_Goose_Pagoda.jpg",
+    "path": "/media/attractions/sn-pagoda.webp",
+    "author": "Alex Kwok",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sn-paomo": {
+    "source": "https://commons.wikimedia.org/wiki/File:Yangrou_Paomo.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E6%B3%A1%E9%A6%8D",
+    "file": "Yangrou_Paomo.JPG",
+    "path": "/media/foods/sn-paomo.webp",
+    "author": "Danielinblue",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sn-wall": {
+    "source": "https://commons.wikimedia.org/wiki/File:City_wall_of_Xi'an_51550-Xian_(27959363326).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%AE%89%E5%9F%8E%E5%A2%99",
+    "file": "City_wall_of_Xi'an_51550-Xian_(27959363326).jpg",
+    "path": "/media/attractions/sn-wall.webp",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sx-jinci": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%99%B4%E5%A4%A9%E4%B8%8B%E7%9A%84%E6%99%8B%E7%A5%A0%E5%9C%A3%E6%AF%8D%E6%AE%BF.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%99%8B%E7%A5%A0",
+    "file": "晴天下的晋祠圣母殿.jpg",
+    "path": "/media/attractions/sx-jinci.webp",
+    "author": "Patrick20242023",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sx-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sliced_noodles.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%88%80%E5%89%8A%E9%9D%A2",
+    "file": "Sliced_noodles.jpg",
+    "path": "/media/foods/sx-noodles.webp",
+    "author": "Lizixuannn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sx-pingyao": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pingyao_40.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E5%B9%B3%E9%81%A5%E5%8F%A4%E5%9F%8E",
+    "file": "Pingyao_40.JPG",
+    "path": "/media/attractions/sx-pingyao.webp",
+    "author": "Nicor",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "sx-youmian": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mianku.jpg",
+    "file": "Mianku.jpg",
+    "path": "/media/foods/sx-youmian.webp",
+    "author": "Adlyn Teoh and Jenny Yap Hiasgourmet",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "sx-yungang": {
+    "source": "https://commons.wikimedia.org/wiki/File:61292-Yungang-Grottoes_(28498548881).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%9B%B2%E5%B2%A1%E7%9F%B3%E7%AA%9F",
+    "file": "61292-Yungang-Grottoes_(28498548881).jpg",
+    "path": "/media/attractions/sx-yungang.webp",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tj-bao": {
+    "source": "https://commons.wikimedia.org/wiki/File:Goubulibunscooking.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E7%8B%97%E4%B8%8D%E7%90%86%E5%8C%85%E5%AD%90",
+    "file": "Goubulibunscooking.JPG",
+    "path": "/media/foods/tj-bao.webp",
+    "author": "Whhalbert",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tj-italian": {
+    "source": "https://commons.wikimedia.org/wiki/File:Italian_Style_Town_21224-Tianjin_(48709192571).jpg",
+    "file": "Italian Style Town 21224-Tianjin (48709192571).jpg",
+    "path": "/media/attractions/tj-italian.webp",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tj-museum": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%862.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86",
+    "file": "天津博物馆2.jpg",
+    "path": "/media/attractions/tj-museum.webp",
+    "author": "Tyngrwey",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tj-pancake": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%85%8E%E9%A5%BC%E9%A6%83%E5%AD%90%E5%88%B6%E4%BD%9C%E8%BF%87%E7%A8%8B5.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%85%8E%E9%A5%BC%E9%A6%83%E5%AD%90",
+    "file": "煎饼馃子制作过程5.jpg",
+    "path": "/media/foods/tj-pancake.webp",
+    "author": "Amazingloong",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tj-wudadao": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%94%E5%A4%A7%E9%81%93%E5%9C%B0%E6%A0%87%E9%92%9F.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E4%BA%94%E5%A4%A7%E9%81%93",
+    "file": "五大道地标钟.jpg",
+    "path": "/media/attractions/tj-wudadao.webp",
+    "author": "KangTyngrwey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tw-assam": {
+    "source": "https://commons.wikimedia.org/wiki/File:Taiwanese_tea_no_18.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E8%8C%B6%E5%8D%81%E5%85%AB%E8%99%9F",
+    "file": "Taiwanese_tea_no_18.jpg",
+    "path": "/media/foods/tw-assam.webp",
+    "author": "Alankang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tw-museum": {
+    "source": "https://commons.wikimedia.org/wiki/File:NationalPalace_MuseumFrontView.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E6%95%85%E5%AE%AE%E5%8D%9A%E7%89%A9%E9%99%A2",
+    "file": "NationalPalace_MuseumFrontView.jpg",
+    "path": "/media/attractions/tw-museum.webp",
+    "author": "Peellden",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tw-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:Taiwanese_Beef_Noodle_Soup.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%81%A3%E7%89%9B%E8%82%89%E9%BA%B5",
+    "file": "Taiwanese_Beef_Noodle_Soup.jpg",
+    "path": "/media/foods/tw-noodles.webp",
+    "author": "Jjj84206",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tw-oyster": {
+    "source": "https://commons.wikimedia.org/wiki/File:Billyfoodoysteromelette.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%9A%B5%E4%BB%94%E7%85%8E",
+    "file": "Billyfoodoysteromelette.jpg",
+    "path": "/media/foods/tw-oyster.webp",
+    "author": "Archon6812",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tw-sunmoon": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sun_Moon_Lake_Sentinel-2B_MSI_2024-04-04.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%97%A5%E6%9C%88%E6%BD%AD",
+    "file": "Sun_Moon_Lake_Sentinel-2B_MSI_2024-04-04.jpg",
+    "path": "/media/attractions/tw-sunmoon.webp",
+    "author": "Original data: ESA Copernicus Sentinel-2 Processed by Tiouraren (Y.-C. Tsai)",
+    "license": "Attribution",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tw-taipei101": {
+    "source": "https://commons.wikimedia.org/wiki/File:Taipei_101_2009_amk.jpg",
+    "file": "Taipei 101 2009 amk.jpg",
+    "path": "/media/attractions/tw-taipei101.webp",
+    "author": "AngMoKio",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "tw-tea": {
+    "source": "https://commons.wikimedia.org/wiki/File:Classic_bubble_tea.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%8F%8D%E7%8F%A0%E5%A5%B6%E8%8C%B6",
+    "file": "Classic_bubble_tea.jpg",
+    "path": "/media/foods/tw-tea.webp",
+    "author": "Oqmilteashop",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xj-bazaar": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E7%96%86%E5%9B%BD%E9%99%85%E5%A4%A7%E5%B7%B4%E6%89%8E.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%96%B0%E7%96%86%E5%9B%BD%E9%99%85%E5%A4%A7%E5%B7%B4%E6%89%8E",
+    "file": "新疆国际大巴扎.jpg",
+    "path": "/media/attractions/xj-bazaar.webp",
+    "author": "螺钉",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xj-besh": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chanasan_makh.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%89%8B%E6%8A%93%E8%82%89",
+    "file": "Chanasan_makh.jpg",
+    "path": "/media/foods/xj-besh.webp",
+    "author": "Mizu_Basyo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xj-heaven": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E5%B1%B1%E5%A4%A9%E6%B1%A02_-_panoramio.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E5%B1%B1%E5%A4%A9%E6%B1%A0",
+    "file": "天山天池2_-_panoramio.jpg",
+    "path": "/media/attractions/xj-heaven.webp",
+    "author": "zhanyoun",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xj-kanas": {
+    "source": "https://commons.wikimedia.org/wiki/File:Kanas_Lake%2C_China%2C_LandSat_image.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%96%80%E7%BA%B3%E6%96%AF%E6%B9%96",
+    "file": "Kanas_Lake,_China,_LandSat_image.jpg",
+    "path": "/media/attractions/xj-kanas.webp",
+    "author": "NASA",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xj-kashgar": {
+    "source": "https://commons.wikimedia.org/wiki/File:East_gate_of_the_Ancient_City_of_Kashi_(20230923104429).jpg",
+    "file": "East gate of the Ancient City of Kashi (20230923104429).jpg",
+    "path": "/media/attractions/xj-kashgar.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xj-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:Xinjiang-style_saut%C3%A9ed_beef_noodles_in_Beijing_(20180425171642).jpg",
+    "file": "Xinjiang-style sautéed beef noodles in Beijing (20180425171642).jpg",
+    "path": "/media/foods/xj-noodles.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "xj-pilaf": {
+    "source": "https://commons.wikimedia.org/wiki/File:Polu.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%8A%93%E9%A5%AD",
+    "file": "Polu.jpg",
+    "path": "/media/foods/xj-pilaf.webp",
+    "author": "Mizu basyo at Japanese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xj-samsa": {
+    "source": "https://commons.wikimedia.org/wiki/File:20231216_Samsa_of_Xinjiang_01.jpg",
+    "file": "20231216 Samsa of Xinjiang 01.jpg",
+    "path": "/media/foods/xj-samsa.webp",
+    "author": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP"
+  },
+  "xj-sayram": {
+    "source": "https://commons.wikimedia.org/wiki/File:Satellite_Image_of_Lake_Sayram.png",
+    "article": "https://zh.wikipedia.org/wiki/%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96",
+    "file": "Satellite_Image_of_Lake_Sayram.png",
+    "path": "/media/attractions/xj-sayram.webp",
+    "author": "NASA",
+    "license": "Public domain",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xz-jokhang": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jokhang_Temple_Lhasa_Tibet_China_%E8%A5%BF%E8%97%8F_%E6%8B%89%E8%90%A8_%E5%A4%A7%E6%98%AD%E5%AF%BA_-_panoramio_(5).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%98%AD%E5%AF%BA",
+    "file": "Jokhang_Temple_Lhasa_Tibet_China_西藏_拉萨_大昭寺_-_panoramio_(5).jpg",
+    "path": "/media/attractions/xz-jokhang.webp",
+    "author": "Hiroki Ogawa",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xz-meat": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sarlyk_Yak2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yak",
+    "file": "Sarlyk_Yak2.jpg",
+    "path": "/media/foods/xz-meat.webp",
+    "author": "Alexandr frolov",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xz-namtso": {
+    "source": "https://commons.wikimedia.org/wiki/File:Namtso-and-holy-rock.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%BA%B3%E6%9C%A8%E9%94%99",
+    "file": "Namtso-and-holy-rock.jpg",
+    "path": "/media/attractions/xz-namtso.webp",
+    "author": "Peter Vigier",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xz-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:Thukpa%2C_Tibetan_noodle_in_Osaka%2C_Japan.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%97%8F%E9%BA%B5",
+    "file": "Thukpa,_Tibetan_noodle_in_Osaka,_Japan.jpg",
+    "path": "/media/foods/xz-noodles.webp",
+    "author": "m-louis from Osaka",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xz-norbulingka": {
+    "source": "https://commons.wikimedia.org/wiki/File:Entrance_to_Norbulingka_in_2012.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%BD%97%E5%B8%83%E6%9E%97%E5%8D%A1",
+    "file": "Entrance_to_Norbulingka_in_2012.jpg",
+    "path": "/media/attractions/xz-norbulingka.webp",
+    "author": "Charlie fong",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xz-potala": {
+    "source": "https://commons.wikimedia.org/wiki/File:Potala_palace23.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E5%B8%83%E8%BE%BE%E6%8B%89%E5%AE%AB",
+    "file": "Potala_palace23.jpg",
+    "path": "/media/attractions/xz-potala.webp",
+    "author": "Antoine Taveneaux",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xz-tea": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chai_(Tea)_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Milk_tea",
+    "file": "Chai_(Tea)_2.jpg",
+    "path": "/media/foods/xz-tea.webp",
+    "author": "Gannu03",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xz-tsampa": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%B3%8C%E7%B2%912.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%B3%8C%E7%B2%91",
+    "file": "糌粑2.jpg",
+    "path": "/media/foods/xz-tsampa.webp",
+    "author": "Qingning Jia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xz-yamdrok": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lac_Yamdrok-Tso_2.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E7%BE%8A%E5%8D%93%E9%9B%8D%E9%94%99",
+    "file": "Lac_Yamdrok-Tso_2.JPG",
+    "path": "/media/attractions/xz-yamdrok.webp",
+    "author": "This illustration was made by (User:Royonx) and released under the license(s) stated above. You are free to use it for any purpose as long as you credit me and follow the terms of the license. Example : © Michel Royon / Wikimedia Commons If you use this image outside of the Wikimedia projects, I would be happy to hear from you par courriel ( royonx gmail.com). Thanks ! Ce message en français",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "xz-yogurt": {
+    "source": "https://commons.wikimedia.org/wiki/File:Joghurt.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yogurt",
+    "file": "Joghurt.jpg",
+    "path": "/media/foods/xz-yogurt.webp",
+    "author": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "yn-dianchi": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%B1%B1%E8%BF%9C%E7%9C%BA%E6%BB%87%E6%B1%A0.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%BB%87%E6%B1%A0",
+    "file": "西山远眺滇池.jpg",
+    "path": "/media/attractions/yn-dianchi.webp",
+    "author": "Emitchan",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "yn-erhai": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%B4%B1%E6%B5%B7%E4%B8%8B%E5%92%8C%E6%B9%BE%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD_2025-07-24_01.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%B4%B1%E6%B5%B7",
+    "file": "洱海下和湾湿地公园_2025-07-24_01.jpg",
+    "path": "/media/attractions/yn-erhai.webp",
+    "author": "Kcx36",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "yn-flower": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97%E7%8E%AB%E7%91%B0%E9%B2%9C%E8%8A%B1%E9%A5%BC-2164122.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%B2%9C%E8%8A%B1%E9%A5%BC",
+    "file": "云南玫瑰鲜花饼-2164122.jpg",
+    "path": "/media/foods/yn-flower.webp",
+    "author": "Hyuki",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "yn-jidou": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E9%B8%A1%E8%B1%8C%E8%B1%86%E5%87%89%E7%B2%89_-_Chicken_pea_jelly.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E9%B8%A1%E8%B1%86%E5%87%89%E7%B2%89",
+    "file": "丽江鸡豌豆凉粉_-_Chicken_pea_jelly.jpg",
+    "path": "/media/foods/yn-jidou.webp",
+    "author": "Kent Wang",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "yn-lijiang": {
+    "source": "https://commons.wikimedia.org/wiki/File:1_lijiang_old_town_2012a.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E4%B8%BD%E6%B1%9F%E5%8F%A4%E5%9F%8E",
+    "file": "1_lijiang_old_town_2012a.jpg",
+    "path": "/media/attractions/yn-lijiang.webp",
+    "author": "chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "yn-mixian": {
+    "source": "https://commons.wikimedia.org/wiki/File:Crossing_the_Bridge_Noodle_at_Qian_Xiang_Yuan.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%BF%87%E6%A1%A5%E7%B1%B3%E7%BA%BF",
+    "file": "Crossing_the_Bridge_Noodle_at_Qian_Xiang_Yuan.jpg",
+    "path": "/media/foods/yn-mixian.webp",
+    "author": "Baycrest",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "yn-rushan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ru_shan.JPG",
+    "article": "https://zh.wikipedia.org/wiki/%E4%B9%B3%E6%89%87",
+    "file": "Ru_shan.JPG",
+    "path": "/media/foods/yn-rushan.webp",
+    "author": "Zhangmoon618",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "yn-stone": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shilin%2C_Yunnan_24740.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%9F%B3%E6%9E%97%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA",
+    "file": "Shilin,_Yunnan_24740.jpg",
+    "path": "/media/attractions/yn-stone.webp",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "yn-yulong": {
+    "source": "https://commons.wikimedia.org/wiki/File:Yulong_mount.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%8E%89%E9%BE%99%E9%9B%AA%E5%B1%B1",
+    "file": "Yulong_mount.jpg",
+    "path": "/media/attractions/yn-yulong.webp",
+    "author": "Munford",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "zj-fish": {
+    "source": "https://commons.wikimedia.org/wiki/File:West_Lake_Fish_in_Vinegar_Gravy.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E6%B9%96%E9%86%8B%E9%B1%BC",
+    "file": "West_Lake_Fish_in_Vinegar_Gravy.jpg",
+    "path": "/media/foods/zj-fish.webp",
+    "author": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "zj-lingyin": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hangzhou_Lingyin-Temple_20161003.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%81%B5%E9%9A%90%E5%AF%BA",
+    "file": "Hangzhou_Lingyin-Temple_20161003.jpg",
+    "path": "/media/attractions/zj-lingyin.webp",
+    "author": "Tyg728",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "zj-longjing": {
+    "source": "https://commons.wikimedia.org/wiki/File:Longjing_tea.jpg",
+    "article": "https://en.wikipedia.org/wiki/Longjing_tea",
+    "file": "Longjing_tea.jpg",
+    "path": "/media/attractions/zj-longjing.webp",
+    "author": "Difference engine",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "zj-noodles": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pian'erchuan_noodles_at_Kuiyuanguan_(20190807110615).jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E7%89%87%E5%84%BF%E5%B7%9D",
+    "file": "Pian'erchuan_noodles_at_Kuiyuanguan_(20190807110615).jpg",
+    "path": "/media/foods/zj-noodles.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "zj-putuo": {
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E6%B5%B7%E8%A7%82%E9%9F%B3%E5%83%8F.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E6%99%AE%E9%99%80%E5%B1%B1",
+    "file": "南海观音像.jpg",
+    "path": "/media/attractions/zj-putuo.webp",
+    "author": "Shizhao",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "zj-westlake": {
+    "source": "https://commons.wikimedia.org/wiki/File:West_Lake%2C_Hangzhou_2025.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E6%B9%96",
+    "file": "West_Lake,_Hangzhou_2025.jpg",
+    "path": "/media/attractions/zj-westlake.webp",
+    "author": "Takashishin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "zj-wuzhen": {
+    "source": "https://commons.wikimedia.org/wiki/File:1_wuzhen_aerial_2023.jpg",
+    "article": "https://zh.wikipedia.org/wiki/%E4%B9%8C%E9%95%87%E9%95%87",
+    "file": "1_wuzhen_aerial_2023.jpg",
+    "path": "/media/attractions/zj-wuzhen.webp",
+    "author": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized as needed and converted to WebP"
+  },
+  "zj-zongzi": {
+    "source": "https://commons.wikimedia.org/wiki/File:Zongzi.jpg",
+    "article": "https://en.wikipedia.org/wiki/Zongzi",
+    "file": "Zongzi.jpg",
+    "path": "/media/foods/zj-zongzi.webp",
+    "author": "The original uploader was Allentchang at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized as needed and converted to WebP"
+  }
+}
