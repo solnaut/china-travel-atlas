@@ -1,6 +1,6 @@
 [package]
 name = "china-travel-atlas"
-version = "0.1.0"
+version = "0.1.1"
 description = "山河寻味 · 中国旅行与美食探索地图"
 authors = ["solnaut"]
 license = ""
