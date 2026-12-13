@@ -217,6 +217,7 @@ export async function renderTripPoster(trip: SavedTrip, places: ReadonlyMap<stri
   page.text(trip.name, 29, 'text', true)
   page.text(trip.days + ' 天 · ' + seasonLabel(summary.seasonMode) + ' · ' + summary.travelers + ' 人', 15, 'text-secondary')
   page.text('人均 ' + yuan(summary.perPersonTotal) + ' · 同行总计 ' + yuan(summary.groupTotal), 17, 'attraction', true)
+  if (summary.notice) page.text(summary.notice, 12, 'text-secondary')
   page.y += 6
   const stops = [...trip.stops].sort((a, b) => a.day - b.day).flatMap(stop => {
     const place = places.get(stop.placeId)
@@ -224,12 +225,13 @@ export async function renderTripPoster(trip: SavedTrip, places: ReadonlyMap<stri
   })
   page.map(207, { route: stops.map(({ place }) => place.coords) })
   let number = 0
-  for (const { day, hours, pace, distanceKm, hasLongJump } of summary.dayMetrics) {
-    page.text('Day ' + day + ' · ' + hours + ' 小时 · ' + pace, 19, 'text', true)
+  for (const { title, timeline, hours, pace, distanceKm, hasLongJump } of summary.dayMetrics) {
+    page.text(title + ' · ' + hours + ' 小时 · ' + pace, 19, 'text', true)
     if (distanceKm > 0) page.text('站间直线 ' + Math.round(distanceKm) + ' km' + (hasLongJump ? ' · 含跨城移动' : ''), 13, 'text-secondary')
-    const daily = stops.filter(item => item.stop.day === day)
-    if (!daily.length) page.text('当天还没有安排。', 13, 'text-secondary')
-    for (const { stop, place } of daily) {
+    if (!timeline.length) page.text('当天还没有安排。', 13, 'text-secondary')
+    for (const { stop, line, status } of timeline) {
+      const place = places.get(stop.placeId)
+      if (!place) continue
       page.y += 4
       const top = page.y
       const x = margin + 12
@@ -238,6 +240,7 @@ export async function renderTripPoster(trip: SavedTrip, places: ReadonlyMap<stri
       const details = [
         [++number + '  ' + place.name, 16, fill],
         [place.city + ' · ' + yuan(placeCost(place, summary.seasonMode)) + ' / 人', 12, 'text-secondary'],
+        [line, 13, status === 'conflict' ? 'food' : 'attraction'],
         [stop.note ? '备忘 · ' + stop.note : '', 13, 'text'],
         [practicalSteps(place).length ? (place.type === 'food' ? '点单 · ' : '动线 · ') + practicalSteps(place).join(' → ') : '', 13, 'text'],
         [pitfalls(place).length ? '避坑 · ' + pitfalls(place).join('；') : '', 13, 'text-secondary'],

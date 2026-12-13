@@ -234,19 +234,25 @@ export function mergeBackup(current: AtlasProgress, incoming: AtlasProgress) {
 
 export type BackupMode = 'merge' | 'replace'
 
-function loadProgress() {
+export type StorageRecovery = { original: string | null }
+
+function loadProgress(): { progress: AtlasProgress; recovery: StorageRecovery | null } {
+  // A missing key is a new profile. Empty or malformed content still belongs to the user.
+  let saved: string | null = null
   try {
-    const saved = localStorage.getItem(storageKey)
-    return { progress: saved ? parseBackup(saved) : defaultProgress(), error: '' }
+    saved = localStorage.getItem(storageKey)
+    return { progress: saved === null ? defaultProgress() : parseBackup(saved), recovery: null }
   } catch {
-    return { progress: defaultProgress(), error: '无法读取本机记录。可在足迹面板恢复 JSON 备份。' }
+    return { progress: defaultProgress(), recovery: { original: saved } }
   }
 }
 
 export function useAtlasStore() {
-  const [initial] = useState(loadProgress)
-  const [progress, update] = useState(initial.progress)
-  const [storageError, setStorageError] = useState(initial.error)
+  const [baseline, setBaseline] = useState(loadProgress)
+  const { recovery } = baseline
+  const [progress, update] = useState(baseline.progress)
+  const [storageError, setStorageError] = useState(recovery
+    ? '无法读取本机记录，已暂停自动保存。新改动仅在当前页面保留。' : '')
   const latest = useRef(progress)
 
   useLayoutEffect(() => { latest.current = progress }, [progress])
@@ -256,25 +262,32 @@ export function useAtlasStore() {
   }, [progress.theme])
 
   useEffect(() => {
-    if (progress === initial.progress) return
+    if (baseline.recovery || progress === baseline.progress) return
     try {
       localStorage.setItem(storageKey, JSON.stringify(progress))
       setStorageError('')
     } catch {
       setStorageError('本机存储空间不足或不可用。当前更改可通过 JSON 备份保存。')
     }
-  }, [initial, progress])
+  }, [baseline, progress])
 
   function restore(source: string, mode: BackupMode) {
+    if (recovery && mode !== 'replace') throw new Error('本机记录无法读取，不能合并。')
+    if (recovery?.original === null) throw new Error('本机存储不可用，请恢复访问后刷新页面。')
     const incoming = parseBackup(source)
     const result = mode === 'merge' ? mergeBackup(latest.current, incoming) : { progress: incoming }
     const backup = JSON.stringify(result.progress)
     parseBackup(backup)
+    if (recovery && localStorage.getItem(storageKey) !== recovery.original) {
+      throw new Error('本机记录已变化，未覆盖。请先导出临时记录，再刷新页面。')
+    }
     localStorage.setItem(storageKey, backup)
+    // Only a successful write unlocks autosave. Do not write the same import again in the effect.
+    setBaseline({ progress: result.progress, recovery: null })
+    setStorageError('')
     update(result.progress)
     return 'stats' in result ? result.stats : undefined
   }
 
-  return { progress, update, storageError, restore }
+  return { progress, update, storageError, recovery, restore }
 }
-

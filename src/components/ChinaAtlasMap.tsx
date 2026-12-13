@@ -3,7 +3,7 @@ import type { MouseEvent, PointerEvent, Ref } from 'react'
 import { geoGraticule, geoMercator, geoPath } from 'd3-geo'
 import { Crosshair, Focus, Minus, Plus, X } from 'lucide-react'
 import { mediaCredits, provinces } from '../data'
-import type { AtlasProgress, Coordinates, Place, ProvinceMeta, Season } from '../types/atlas'
+import type { AtlasProgress, Coordinates, Place, ProvinceMeta, Season, SeasonMode } from '../types/atlas'
 import { favorite, visited, currentSeason } from '../utils/filter'
 import type { ViewportBounds } from '../utils/filter'
 import { formatPrice, placeCost } from '../utils/trip'
@@ -98,6 +98,7 @@ interface Props {
   selectedProvince: string
   selectedPlace?: Place
   season: Season | ''
+  seasonMode: SeasonMode
   progress: AtlasProgress
   hovered: string
   route: RouteStop[]
@@ -125,7 +126,8 @@ export function ChinaAtlasMap(props: Props) {
   const [size, setSize] = useState({ width: 980, height: 730 })
   const [paint, setPaint] = useState<Paint>('density')
   const [hoverProvince, setHoverProvince] = useState<{ province: ProvinceMeta; x: number; y: number }>()
-  const [clusterMenu, setClusterMenu] = useState<Point[]>()
+  const [clusterMenu, setClusterMenu] = useState<ReadonlySet<string>>()
+  const menuPlaces = clusterMenu && !directPins ? visiblePlaces.filter(place => clusterMenu.has(place.id)) : []
   const [pickWarning, setPickWarning] = useState(false)
   useEffect(() => {
     if (!props.picking) return
@@ -423,7 +425,7 @@ export function ChinaAtlasMap(props: Props) {
       onFocus={() => props.onHover(place.id)} onBlur={() => props.onHover('')}
       onClick={() => props.onPlace(place)}>
       <ArtworkCover {...place} imageUrl={progress.customImagesById[place.id]} mode={progress.coverMode} eager />
-      <span>{place.name}</span><strong>{formatPrice(placeCost(place))}</strong>
+      <span>{place.name}</span><strong>{formatPrice(placeCost(place, props.seasonMode))}</strong>
     </button>
   }
 
@@ -574,7 +576,7 @@ export function ChinaAtlasMap(props: Props) {
         aria-label={'展开 ' + group.length + ' 个地点'} onClick={() => {
           const closeTogether = group.every(({ place }, index) =>
             group.slice(index + 1).every(other => haversine(place.coords, other.place.coords) < 25))
-          if (view.k >= 4.2 || closeTogether) setClusterMenu(group)
+          if (view.k >= 4.2 || closeTogether) setClusterMenu(new Set(group.map(point => point.place.id)))
           else fitPlaces(group.map(item => item.place), 0, Math.min(4.2, view.k * 1.45))
         }}>{group.length}</button>
     })}
@@ -591,15 +593,15 @@ export function ChinaAtlasMap(props: Props) {
       <strong>{hoverProvince.province.name}</strong><p>{hoverProvince.province.summary}</p>
       <small>{tallies.get(hoverProvince.province.name)!.sights} 景 · {tallies.get(hoverProvince.province.name)!.foods} 味 · 已打卡 {tallies.get(hoverProvince.province.name)!.done}</small>
     </div>}
-    {!directPins && clusterMenu && <div className="cluster-menu" role="region" aria-label="聚合地点">
+    {menuPlaces.length > 0 && <div className="cluster-menu" role="region" aria-label="聚合地点">
       <div className="section-row"><strong>这一带的地点</strong><button className="icon-button" aria-label="关闭聚合地点" onClick={() => setClusterMenu(undefined)}><X size={16} /></button></div>
-      {clusterMenu.map(({ place }) => <div key={place.id} className={'cluster-item ' + place.type}>
+      {menuPlaces.map(place => <div key={place.id} className={'cluster-item ' + place.type}>
         <button type="button" className="cluster-place" onClick={() => {
           setClusterMenu(undefined)
           props.onPlace(place)
         }}>
           <ArtworkCover {...place} imageUrl={progress.customImagesById[place.id]} mode={progress.coverMode} eager />
-          <span><strong>{place.name}</strong><small>{place.type === 'attraction' ? '景点' : '美食'} · {formatPrice(placeCost(place))}</small></span>
+          <span><strong>{place.name}</strong><small>{place.type === 'attraction' ? '景点' : '美食'} · {formatPrice(placeCost(place, props.seasonMode))}</small></span>
         </button>
         <button type="button" className="quiet-button cluster-trip" aria-label={place.name + '加入行程'}
           disabled={props.tripIds.has(place.id)} onClick={() => props.onTrip(place)}>

@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import type { Ref } from 'react'
-import { ArrowDown, ArrowUp, CalendarDays, ChevronDown, ChevronUp, ClipboardCopy, Download, FileDown, ImageDown, Plus, Printer, Route, Trash2, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, CalendarDays, ChevronDown, ChevronUp, ClipboardCopy, Clock3, Download, FileDown, ImageDown, Plus, Printer, Route, Share2, Trash2, X } from 'lucide-react'
 import type { Place, SavedTrip, SeasonMode } from '../types/atlas'
 import { optimizeTrip } from '../utils/geo'
 import { renderTripPoster } from '../utils/poster'
-import { autoSplitTripDays, downloadBlob, downloadText, formatPrice, markdownTrip, pitfalls, placeCost,
-  practicalSteps, seasonLabel, stopCostDetails, tripDays, tripSummary, yuan } from '../utils/trip'
+import { autoSplitTripDays, dayShareText, downloadBlob, downloadText, formatPrice, markdownTrip, pitfalls, placeCost,
+  practicalSteps, scheduleNotice, seasonLabel, stopCostDetails, tripDays, tripSummary, yuan } from '../utils/trip'
+import { AtlasDialog } from './AtlasDialog'
 
 interface Props {
   ref?: Ref<HTMLElement>
@@ -28,6 +29,8 @@ export function TripDock(props: Props) {
   const { trip, places, open, onToggle, onUpdate } = props
   const summary = tripSummary(trip, places)
   const [exportOpen, setExportOpen] = useState(false)
+  const [preview, setPreview] = useState<{ day: number; text: string }>()
+  const date = summary.dayMetrics[0]?.date ?? ''
   const [exporting, setExporting] = useState(false)
   const [byDay, setByDay] = useState(true)
   const [result, setResult] = useState<{ tripId: string; message: string }>()
@@ -72,6 +75,11 @@ export function TripDock(props: Props) {
     finally { setExporting(false) }
   }
 
+  function setTime(id: string, value: string) {
+    changeTrip({ ...trip, stops: trip.stops.map(stop =>
+      stop.id === id ? { ...stop, scheduledTime: value || undefined } : stop) })
+  }
+
   function adjustDays(delta: number) {
     const days = Math.min(99, Math.max(1, trip.days + delta))
     changeTrip({ ...trip, days, stops: [...trip.stops].sort((a, b) => a.day - b.day)
@@ -80,7 +88,9 @@ export function TripDock(props: Props) {
 
   return <section ref={props.ref} className={'trip-dock' + (open ? ' is-open' : '')} hidden={props.hidden} aria-label="逛吃行程画布"
     onKeyDown={event => {
-      if (event.key === 'Escape' && exportOpen) { event.preventDefault(); setExportOpen(false) }
+      if (event.key !== 'Escape') return
+      if (preview) { event.preventDefault(); setPreview(undefined) }
+      else if (exportOpen) { event.preventDefault(); setExportOpen(false) }
     }}>
     <div className="dock-bar">
       <button type="button" className="dock-title" aria-expanded={open} onClick={() => onToggle(!open)}>
@@ -158,11 +168,22 @@ export function TripDock(props: Props) {
           if (window.confirm('清空这份行程的全部站点？')) changeTrip({ ...trip, stops: [] })
         }}>清空站点</button>
       </div>
+      <div className="timeline-guide">
+        <div className="timeline-heading">
+          <strong><Clock3 size={16} />赶得上吗？</strong>
+          <label>出发日期<input type="date" aria-label="出发日期" value={date} min="0001-01-01" max="9999-12-31"
+            onChange={event => changeTrip({ ...trip, startDate: event.target.value || undefined })} /></label>
+          {trip.startDate && <button type="button" className="icon-button schedule-clear" aria-label="清除出发日期"
+            onClick={() => changeTrip({ ...trip, startDate: undefined })}><X size={15} /></button>}
+        </div>
+        {trip.startDate && !date && <p className="error-text">原日期格式无法识别，请重新设置或清除。</p>}
+        <p>填入两站的计划时间即可核对。{scheduleNotice}</p>
+      </div>
       <div className="trip-totals"><span>景点 {yuan(summary.attractionTotal)} · 餐饮 {yuan(summary.foodTotal)}</span>
         {visibleResult && <strong role="status">{visibleResult}</strong>}</div>
       {!trip.stops.length && <p className="trip-empty">从探索卡片加入景点或美食，也可直接导入一条精选路线。</p>}
-      {summary.dayMetrics.map(({ day, hours, pace, distanceKm, maxJumpKm, hasLongJump }) => {
-        const stops = trip.stops.filter(stop => stop.day === day)
+      {summary.dayMetrics.map(({ day, title, timeline, conflicts, hours, pace, distanceKm, maxJumpKm, hasLongJump }) => {
+        const stops = timeline.map(item => item.stop)
         function move(index: number, delta: number) {
           const next = [...stops]
           const target = index + delta
@@ -173,12 +194,17 @@ export function TripDock(props: Props) {
           changeTrip({ ...trip, stops: trip.stops.map(stop => stop.day === day ? next[position++] : stop) })
         }
         return <section className="trip-day" key={day}>
-          <div className="trip-day-heading"><h3>Day {day}</h3><span className="pace-chip" data-pace={pace}>{pace}</span>
+          <div className="trip-day-heading">
+            <h3>{title}</h3>
+            <span className="conflict-count" aria-live="polite">{conflicts ? conflicts + ' 处冲突' : ''}</span>
+            <span className="pace-chip" data-pace={pace}>{pace}</span>
             <small>{stops.length} 站 · {hours.toLocaleString('zh-CN', { maximumFractionDigits: 1 })} 小时 · {Math.round(distanceKm)} km</small>
             {hasLongJump && <small className="trip-jump" title={'最长单段直线 ' + Math.round(maxJumpKm) + ' km'}>含跨城移动</small>}
+            {stops.length > 0 && <button type="button" className="compact-button share-day" aria-label={'分享第 ' + day + ' 天'}
+              onClick={() => setPreview({ day, text: dayShareText(trip, places, day) })}><Share2 size={14} />分享当天</button>}
           </div>
           {!stops.length && <p>当天还没有安排。</p>}
-          {stops.map((stop, index) => {
+          {timeline.map(({ stop, start, detail, status, message }, index) => {
             const place = places.get(stop.placeId)
             if (!place) return null
             return <article className={'trip-stop ' + place.type} key={stop.id}>
@@ -186,6 +212,14 @@ export function TripDock(props: Props) {
               <div className="stop-details">
                 <button className="stop-name" onClick={() => props.onPlace(place)}>{place.name}</button>
                 <small>{place.city} · {formatPrice(placeCost(place, summary.seasonMode))}</small>
+                <div className="stop-time">
+                  <label>计划<input type="time" value={start} aria-label={place.name + '计划时间'}
+                    onChange={event => setTime(stop.id, event.target.value)} /></label>
+                  {stop.scheduledTime && <button type="button" className="icon-button schedule-clear"
+                    aria-label={'清除' + place.name + '计划时间'} onClick={() => setTime(stop.id, '')}><X size={15} /></button>}
+                  {detail && <small>{detail}</small>}
+                </div>
+                {message && <p className="timing-gap" data-status={status}>{message}</p>}
                 <input placeholder="给这一站留个备忘" aria-label={place.name + '单站备忘'} maxLength={10000} value={stop.note}
                   onChange={event => changeTrip({ ...trip, stops: trip.stops.map(item => item.id === stop.id ? { ...item, note: event.target.value } : item) })} />
               </div>
@@ -206,6 +240,16 @@ export function TripDock(props: Props) {
         </section>
       })}
     </div>}
+    {preview && <AtlasDialog title="单日分享预览" className="day-share" onClose={() => setPreview(undefined)}>
+      <p>只导出下方内容。含地点名称、城市和计划时刻，不含私人备忘、照片或其他天的安排。请先核对自定义地点。</p>
+      <pre>{preview.text}</pre>
+      <div className="dialog-actions">
+        <button type="button" className="quiet-button" onClick={() => setPreview(undefined)}>返回调整</button>
+        <button type="button" className="primary-button" onClick={() =>
+          downloadText(preview.text, '山河寻味-第' + preview.day + '天.txt', 'text/plain')}>
+          <Download size={16} />下载单日文本</button>
+      </div>
+    </AtlasDialog>}
   </section>
 }
 
@@ -216,19 +260,20 @@ export function PrintableTrip({ trip, places }: Pick<Props, 'trip' | 'places'>) 
       <p>{seasonLabel(summary.seasonMode)} · {summary.travelers} 人 · 景点 {yuan(summary.attractionTotal)} · 餐饮 {yuan(summary.foodTotal)}</p>
       <p>人均 <b>{yuan(summary.perPersonTotal)}</b> · 同行总计 <b>{yuan(summary.groupTotal)}</b></p>
       <p>{summary.attractionCount} 景 · {summary.foodCount} 味 · 建议 {summary.suggestedDays} 天</p>
-      <small>预算包含门票、必花附加费和餐饮，不含住宿与城市间交通。</small></header>
-    {summary.dayMetrics.map(({ day, hours, pace, distanceKm, hasLongJump }) => {
-      const stops = trip.stops.filter(stop => stop.day === day)
-      return <section key={day}><h2>Day {day}</h2>
+      <small>预算包含门票、必花附加费和餐饮，不含住宿与城市间交通。</small>
+      {summary.notice && <p>{summary.notice}</p>}</header>
+    {summary.dayMetrics.map(({ day, title, timeline, hours, pace, distanceKm, hasLongJump }) => {
+      return <section key={day}><h2>{title}</h2>
         <p>{hours} 小时 · {pace} · 站间直线 {Math.round(distanceKm)} km{hasLongJump ? ' · 含跨城移动' : ''}</p>
-        {!stops.length && <p>当天还没有安排。</p>}
-        {stops.map((stop, index) => {
+        {!timeline.length && <p>当天还没有安排。</p>}
+        {timeline.map(({ stop, line }, index) => {
           const place = places.get(stop.placeId)
           if (!place) return null
           return <div className="print-stop" key={stop.id}>
             <h3>{index + 1}. {place.name} · {place.city}</h3><p>{stopCostDetails(place, summary.seasonMode)}</p>
             {place.type === 'attraction' && place.pricing.extraCosts.length > 0 && <ul>
               {place.pricing.extraCosts.map((extra, index) => <li key={index}>{extra.name} {yuan(extra.price)} · {extra.required ? '必花' : '可选'}</li>)}</ul>}
+            {line && <p>{line}</p>}
             {stop.note && <p>备忘 · {stop.note}</p>}
             {practicalSteps(place).length > 0 && <p>{place.type === 'attraction' ? '游玩动线' : '点单口诀'} · {practicalSteps(place).join(' → ')}</p>}
             {pitfalls(place).length > 0 && <p>避坑 · {pitfalls(place).join('；')}</p>}

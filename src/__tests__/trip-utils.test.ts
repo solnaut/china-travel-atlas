@@ -2,13 +2,93 @@ import { describe, expect, it } from 'vitest'
 import type { Coordinates, Place, TripStop } from '../types/atlas'
 import { defaultPlaces } from '../utils/filter'
 import { haversine, nearbyPlaces, optimizeTrip } from '../utils/geo'
-import { autoSplitTripDays, markdownTrip, newTrip, tripSummary } from '../utils/trip'
+import { autoSplitTripDays, dayShareText, markdownTrip, newTrip, tripSummary } from '../utils/trip'
 import { posterSize, wrapPosterText } from '../utils/poster'
 
 const places = new Map(defaultPlaces.map(place => [place.id, place]))
 const base = places.get('bj-palace')!
 const stop = (placeId: string, day = 1, note = ''): TripStop => ({
   id: placeId + '-' + day, type: places.get(placeId)?.type ?? 'attraction', placeId, day, note,
+})
+
+describe('按日核对计划时刻', () => {
+  const timed = (id: string, scheduledTime: string, day = 1) => ({ ...stop(id, day), scheduledTime })
+  const plan = (stops: TripStop[], startDate?: string) => ({ ...newTrip(), days: 2, stops, startDate })
+
+  it('按本地日历跨年、跨闰日，不强求旧备份符合日期格式', () => {
+    const labels = (start?: string) => tripSummary(plan([], start), places).dayMetrics.map(day => day.title)
+    expect(labels('2027-12-31')).toEqual(['Day 1 · 2027-12-31', 'Day 2 · 2028-01-01'])
+    expect(labels('2028-02-28')[1]).toBe('Day 2 · 2028-02-29')
+    for (const raw of [undefined, '', '2027-02-29', '原来的日期', '2027-00-00']) {
+      expect(labels(raw)).toEqual(['Day 1', 'Day 2'])
+    }
+  })
+
+  it('只比较同日计划，冲突、零转场和可用余量随输入变化', () => {
+    const at = (time: string) => tripSummary(plan([timed('bj-palace', '09:00'), timed('bj-jingshan', time)]), places).dayMetrics[0]
+    expect(at('12:30')).toMatchObject({ conflicts: 1, timeline: [
+      { start: '09:00', until: '13:00' }, { gap: -30, status: 'conflict', until: '14:00' },
+    ] })
+    expect(at('13:00').timeline[1]).toMatchObject({ gap: 0, status: 'tight' })
+    expect(at('13:30').timeline[1]).toMatchObject({ gap: 30, status: 'buffer' })
+    expect(at('').timeline[1]).toMatchObject({ start: '', gap: null })
+  })
+
+  it('中间未定时的景点仍需停留，前序延误也会传递，不改站序或计划', () => {
+    const trip = plan([timed('bj-palace', '09:00'), stop('bj-jingshan'), timed('bj-temple', '13:30'), timed('bj-summer', '16:45')])
+    const original = JSON.stringify(trip)
+    const day = tripSummary(trip, places).dayMetrics[0]
+    expect(day.timeline[2]).toMatchObject({ gap: -30, until: '17:00' })
+    expect(day.timeline[3]).toMatchObject({ gap: -15, status: 'conflict' })
+    expect(JSON.stringify(trip)).toBe(original)
+  })
+
+  it('餐饮、无图鉴时长、未知地点与格式异常的时刻不产生虚假的空档', () => {
+    const custom = { ...base as Extract<Place, { type: 'attraction' }>, id: 'custom',
+      guide: { ...(base as Extract<Place, { type: 'attraction' }>).guide, durationHours: 0 } }
+    const index = new Map(places).set(custom.id, custom)
+    for (const middle of [stop('bj-duck'), stop('custom'), stop('missing'), timed('bj-summer', '25:90')]) {
+      const day = tripSummary(plan([timed('bj-palace', '09:00'), middle, timed('bj-jingshan', '18:00')]), index).dayMetrics[0]
+      expect(day.timeline[2]).toMatchObject({ status: 'unknown', gap: null })
+      expect(day.conflicts).toBe(0)
+    }
+  })
+
+  it('餐饮时长未知时仍标出必然冲突，只提示已知下限，不给出虚假的结束时间', () => {
+    const trip = plan([timed('bj-palace', '09:00'), stop('bj-duck'), timed('bj-jingshan', '12:30'), timed('bj-summer', '13:45')])
+    const day = tripSummary(trip, places).dayMetrics[0]
+    expect(day.conflicts).toBe(2)
+    expect(day.timeline[2]).toMatchObject({ status: 'conflict', gap: null, until: '' })
+    expect(day.timeline[2].message).toContain('至少 30 分钟')
+    expect(day.timeline[3].message).toContain('至少 15 分钟')
+  })
+
+  it('单日文本只公开当天地点、计划和参考预算，不导出行程名、备注、其他日期', () => {
+    const trip = { ...plan([{ ...timed('bj-palace', '09:00'), note: '自己的备忘' },
+      timed('bj-temple', '10:00', 2)], '2028-02-28'), name: '私人标题', seasonMode: 'offPeak' as const }
+    const share = dayShareText(trip, places, 1)
+    expect(share).toContain('2028-02-28')
+    expect(share).toContain('09:00  故宫博物院')
+    expect(share).toContain('淡季人均参考 ¥40')
+    expect(share).not.toMatch(/自己的备忘|私人标题|天坛公园|10:00|2028-02-29/)
+    expect(dayShareText(trip, places, 3)).toBe('')
+  })
+
+  it('过午夜明确标出次日；次日的第一个时刻不继承前一天游览时长', () => {
+    const days = tripSummary(plan([timed('bj-palace', '22:00'), timed('bj-temple', '08:00', 2)]), places).dayMetrics
+    expect(days[0].timeline[0]).toMatchObject({ until: '次日 02:00' })
+    expect(days[1].timeline[0]).toMatchObject({ start: '08:00', until: '11:00', gap: null })
+  })
+
+  it('完整攻略保留备忘和日期时刻，明确冲突与估算边界；旧行程仍用原来标题', () => {
+    const trip = plan([{ ...timed('bj-palace', '09:00'), note: '自用备忘' }, timed('bj-jingshan', '12:30')], '2027-12-31')
+    const full = markdownTrip(trip, places)
+    for (const text of ['## Day 1 · 2027-12-31', '## Day 2 · 2028-01-01', '09:00', '13:00', '时间冲突 30 分钟',
+      '自用备忘', '不含交通和排队']) expect(full).toContain(text)
+    const legacy = markdownTrip({ ...newTrip(), stops: [stop('bj-palace')] }, places)
+    expect(legacy).toContain('## Day 1\n')
+    expect(legacy).not.toMatch(/计划时刻|时间冲突|Invalid Date|NaN/)
+  })
 })
 
 describe('地理计算与行程', () => {
@@ -22,10 +102,10 @@ describe('地理计算与行程', () => {
   it('保留出发站，顺路调整且不会增加总里程', () => {
     const coordinates: Coordinates[] = [[100, 30], [103, 30], [101, 30], [102, 30], [104, 30]]
     const index = new Map<string, Place>(coordinates.map((coords, i) => [String(i), { ...base, id: String(i), coords }]))
-    const result = optimizeTrip([stop('0'), stop('1', 1, '保留备忘'), stop('2'), stop('3'), stop('4', 2)], index)
+    const result = optimizeTrip([stop('0'), { ...stop('1', 1, '保留备忘'), scheduledTime: '11:15' }, stop('2'), stop('3'), stop('4', 2)], index)
     expect(result.stops.map(item => item.placeId)).toEqual(['0', '2', '3', '1', '4'])
     expect(result.afterKm).toBeLessThan(result.beforeKm)
-    expect(result.stops.find(item => item.placeId === '1')?.note).toBe('保留备忘')
+    expect(result.stops.find(item => item.placeId === '1')).toMatchObject({ note: '保留备忘', scheduledTime: '11:15' })
     const alreadySorted = optimizeTrip(result.stops, index)
     expect(alreadySorted.afterKm).toBe(alreadySorted.beforeKm)
   })
@@ -91,7 +171,7 @@ describe('地理计算与行程', () => {
     const attraction = base as Extract<Place, { type: 'attraction' }>
     const index = new Map([4, 4, 9, 2].map((durationHours, i) => [String(i),
       { ...attraction, guide: { ...attraction.guide, durationHours } }]))
-    const stops = [stop('0'), stop('1', 1, '保留'), stop('2'), stop('3')]
+    const stops = [stop('0'), { ...stop('1', 1, '保留'), scheduledTime: '14:00' }, stop('2'), stop('3')]
     const result = autoSplitTripDays(stops, index)
     expect(result).toEqual({ days: 3, stops: stops.map((item, i) => ({ ...item, day: [1, 1, 2, 3][i] })) })
     expect(autoSplitTripDays([], index)).toEqual({ stops: [], days: 1 })

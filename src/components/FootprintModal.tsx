@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Check, Download, ImageDown, MapPin, Mountain, Star, Upload, Utensils } from 'lucide-react'
 import { provinces } from '../data'
 import { exportBackup } from '../store/useAtlasStore'
-import type { BackupMode, mergeBackup } from '../store/useAtlasStore'
+import type { BackupMode, mergeBackup, StorageRecovery } from '../store/useAtlasStore'
 import type { AtlasProgress, Place, ProvinceMeta } from '../types/atlas'
 import { footprintSummary } from '../utils/footprint'
 import { renderFootprintPoster } from '../utils/poster'
@@ -11,6 +11,7 @@ import { AtlasDialog } from './AtlasDialog'
 
 interface Props {
   progress: AtlasProgress
+  recovery: StorageRecovery | null
   places: Place[]
   onProvince(province: ProvinceMeta): void
   onRestore(source: string, mode: BackupMode): ReturnType<typeof mergeBackup>['stats'] | undefined
@@ -20,7 +21,13 @@ interface Props {
 export function FootprintModal(props: Props) {
   const [feedback, setFeedback] = useState('')
   const [error, setError] = useState(false)
-  const [mode, setMode] = useState<BackupMode>('merge')
+  const [preferredMode, setMode] = useState<BackupMode>('merge')
+  const mode = props.recovery ? 'replace' : preferredMode
+  const original = props.recovery?.original
+  const backupSection = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (props.recovery) backupSection.current?.focus()
+  }, [props.recovery])
   const [saving, setSaving] = useState(false)
   const [importing, setImporting] = useState(false)
   const { sights, foods, wishes, visitedProvinces, wishedProvinces, regions } = footprintSummary(props.progress, props.places)
@@ -66,24 +73,34 @@ export function FootprintModal(props: Props) {
         </button>
       })}</div>
     </section>
-    <section className="footprint-section"><h3>个人数据备份</h3>
+    <section className="footprint-section" ref={backupSection} tabIndex={-1} aria-label="个人数据备份">
+      <h3>个人数据备份</h3>
+      {props.recovery && <p className="error-text">{original === null
+        ? '无法访问本机存储。请先导出临时记录，恢复访问后再刷新页面。'
+        : '原始记录无法读取，不能合并。请先导出原文留存，再用有效备份覆盖恢复。没有备份时，可导出并重新导入本次临时记录。'}</p>}
       <p>备份包含照片、笔记、打卡、心愿、行程与设置。</p>
       <label className="backup-mode">导入方式
-        <select value={mode} disabled={importing} onChange={event => setMode(event.target.value as BackupMode)}>
+        <select value={mode} disabled={importing || !!props.recovery} onChange={event => setMode(event.target.value as BackupMode)}>
           <option value="merge">合并到现有记录（推荐）</option>
           <option value="replace">全量覆盖恢复</option>
         </select>
       </label>
-      <p>{mode === 'merge' ? '补入备份中的打卡、宝藏和行程，已有笔记、照片和设置优先。' : '用备份替换本机的全部个人记录和设置。'}</p>
+      {!props.recovery && <p>{mode === 'merge' ? '补入备份中的打卡、宝藏和行程，已有笔记、照片和设置优先。' : '用备份替换本机的全部个人记录和设置。'}</p>}
       <div className="backup-actions">
-        <button className="quiet-button" onClick={() => downloadText(exportBackup(props.progress), '山河寻味-个人备份.json', 'application/json')}>
-          <Download size={16} />导出个人数据 JSON</button>
+        {typeof original === 'string' && <button className="quiet-button"
+          onClick={() => downloadText(original, '山河寻味-本机原始记录.txt', 'text/plain')}>
+          <Download size={16} />导出本机原始记录</button>}
+        <button className="quiet-button" onClick={() => downloadText(exportBackup(props.progress),
+          props.recovery ? '山河寻味-临时记录.json' : '山河寻味-个人备份.json', 'application/json')}>
+          <Download size={16} />{props.recovery ? '导出临时记录 JSON' : '导出个人数据 JSON'}</button>
         <label className="file-label"><Upload size={16} />从 JSON 恢复数据
-          <input type="file" accept=".json,application/json" aria-label="从 JSON 恢复数据" disabled={importing}
+          <input type="file" accept=".json,application/json" aria-label="从 JSON 恢复数据" disabled={importing || original === null}
             onChange={async event => {
               const file = event.target.files?.[0]
               event.target.value = ''
-              if (!file || (mode === 'replace' && !window.confirm('用这份备份替换本机个人记录？'))) return
+              if (!file || (mode === 'replace' && !window.confirm(props.recovery
+                ? '这份备份将覆盖无法读取的本机记录和本次临时更改。请确认已导出需要保留的内容。继续吗？'
+                : '用这份备份替换本机个人记录？'))) return
               setImporting(true)
               try {
                 if (file.size > 20_000_000) throw new Error('请选择 20 MB 以内的 JSON 备份。')

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Compass, MapPin, Mountain, SlidersHorizontal, Utensils, X } from 'lucide-react'
 import { provinces } from '../data'
-import type { Place } from '../types/atlas'
+import type { Place, SeasonMode } from '../types/atlas'
 import { seasons, visited } from '../utils/filter'
 import type { Filters, Layer } from '../utils/filter'
-import { formatPrice, placeCost } from '../utils/trip'
+import { formatPrice, placeCost, seasonLabel } from '../utils/trip'
 import { ArtworkCover } from './ArtworkCover'
 import { PlaceActions } from './PlaceActions'
 import type { PlaceActionProps } from './PlaceActions'
@@ -16,6 +16,7 @@ const layers: { label: string; id: Layer }[] = [
 
 interface Props extends PlaceActionProps {
   filters: Filters
+  seasonMode: SeasonMode
   places: Place[]
   allPlaces: Place[]
   selected: string
@@ -108,7 +109,7 @@ export function ExploreSidebar(props: Props) {
       </div>}
     </header>
     <div className="result-strip" aria-live="polite">
-      <span>{props.linked ? '当前视野' : (filters.province || '当前区域')}共 <b>{sights}</b> 景 · <b>{places.length - sights}</b> 味</span>
+      <span>{props.linked ? '当前视野' : (filters.province || '当前区域')}共 <b>{sights}</b> 景 · <b>{places.length - sights}</b> 味 · {seasonLabel(props.seasonMode)}票价</span>
       {props.linked && <span className="live-dot">视野联动</span>}
     </div>
     <div className="place-list" ref={list}>
@@ -129,7 +130,7 @@ export function ExploreSidebar(props: Props) {
             </div>
             <div className="card-body">
               <small>{place.city} · {place.category}</small>
-              <div className="section-row"><h3>{place.name}</h3><strong className="place-price">{formatPrice(placeCost(place))}</strong></div>
+              <div className="section-row"><h3>{place.name}</h3><strong className="place-price">{formatPrice(placeCost(place, props.seasonMode))}</strong></div>
               <p>{place.summary}</p>
               <div className="chips">
                 {place.type === 'attraction' && <>

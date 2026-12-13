@@ -26,7 +26,7 @@ type ListKey = 'visitedAttractionIds' | 'tastedFoodIds' | 'favoriteAttractionIds
 const defaultPlaceIds = new Set(defaultPlaces.map(place => place.id))
 
 export default function App() {
-  const { progress, update, storageError, restore } = useAtlasStore()
+  const { progress, update, storageError, recovery, restore } = useAtlasStore()
   const [filters, setFilters] = useState<Filters>(emptyFilters)
   const [linked, setLinked] = useState(false)
   const [listHover, setListHover] = useState('')
@@ -56,13 +56,14 @@ export default function App() {
     const place = placeIndex.get(id)
     return place ? [place] : []
   })
-  const visible = useMemo(() => filterPlaces(places, filters, progress), [places, filters, progress])
+  const activeTrip = progress.savedTrips.find(trip => trip.id === progress.activeTripId) ?? progress.savedTrips[0]
+  const seasonMode = activeTrip.seasonMode ?? 'peak'
+  const visible = useMemo(() => filterPlaces(places, filters, progress, seasonMode), [places, filters, progress, seasonMode])
   const suggestions = useMemo(() => {
     if (!filters.query.trim()) return []
-    return filterPlaces(places, { ...emptyFilters, query: filters.query }, progress).slice(0, 6)
-  }, [places, filters.query, progress])
+    return filterPlaces(places, { ...emptyFilters, query: filters.query }, progress, seasonMode).slice(0, 6)
+  }, [places, filters.query, progress, seasonMode])
   const sights = places.filter(place => place.type === 'attraction').length
-  const activeTrip = progress.savedTrips.find(trip => trip.id === progress.activeTripId) ?? progress.savedTrips[0]
   const tripIds = new Set(activeTrip.stops.map(stop => stop.placeId))
   const selected = detailStack.at(-1) ?? ''
   const detail = placeIndex.get(selected)
@@ -172,7 +173,7 @@ export default function App() {
     adjustFilters(next)
     setDetailStack([])
     setPreview(undefined)
-    const matches = term ? filterPlaces(places, { ...filters, ...next }, progress) : []
+    const matches = term ? filterPlaces(places, { ...filters, ...next }, progress, seasonMode) : []
     if (matches.length > 0 && matches.length <= 24) map.current?.fitPlaces(matches, tripOpen ? bottomInset() : 0)
     else map.current?.resetView()
   }
@@ -314,7 +315,7 @@ export default function App() {
   }
 
   const placeActions = {
-    progress, tripIds, compareIds,
+    progress, tripIds, compareIds, seasonMode,
     onFavorite: (place: Place) => toggleList(place.type === 'attraction' ? 'favoriteAttractionIds' : 'favoriteFoodIds', place),
     onVisited: (place: Place) => toggleList(place.type === 'attraction' ? 'visitedAttractionIds' : 'tastedFoodIds', place),
     onTrip: toggleTrip,
@@ -330,7 +331,10 @@ export default function App() {
         onSubmit={handleSearch} onPlace={chooseSearch} onHome={home} onBlindBox={blindBox}
         onRoutes={() => setModal('routes')} onAdd={() => openAdd()} onFootprint={() => setModal('footprint')}
         onTheme={theme => setPreference({ theme })} onCover={coverMode => setPreference({ coverMode })} />
-      {storageError && <div className="storage-message" role="alert">{storageError}</div>}
+      {storageError && <div className="storage-message section-row" role="alert">
+        <span>{storageError}</span>
+        {!picking && <button className="quiet-button" onClick={() => setModal('footprint')}>打开备份</button>}
+      </div>}
       <main className="atlas-workspace">
         <ExploreSidebar {...placeActions} suspended={picking} filters={filters} places={visible} allPlaces={places}
           selected={selected} hovered={listHover || pinHover} mapHover={pinHover} linked={linked} mobileOpen={mobileList}
@@ -338,7 +342,8 @@ export default function App() {
           onOpen={place => openPlace(place, true)} onClear={home} />
         <div ref={mapStage} className="map-stage">
           <ChinaAtlasMap ref={map} allPlaces={places} visiblePlaces={visible} selectedProvince={filters.province}
-            selectedPlace={detail ?? placeIndex.get(locatedId)} season={filters.season} progress={progress} hovered={listHover}
+            selectedPlace={detail ?? placeIndex.get(locatedId)} season={filters.season} seasonMode={seasonMode}
+            progress={progress} hovered={listHover}
             route={displayedRoute} previewName={preview?.title ?? ''} onClearPreview={() => setPreview(undefined)}
             directPins={Boolean(filters.query.trim()) && visible.length > 0 && visible.length <= 24}
             tripIds={tripIds} onTrip={toggleTrip}
@@ -408,14 +413,14 @@ export default function App() {
         onPick={() => { setMobileList(false); setPicking(true) }}
         onSave={savePlace} onClose={() => setModal(undefined)} />}
       {modal === 'compare' && comparePlaces.length > 0 && <CompareModal places={comparePlaces} allPlaces={places}
-        progress={progress} tripIds={tripIds} onClose={() => setModal(undefined)} onOpen={place => {
+        progress={progress} seasonMode={seasonMode} tripIds={tripIds} onClose={() => setModal(undefined)} onOpen={place => {
           setModal(undefined)
           openPlace(place, true)
         }} onTrip={toggleTrip} onRemove={place => {
           toggleCompare(place)
           if (comparePlaces.length === 1) setModal(undefined)
         }} />}
-      {modal === 'footprint' && <FootprintModal progress={progress} places={places} onRestore={(source, mode) => {
+      {modal === 'footprint' && <FootprintModal progress={progress} places={places} recovery={recovery} onRestore={(source, mode) => {
         const stats = restore(source, mode)
         if (mode === 'replace') setCompareIds([])
         home()

@@ -1,8 +1,8 @@
 import { ArrowUpRight, Plus, X } from 'lucide-react'
-import type { AtlasProgress, Place } from '../types/atlas'
+import type { AtlasProgress, Place, SeasonMode } from '../types/atlas'
 import { provinceByName } from '../utils/filter'
 import { nearbyPlaces } from '../utils/geo'
-import { pitfalls, placeCost, requiredExtras, yuan } from '../utils/trip'
+import { pitfalls, placeCost, requiredExtras, seasonLabel, yuan } from '../utils/trip'
 import { ArtworkCover } from './ArtworkCover'
 import { AtlasDialog } from './AtlasDialog'
 
@@ -10,6 +10,7 @@ interface Props {
   places: Place[]
   allPlaces: Place[]
   progress: AtlasProgress
+  seasonMode: SeasonMode
   tripIds: ReadonlySet<string>
   onClose(): void
   onOpen(place: Place): void
@@ -17,7 +18,7 @@ interface Props {
   onRemove(place: Place): void
 }
 
-export function CompareModal({ places, allPlaces, progress, tripIds, onClose, onOpen, onTrip, onRemove }: Props) {
+export function CompareModal({ places, allPlaces, progress, seasonMode, tripIds, onClose, onOpen, onTrip, onRemove }: Props) {
   const rows = places.map(place => {
     const food = place.type === 'food'
     const nearby = nearbyPlaces(place, allPlaces)
@@ -27,8 +28,11 @@ export function CompareModal({ places, allPlaces, progress, tripIds, onClose, on
     const seasons = food ? provinceByName.get(place.province)?.bestSeasons : place.bestSeasons
     return [
       { label: '类别', text: (food ? '美食' : '景点') + ' · ' + place.category },
-      { label: food ? '人均参考' : '旺季预估', text: yuan(placeCost(place)),
-        details: food ? [] : ['淡季门票 ' + yuan(place.pricing.ticketOffPeak), '必花附加 ' + yuan(requiredExtras(place))] },
+      { label: food ? '人均参考' : seasonLabel(seasonMode) + '预估', text: yuan(placeCost(place, seasonMode)),
+        details: food ? [] : [
+          seasonMode === 'offPeak' ? '旺季门票 ' + yuan(place.pricing.ticketPeak) : '淡季门票 ' + yuan(place.pricing.ticketOffPeak),
+          '必花附加 ' + yuan(requiredExtras(place)),
+        ] },
       { label: food ? '辣度与风味' : '抢票难度',
         text: food ? [['不辣', '微辣', '中辣', '重辣'][place.spicyLevel], ...place.flavors].join(' · ') : place.pricing.bookingDifficulty },
       { label: food ? '觅食时段' : '推荐耗时与体力',

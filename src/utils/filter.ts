@@ -1,5 +1,5 @@
 import { attractions, foods, provinces } from '../data'
-import type { AtlasProgress, AttractionArt, CustomPlaceRecord, FoodArt, Place, Season } from '../types/atlas'
+import type { AtlasProgress, AttractionArt, CustomPlaceRecord, FoodArt, Place, Season, SeasonMode } from '../types/atlas'
 import { placeCost } from './trip'
 
 export const provinceByName = new Map(provinces.map(province => [province.name, province]))
@@ -94,7 +94,9 @@ const intents = new Map<string, (place: Place) => boolean>([
 const intentPattern = new RegExp('(' + [...intents.keys()].join('|') + ')')
 const attractionRatings = new Map(attractions.map(place => [place.id, place.rating]))
 
-export function filterPlaces(places: Place[], filters: Filters, progress: ProgressLists) {
+export function filterPlaces(places: Place[], filters: Filters, progress: ProgressLists, seasonMode: SeasonMode = 'peak') {
+  // Visit season controls recommendations; the active trip determines ticket costs.
+  const cost = (place: Place) => placeCost(place, seasonMode)
   const terms = filters.query.trim().split(/[\s、，,]+/).flatMap(term => normalize(term).split(intentPattern)).filter(Boolean)
   const result = places.filter(place => {
     if (filters.layer === 'footprint' && !visited(place, progress) && !favorite(place, progress)) return false
@@ -107,7 +109,7 @@ export function filterPlaces(places: Place[], filters: Filters, progress: Progre
       const best = place.type === 'attraction' ? place.bestSeasons : provinceByName.get(place.province)?.bestSeasons
       if (!best?.includes(filters.season)) return false
     }
-    if (filters.budget && placeCost(place) > Number(filters.budget)) return false
+    if (filters.budget && cost(place) > Number(filters.budget)) return false
     if (filters.bounds) {
       const [west, south, east, north] = filters.bounds
       const [lng, lat] = place.coords
@@ -117,7 +119,7 @@ export function filterPlaces(places: Place[], filters: Filters, progress: Progre
     if (!terms.length) return true
     const keywords = [
       place.name, place.wikiTitle, place.wikiTitleEn ?? '', place.province, place.city, place.region, place.category, place.summary, ...place.tags,
-      placeCost(place) === 0 ? '免费' : '',
+      cost(place) === 0 ? '免费' : '',
       place.type === 'attraction'
         ? [place.illustrationKind === 'snow' ? '雪山' : '', place.illustrationKind === 'island' ? '海岛' : '',
           ...place.guide.routeSteps].join(' ')
@@ -128,7 +130,7 @@ export function filterPlaces(places: Place[], filters: Filters, progress: Progre
     if (normalize(place.name) === normalize(filters.query) || normalize(place.wikiTitle) === normalize(filters.query)) return true
     return terms.every(term => intents.get(term)?.(place) ?? searchable.includes(term))
   })
-  if (filters.sort === 'price') return result.sort((a, b) => placeCost(a) - placeCost(b))
+  if (filters.sort === 'price') return result.sort((a, b) => cost(a) - cost(b))
   if (filters.sort === 'rating') {
     const ratings = new Map(attractionRatings)
     for (const place of places) if (place.type === 'attraction') ratings.set(place.id, place.rating)

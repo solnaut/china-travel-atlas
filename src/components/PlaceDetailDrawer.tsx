@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, Camera, Clock3, MapPin, Mountain, Pencil, RotateCcw, Ticket, Trash2, TriangleAlert, Utensils, X } from 'lucide-react'
-import type { Place } from '../types/atlas'
+import type { Place, SeasonMode } from '../types/atlas'
 import { haversine, nearbyPlaces } from '../utils/geo'
 import { compressImage } from '../utils/image'
-import { formatPrice, placeCost, requiredExtras, yuan } from '../utils/trip'
+import { formatPrice, placeCost, requiredExtras, seasonLabel, yuan } from '../utils/trip'
 import { ArtworkCover } from './ArtworkCover'
 import { PlaceActions } from './PlaceActions'
 import type { PlaceActionProps } from './PlaceActions'
 
 interface Props extends PlaceActionProps {
+  seasonMode: SeasonMode
   place: Place
   places: Place[]
   canBack: boolean
@@ -32,13 +33,13 @@ function Warnings({ items }: { items: string[] }) {
   return items.length > 0 && <div className="warning-note"><h4><TriangleAlert size={16} /> 避坑提醒</h4><List items={items} /></div>
 }
 
-function AttractionGuide({ place }: { place: Extract<Place, { type: 'attraction' }> }) {
+function AttractionGuide({ place, seasonMode }: { place: Extract<Place, { type: 'attraction' }>; seasonMode: SeasonMode }) {
   const { pricing, guide } = place
   return <>
     <section className="detail-block">
       <div className="section-row"><h3><Ticket size={19} /> 透明花费</h3><span className="chip">抢票难度 · {pricing.bookingDifficulty}</span></div>
       <div className="cost-grid">
-        <div><small>旺季预估 · 含必花</small><strong>{formatPrice(placeCost(place))}</strong></div>
+        <div><small>{seasonLabel(seasonMode)}预估 · 含必花</small><strong>{formatPrice(placeCost(place, seasonMode))}</strong></div>
         <div><small>旺季大门票</small><strong>{formatPrice(pricing.ticketPeak)}</strong></div>
         <div><small>淡季大门票</small><strong>{formatPrice(pricing.ticketOffPeak)}</strong></div>
       </div>
@@ -84,7 +85,7 @@ function FoodGuide({ place }: { place: Extract<Place, { type: 'food' }> }) {
   </>
 }
 
-function Related({ title, places, ...props }: Pick<Props, 'progress' | 'onOpen'> & {
+function Related({ title, places, ...props }: Pick<Props, 'progress' | 'onOpen' | 'seasonMode'> & {
   title: string; places: { place: Place; km: number }[]
 }) {
   if (!places.length) return null
@@ -93,7 +94,7 @@ function Related({ title, places, ...props }: Pick<Props, 'progress' | 'onOpen'>
     <div className="related-list">{places.map(({ place, km }) => <button type="button"
       className={'related-card ' + place.type} key={place.id} onClick={() => props.onOpen(place)}>
       <ArtworkCover {...place} imageUrl={props.progress.customImagesById[place.id]} mode={props.progress.coverMode} />
-      <span><strong>{place.name}</strong><small>{place.city} · {km.toFixed(km < 10 ? 1 : 0)} km · {formatPrice(placeCost(place))}</small></span>
+      <span><strong>{place.name}</strong><small>{place.city} · {km.toFixed(km < 10 ? 1 : 0)} km · {formatPrice(placeCost(place, props.seasonMode))}</small></span>
       <ArrowUpRight size={15} />
     </button>)}</div>
   </section>
@@ -152,7 +153,7 @@ export function PlaceDetailDrawer(props: Props) {
             {!food && place.rating > 0 && <span className="tag place-rating" title="编辑评分">★ {place.rating.toFixed(1)}</span>}
             {!food && <span className="tag">最佳季节 · {place.bestSeasons.join('、')}</span>}
           </div>
-          <div className="section-row detail-title"><h2>{place.name}</h2><strong className="place-price">{formatPrice(placeCost(place))}</strong></div>
+          <div className="section-row detail-title"><h2>{place.name}</h2><strong className="place-price">{formatPrice(placeCost(place, props.seasonMode))}</strong></div>
           <p className="detail-summary">{place.summary}</p>
           <div className="detail-actions">
             <PlaceActions {...props} place={place} />
@@ -163,7 +164,7 @@ export function PlaceDetailDrawer(props: Props) {
             </>}
           </div>
         </div>
-        {food ? <FoodGuide place={place} /> : <AttractionGuide place={place} />}
+        {food ? <FoodGuide place={place} /> : <AttractionGuide place={place} seasonMode={props.seasonMode} />}
         {!food && <Related {...props} title="逛完吃什么" places={related('food', place.nearbyFoodIds)} />}
         <Related {...props} title={food ? '吃完顺路逛' : '顺路一起逛'}
           places={related('attraction', food ? place.relatedAttractionIds : place.nearbyAttractionIds)} />

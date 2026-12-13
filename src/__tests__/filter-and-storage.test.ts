@@ -26,6 +26,28 @@ describe('探索筛选', () => {
     const marked = { ...progress, visitedAttractionIds: ['zj-westlake', 'bj-palace'] }
     expect(filterPlaces(defaultPlaces, filters, marked).map(place => place.id)).toEqual(['zj-westlake'])
   })
+  it('按行程票季与每人必花费用筛选，并和餐饮一起按价格排序', () => {
+    const palace = defaultPlaces.find(place => place.id === 'bj-palace')!
+    const meal = mergePlaces([{ ...custom, price: 45 }]).at(-1)!
+    const places = [palace, meal]
+    const budget = { ...emptyFilters, budget: '50' as const, sort: 'price' as const }
+    expect(filterPlaces(places, budget, progress).map(place => place.id)).toEqual([meal.id])
+    expect(filterPlaces(places, budget, progress, 'offPeak').map(place => place.id)).toEqual([palace.id, meal.id])
+    expect(filterPlaces(places, { ...emptyFilters, sort: 'price' }, progress, 'peak')
+      .map(place => place.id)).toEqual([meal.id, palace.id])
+  })
+  it('淡季免门票时仍计入必花附加费，不把可选项目算进预算', () => {
+    const place = defaultPlaces.find(item => item.id === 'bj-palace')!
+    if (place.type !== 'attraction') throw new Error('Missing attraction fixture')
+    const fixture = (required: boolean) => ({
+      ...place, id: 'test-season', name: '测试样例', pricing: { ...place.pricing, ticketOffPeak: 0,
+        extraCosts: [{ name: '测试附加费', required, price: 51 }] },
+    })
+    const free = { ...emptyFilters, query: '免费', budget: '0' as const }
+    expect(filterPlaces([fixture(false)], free, progress, 'offPeak')).toHaveLength(1)
+    expect(filterPlaces([fixture(true)], { ...emptyFilters, budget: '50' }, progress, 'offPeak')).toEqual([])
+    expect(filterPlaces([fixture(false)], free, progress, 'peak')).toEqual([])
+  })
   it('把自定义美食并入地图、搜索和预算筛选，同时保留内置数据', () => {
     const merged = mergePlaces([custom])
     expect(merged).toHaveLength(defaultPlaces.length + 1)

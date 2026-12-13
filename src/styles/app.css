@@ -696,6 +696,39 @@ body { margin: 0; background: var(--background, #f5f2ea); }
 }
 .pace-chip[data-pace="适中"] { color: var(--text-secondary); background: var(--surface-secondary); }
 .pace-chip[data-pace="偏紧凑"], .trip-day-heading .trip-jump { color: var(--food); background: var(--food-tint); }
+.timeline-guide { display: grid; gap: 5px; padding: 9px 10px; background: var(--attraction-tint); border-radius: 9px; }
+.timeline-heading, .timeline-heading strong, .timeline-heading label, .stop-time, .stop-time label {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.timeline-heading strong { margin-right: auto; color: var(--attraction); }
+.timeline-guide p, .timeline-heading label, .stop-time label, .day-share p { font-size: 12px; color: var(--text-secondary); }
+.timeline-heading input { max-width: 148px; }
+.atlas .schedule-clear { width: 30px; min-height: 30px; border-radius: 50%; }
+.trip-day, .stop-details { grid-template-columns: minmax(0, 1fr); }
+.trip-day .share-day { margin-left: auto; color: var(--attraction); }
+.stop-time { min-width: 0; margin-block: 2px; }
+.stop-time input { width: 110px; margin: 0; font-variant-numeric: tabular-nums; }
+.trip-day .timing-gap, .conflict-count:not(:empty) {
+  width: fit-content; border-radius: 6px; padding: 3px 7px; font-size: 12px; font-weight: 650;
+  color: var(--attraction); background: var(--attraction-tint);
+}
+.conflict-count:empty { display: none; }
+.trip-day .conflict-count:not(:empty), .trip-day .timing-gap:is([data-status="conflict"], [data-status="tight"]) {
+  color: var(--food); background: var(--food-tint);
+}
+.trip-day .timing-gap[data-status="unknown"] { color: var(--text-secondary); background: var(--surface); }
+.day-share pre {
+  margin-block: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+  background: var(--surface-secondary); font: 14px/1.7 var(--font-body); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .timeline-heading { gap: 4px; }
+  .timeline-heading strong { font-size: 13px; }
+  .timeline-heading input { max-width: 140px; }
+  .trip-day-heading h3 { font-size: 15px; }
+  .stop-time label { flex-wrap: nowrap; }
+  .stop-time input { width: 105px; }
+}
 .footprint-poster { margin-block: 10px 3px; }
 .backup-mode select { max-width: 100%; }
 .compare-tray {
